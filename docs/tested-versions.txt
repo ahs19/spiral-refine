@@ -1,0 +1,13 @@
+# Versions used for the reference run on Linux x86_64 with Python 3.12.14.
+# These are a record of the run, not a lock for all platforms.
+numpy==2.3.5
+scipy==1.17.0
+pybind11==3.1.0
+pyamg==5.4.1
+Pillow==13.0.0
+matplotlib==3.10.8
+tifffile==2026.12.12
+requests==2.34.2
+setuptools==84.2.1
+wheel==0.48.0
+pytest==9.2.0

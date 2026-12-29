@@ -1,0 +1,106 @@
+{
+  "seed": 1,
+  "checkpoint_sha256": "4592ac0c0066e6c2b422e186d8236f28993aa46932f53c860936e5e316e9a5c8",
+  "settings": {
+    "offset": -0.04,
+    "fidelity_width": 0.33,
+    "observation_weight": 2.0,
+    "density_power": 0.7,
+    "interpolation_compensation": 0.15,
+    "anchor_weight": 25.0,
+    "tangential": 0.38,
+    "normal": 0.15,
+    "magnitude_scale": 0.82,
+    "membrane": 0.09,
+    "ridge": 0.06,
+    "iterations": 18,
+    "tolerance": 0.00018,
+    "gradient_mix": 0.6,
+    "gradient_floor": 0.015,
+    "clip": 4.8,
+    "gain": 0.83
+  },
+  "slabs": [
+    {
+      "start": 0,
+      "stop": 129,
+      "iterations": 5,
+      "relative_residual": 6.761680408612461e-05,
+      "records": 1170414,
+      "seconds": 130.51
+    },
+    {
+      "start": 104,
+      "stop": 233,
+      "iterations": 5,
+      "relative_residual": 8.91234918904784e-05,
+      "records": 2383991,
+      "seconds": 119.43
+    },
+    {
+      "start": 208,
+      "stop": 337,
+      "iterations": 5,
+      "relative_residual": 9.68091968000859e-05,
+      "records": 2458765,
+      "seconds": 107.09
+    },
+    {
+      "start": 312,
+      "stop": 441,
+      "iterations": 5,
+      "relative_residual": 8.490594903346805e-05,
+      "records": 2497714,
+      "seconds": 182.91
+    },
+    {
+      "start": 416,
+      "stop": 545,
+      "iterations": 5,
+      "relative_residual": 6.707514586463033e-05,
+      "records": 2478359,
+      "seconds": 129.87
+    },
+    {
+      "start": 520,
+      "stop": 649,
+      "iterations": 5,
+      "relative_residual": 6.978460831459731e-05,
+      "records": 2494152,
+      "seconds": 98.85
+    },
+    {
+      "start": 624,
+      "stop": 753,
+      "iterations": 5,
+      "relative_residual": 3.969372217632269e-05,
+      "records": 2582262,
+      "seconds": 88.07
+    },
+    {
+      "start": 728,
+      "stop": 857,
+      "iterations": 5,
+      "relative_residual": 4.26607660056964e-05,
+      "records": 2392082,
+      "seconds": 78.0
+    },
+    {
+      "start": 832,
+      "stop": 961,
+      "iterations": 5,
+      "relative_residual": 3.3333520519909125e-05,
+      "records": 1728788,
+      "seconds": 100.41
+    },
+    {
+      "start": 936,
+      "stop": 1009,
+      "iterations": 5,
+      "relative_residual": 4.5607441320936154e-05,
+      "records": 212790,
+      "seconds": 47.79
+    }
+  ],
+  "total_seconds": 1298.41
+}

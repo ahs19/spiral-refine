@@ -1,0 +1,32 @@
+{
+  "scan": "PHerc0332 20251211183505",
+  "reference": "FR20 seed 1",
+  "region": {
+    "turns": 51.745,
+    "z": 3180,
+    "width": 181,
+    "height": 113,
+    "step": 4
+  },
+  "licence": "CC BY-NC 4.0, Scroll Prize, Inc. and contributors. See DATA-LICENSE.md.",
+  "source_sha256": "61c3a93ac2040b3723aebd908a8acdb5f5746600b50447d17093b285f9b1538c",
+  "crop_sha256": "0af17064de3e88f3d41e980a8145db1122ac44bdad34eeb17be2acf561c1f765",
+  "before": {
+    "valid_vertices": 20453,
+    "vertices": 20453,
+    "valid_quads": 20160,
+    "opposing_triangle_normals": 0,
+    "triangle_area_cm2": 0.2765651360658821,
+    "nominal_cm2": 0.29702362152960005,
+    "level": 0
+  },
+  "after": {
+    "valid_vertices": 20453,
+    "vertices": 20453,
+    "valid_quads": 20160,
+    "opposing_triangle_normals": 0,
+    "triangle_area_cm2": 0.2765667679120447,
+    "nominal_cm2": 0.29702362152960005,
+    "level": 0
+  }
+}

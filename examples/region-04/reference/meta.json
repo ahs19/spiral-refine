@@ -1,0 +1,27 @@
+{
+  "scale": [
+    0.0625,
+    0.0625
+  ],
+  "bbox": [
+    [
+      6871.892578125,
+      4939.6884765625,
+      11892.92578125
+    ],
+    [
+      9909.681640625,
+      5651.2744140625,
+      13597.22265625
+    ]
+  ],
+  "area_vx2": 5160960,
+  "area_cm2": 0.29702362152960005,
+  "format": "tifxyz",
+  "type": "seg",
+  "uuid": "b66448d1-d758-4800-b9dd-c25fd68a1a4b",
+  "source": "Reference PHerc0332 20251211183505 FR20 seed 1 L0. Window(turns=51.745, z=3180, width=181, height=113, step=4)",
+  "grid_orientation": {
+    "z_direction_is_top_to_bottom": null
+  }
+}

@@ -1,0 +1,29 @@
+== attribution R1 vs R0 (seed 1, not an adoption test)
+   f025          cand 0.633499  ref 0.599880  diff +3.361846 pt  guard PASS
+   f025_cens     cand 0.633316  ref 0.599715  diff +3.360085 pt  guard PASS
+   held_correct  cand 0.865985  ref 0.858603  diff +0.738217 pt  guard PASS
+   held_patches  cand 0.822442  ref 0.749406  diff +7.303608 pt  guard PASS
+   held_off      cand 0.170437  ref 0.180102  diff -0.966481 pt
+   train_off     cand 0.047409  ref 0.071787  diff -2.437804 pt
+   guards PASS; qualifying ['i']
+== R1 vs R0 seed 1
+   f025          cand 0.633499  ref 0.599880  diff +3.361846 pt  guard PASS
+   f025_cens     cand 0.633316  ref 0.599715  diff +3.360085 pt  guard PASS
+   held_correct  cand 0.865985  ref 0.858603  diff +0.738217 pt  guard PASS
+   held_patches  cand 0.822442  ref 0.749406  diff +7.303608 pt  guard PASS
+   held_off      cand 0.170437  ref 0.180102  diff -0.966481 pt
+   train_off     cand 0.047409  ref 0.071787  diff -2.437804 pt
+   guards PASS; qualifying ['i']
+== R1 vs R0 seed 2
+   f025          cand 0.633438  ref 0.600363  diff +3.307496 pt  guard PASS
+   f025_cens     cand 0.633263  ref 0.600221  diff +3.304215 pt  guard PASS
+   held_correct  cand 0.865417  ref 0.861442  diff +0.397501 pt  guard PASS
+   held_patches  cand 0.823211  ref 0.753507  diff +6.970464 pt  guard PASS
+   held_off      cand 0.169746  ref 0.173393  diff -0.364720 pt
+   train_off     cand 0.045404  ref 0.071182  diff -2.577796 pt
+   guards PASS; qualifying ['i']
+   -> R1: adoptable (statistic ['i'] on both seeds)
+   bootstrap R1-R0 f025 (supporting): diff +3.3618 pt, 80% [+2.8887, +3.8262] over 51 units
+   bootstrap R1-R0 held_off (supporting): diff -0.9665 pt, 80% [-1.5705, -0.3400] over 22 units
+   bootstrap R1-R0 train_off (supporting): diff -2.4378 pt, 80% [-2.8520, -2.0373] over 172 units
+VERDICT: adopt R1

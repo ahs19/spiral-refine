@@ -1,0 +1,20 @@
+# Environment used for the supplementary native CPU and interoperability tests.
+# CPython 3.12 x64. This records installed versions, including optional checks.
+numpy==2.6.0
+scipy==1.18.1
+pyamg==5.4.1
+pybind11==3.1.0
+nanobind==2.15.0
+ziglang==0.13.0
+Pillow==13.0.0
+matplotlib==3.11.2
+tifffile==2026.12.12
+requests==2.34.2
+setuptools==84.2.1
+wheel==0.48.0
+pytest==9.2.0
+reportlab==5.2.0
+# Optional upstream CPU checks used torch 2.16.0+cpu.
+pyro-ppl==1.9.3
+einops==0.8.2
+tqdm==4.70.2

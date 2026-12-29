@@ -1,0 +1,4 @@
+include LICENSE LICENSE-VILLA DATA-LICENSE.md
+include native/*.cpp native/*.h
+include spiral_refine/*.json.gz
+recursive-include tests *.py

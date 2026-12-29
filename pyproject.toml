@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel", "pybind11>=2.12"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spiral-refine"
+version = "0.1.0"
+description = "CPU refinement and inspection of spiral fits for Herculaneum papyri"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-VILLA", "DATA-LICENSE.md"]
+readme = "README.md"
+dependencies = [
+    "numpy>=1.24", "scipy>=1.11", "tifffile>=2023.8", "requests>=2.31", "pyamg>=5.1"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.9", "pybind11>=2.12", "pillow>=10"]
+figures = ["matplotlib>=3.8", "pillow>=10"]
+report = ["matplotlib>=3.8", "pillow>=10", "reportlab>=4.0"]
+[project.scripts]
+spiral-refine = "spiral_refine.cli:main"
+
+[tool.setuptools]
+packages = ["spiral_refine"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+spiral_refine = ["*.json.gz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 99

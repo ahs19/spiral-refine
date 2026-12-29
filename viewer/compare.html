@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Spiral Refine · PHerc0332</title>
+<style>
+:root{--paper:#f7f7f3;--ink:#142f32;--sub:#445d5e;--green:#046353;--heat:#904709;--line:#c1cdc7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main,footer{max-width:1220px;margin:auto;padding:22px clamp(16px,4vw,54px)}
+header,.row,.controls,.labels{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--green);font-weight:750;letter-spacing:1.3px;font-size:.78rem;text-transform:uppercase}
+.sub,footer,details{color:var(--sub);font-size:.88rem}
+h1,h2,p{margin:0}h1{font:normal clamp(28px,4vw,45px)/1.16 Georgia,serif;letter-spacing:-.6px;margin:21px 0 8px}
+h2{font-size:1.12rem;line-height:1.3}
+.lede{max-width:800px;color:var(--sub);margin-bottom:20px}
+button,select{font:inherit;border:1px solid var(--line);color:var(--ink);background:#fff;padding:8px 13px;border-radius:5px;cursor:pointer}
+button:hover,select:hover{border-color:var(--green)}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+button:focus-visible,input:focus-visible,canvas:focus-visible,select:focus-visible{outline:3px solid #2a9984;outline-offset:3px}
+nav,.controls{display:flex;gap:7px;align-items:center}.controls{justify-content:start}
+select{max-width:100%;min-width:155px;font-weight:620}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(236px,25%);gap:clamp(18px,2.7vw,44px);margin-top:20px}
+aside{padding-top:5px}aside h2{margin:0 0 13px}
+aside p{font-size:.92rem;line-height:1.5;margin-bottom:16px}
+.labels{font-weight:650;font-size:.89rem;gap:10px}
+.old{color:var(--heat)}.new{color:var(--green)}
+input[type=range]{accent-color:var(--green);width:100%;display:block;margin:8px 0 11px;cursor:ew-resize}
+canvas{display:block;width:100%;height:auto;max-width:100%;background:#11191a;touch-action:pan-y;cursor:col-resize}
+.label{font-weight:700;margin:14px 0 6px;font-size:.95rem}.label span{font-weight:450;font-size:.84rem;color:var(--sub)}
+dl{font-size:.9rem;margin:16px 0}dl>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding:9px 0}
+dt{color:var(--sub)}dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--green);padding-left:12px;font-size:.91rem;color:var(--sub);margin:15px 0}
+.warn{border-color:#b46220;color:#783d09}
+#panorama{height:auto;cursor:crosshair}
+#xy{touch-action:none;cursor:grab;margin:0 auto;max-width:980px}
+#xy:active{cursor:grabbing}
+#wholeXY{margin:0 auto;max-width:980px}
+nav{flex-wrap:wrap}
+.twoup{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.twoup canvas{cursor:auto;margin:7px 0 10px}
+#turnpair{margin-top:16px}
+#stationNote{margin-bottom:8px}
+#whole,#paired{max-width:100%;height:auto}
+#paired{display:block;margin:0 auto}
+[hidden]{display:none!important}
+details{margin-top:20px;border-top:1px solid var(--line);padding:15px 0}
+summary{cursor:pointer;font-weight:650}details p{max-width:880px;margin-top:10px}
+footer{border-top:1px solid var(--line);padding-top:14px;padding-bottom:28px}
+a{color:var(--green);text-underline-offset:3px}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:14px}.twoup{gap:6px}.twoup b{font-size:.85rem}.twoup .sub{font-size:.76rem}header,nav{gap:7px}.row{gap:8px}aside{border-top:1px solid var(--line);padding-top:16px}button,select{font-size:.93rem;padding:8px 10px}}
+</style>
+<main>
+<header><span class="eyebrow">PHerc0332 &nbsp; / &nbsp; Scan 20251211183505</span>
+<span class="sub">Vesuvius Challenge &nbsp; · &nbsp; FR20 seed 1 &nbsp; · &nbsp; L2</span></header>
+<h1>Where does the fitted surface go?</h1>
+<p class="lede">Drag the divider to compare FR20 with Spiral Refine. In the local views the upper image follows a fitted surface through the scan. The lower image shows both models in the same XY slice.</p>
+<div class="row">
+<nav id="modes" aria-label="Views">
+<button id="regions" aria-pressed="true">Ten regions</button><button id="turn" aria-pressed="false">One full turn</button><button id="planeTab" aria-pressed="false">Whole XY slice</button>
+</nav>
+<div class="controls" id="places">
+<button id="prev" aria-label="Previous location">←</button>
+<select id="location" aria-label="Location"></select>
+<button id="next" aria-label="Next location">→</button>
+<button id="pair" aria-pressed="false">Side by side</button>
+</div>
+</div>
+<section id="wholeXY" hidden>
+<div class="row" style="margin:18px 0 12px">
+<div class="controls" aria-label="Contours">
+<button id="ctOnly" aria-pressed="false">CT only</button>
+<button id="ctOld" class="old" aria-pressed="false">FR20</button>
+<button id="ctNew" class="new" aria-pressed="false">Refined</button>
+<button id="ctBoth" aria-pressed="true">Both</button>
+</div>
+<div class="controls">
+<select id="jump" aria-label="Centre on a station"></select>
+<button id="less" aria-label="Zoom out">−</button>
+<button id="more" aria-label="Zoom in">+</button>
+<button id="home">Reset</button>
+</div>
+</div>
+<div class="labels" style="margin-bottom:8px"><span class="old">Gold · FR20</span><span class="sub" id="zoomLabel"></span><span class="new">Teal · Refined</span></div>
+<canvas id="xy" width="1408" height="1088" aria-label="Matched curves on a continuous unrotated CT slice. Use the selector to visit a station or arrow keys to pan." tabindex="0"></canvas>
+<p class="note">Scan z stays at 3180 all the way round. Each curve links the 6,209 column crossings of its own dense surface grid. The two ends belong to adjacent turns. A continuous curve can still cross to another physical sheet.</p>
+<p class="sub">Select a station to magnify it. Drag to pan, or use arrow keys on the image. At low zoom, the teal line is dashed in the combined view to show where the curves overlap. Toggle the contours to reveal the CT beneath them. The twelve local views use separately chosen heights, so the contours differ. Here x increases to the right and y downwards.</p>
+</section>
+<div id="overview" hidden>
+<div class="label">Refined surface <span> · Select a section in the strip</span></div>
+<canvas id="panorama" width="1552" height="384" aria-label="Overview of the turn with current section highlighted"></canvas>
+</div>
+<div id="turnpair" hidden>
+<h2 id="stationNote"></h2>
+<div class="twoup">
+<div><b class="old">Published FR20</b><canvas id="oldTop" width="721" height="449" aria-label="Reference strip window"></canvas><span class="sub">XY slice · FR20</span><canvas id="oldBottom" width="1081" height="433" aria-label="Reference XY intersection"></canvas></div>
+<div><b class="new">Spiral Refine</b><canvas id="newTop" width="721" height="449" aria-label="Refined strip window"></canvas><span class="sub">XY slice · refined</span><canvas id="newBottom" width="1081" height="433" aria-label="Refined XY intersection"></canvas></div>
+</div>
+<p class="sub">Both columns use the same ideal grid and display window. The two XY views share a scan plane. Compare the gold and green contours against the layers, especially near gaps.</p>
+</div>
+<div id="status" class="note" role="status">Loading the scan…</div>
+<noscript>This offline viewer requires JavaScript. You can open the region images in the figures folder directly.</noscript>
+<div class="grid" id="viewer" hidden>
+<section>
+<div class="labels"><span class="old">Published FR20</span><span id="percent" class="sub">50% split</span><span class="new">Refined surface</span></div>
+<input id="split" type="range" min="0" max="100" step="1" value="50" aria-label="Percentage of reference image shown">
+<canvas id="surface" width="828" height="516" aria-label="Surface comparison. Use the slider above to change the split"></canvas>
+<div class="label">XY cross-section <span id="xyLabel"></span></div>
+<canvas id="slice" width="828" height="332" aria-label="Measured XY slice and model contours"></canvas>
+</section>
+<aside>
+<h2 id="caption"></h2>
+<p id="type"></p>
+<dl>
+<div><dt>Spiral turn</dt><dd id="winding"></dd></div>
+<div><dt>Spiral z</dt><dd id="modelz"></dd></div>
+<div><dt>Scan z</dt><dd id="scanz"></dd></div>
+<div><dt>Scan x, y</dt><dd id="scanxy"></dd></div>
+<div><dt>Median move</dt><dd id="median"></dd></div>
+<div><dt>95th percentile</dt><dd id="upper"></dd></div>
+</dl>
+<p class="note" id="warning"></p>
+<p class="sub">The two models sample the same ideal grid. A smoother curve can still be on the wrong sheet. The images show CT structure, with no ink prediction or lettering added.</p>
+<div class="controls">
+<button id="onlyOld" class="old">FR20</button><button id="half">Split</button><button id="onlyNew" class="new">Refined</button>
+</div>
+</aside>
+</div>
+<img id="paired" alt="Labelled side-by-side surface and section comparison" hidden>
+<details>
+<summary>How to interpret these images</summary>
+<p>The surface view averages the scan at three offsets along its local normal, at −1, 0 and +1 L2 voxels. Every view uses the same display range of 35 to 182. The curves in the cross-sections are intersections with one fixed XY plane for each pair. Gold is the reference and green is the refined surface. The local XY slices are rotated in the scan plane. The whole XY slice, if present, uses the native scan axes.</p>
+<p>The reference grid has nominal spacing 9.596 µm. Surface stretch changes its physical scale. Mesh flags count cells in which the two triangle normals have a nonpositive dot product. They warn of unreliable local geometry. A zero count does not establish correct winding. The ten windows were fixed before scoring the full correction. Region 4 was the development pilot.</p>
+<p id="extra">The continuous strip is a later demonstration at spiral z 3180. Its twelve stations are evenly spaced to within four grid columns. Turquoise outlines mark the selected surface crop. The short ticks mark the station column. Slice centres are at the centre of the crop except in the first and last windows, which stop at the strip edges. XY distances and nominal surface distances use different coordinate systems. A vertical screen column cannot be tracked directly between them. Displacement statistics describe the whole strip.</p>
+</details>
+</main>
+<footer>Derived from <a href="https://scrollprize.org/data">Vesuvius Challenge data</a>, Scroll Prize, Inc. and contributors, under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. All images are embedded and work offline. <a href="https://github.com/ahs19/spiral-refine">Code and results</a>.</footer>
+<script type="application/json" id="assets">__ASSETS__</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId('assets').textContent);
+let mode = 'regions', index = 0, split = 0.5, version = 0, images = null;
+let stripImages=null;
+const surface = byId('surface'), slice = byId('slice'), pan = byId('panorama');
+const list = () => mode === 'regions' ? data.regions : data.strip.sections;
+const fmt = n => String(n).padStart(2,'0');
+const write = (id,s) => {byId(id).textContent = s;};
+const pressed = (id,v) => byId(id).setAttribute('aria-pressed', String(v));
+const image = src => new Promise((resolve,reject) => {
+  const img = new Image();
+  img.onload = () => resolve(img);
+  img.onerror = reject;
+  img.src = src;
+});
+function drawPair(canvas,old,newer){
+  const w = canvas.width, h = canvas.height, x = Math.round(split * w);
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(...newer,0,0,w,h);
+  ctx.save(); ctx.beginPath();ctx.rect(0,0,x,h);ctx.clip();ctx.drawImage(...old,0,0,w,h);ctx.restore();
+  if (x>0 && x<w){
+    ctx.fillStyle='#122e2e'; ctx.fillRect(x-2,0,4,h);
+    ctx.fillStyle='white'; ctx.fillRect(x-1,0,2,h);
+  }
+}
+function stationTicks(canvas,col){
+  const ctx=canvas.getContext('2d');
+  for (const edge of [0,canvas.height-13]){
+    ctx.fillStyle='#102927';ctx.fillRect(col-2,edge,5,13);
+    ctx.fillStyle='#4af9d9';ctx.fillRect(col-1,edge,3,13);
+  }
+}
+function draw(){
+  if(!images || mode==="plane") return;
+  const r=list()[index];
+  if(mode==='regions'){
+    surface.width=828;surface.height=516;slice.width=828;slice.height=332;
+    drawPair(surface,[images[0],61,273,828,516],[images[0],911,273,828,516]);
+    drawPair(slice,[images[0],61,852,828,332],[images[0],911,852,828,332]);
+  } else {
+    const cx=r.column, cy=(images[1].height-1)/2;
+    const x=Math.max(0,Math.min(cx-360,images[1].width-721));
+    surface.width=721;surface.height=449;slice.width=images[2].width;slice.height=images[2].height;
+    drawPair(surface,[images[0],x,cy-224,721,449],[images[1],x,cy-224,721,449]);
+    stationTicks(surface,cx-x);
+    drawPair(slice,[images[2]],[images[3]]);
+    if(byId('pair').getAttribute('aria-pressed')==='true'){
+      for(let j=0;j<2;j++){
+        const key=j?'new':'old', top=byId(key+'Top'), bottom=byId(key+'Bottom');
+        top.getContext('2d').drawImage(images[j],x,cy-224,721,449,0,0,721,449);
+        stationTicks(top,cx-x);
+        bottom.width=images[j+2].width;bottom.height=images[j+2].height;
+        bottom.getContext('2d').drawImage(images[j+2],0,0);
+      }
+    }
+    const ctx=pan.getContext('2d'), f=pan.width/images[1].width, fy=pan.height/images[1].height;
+    ctx.drawImage(images[1],0,0,pan.width,pan.height);
+    ctx.fillStyle='rgba(3,20,22,.37)';ctx.fillRect(0,0,pan.width,pan.height);
+    ctx.drawImage(images[1],x,cy-224,721,449,x*f,(cy-224)*fy,721*f,449*fy);
+    ctx.strokeStyle='#2dfde0';ctx.lineWidth=4;ctx.strokeRect(x*f,(cy-224)*fy,721*f,449*fy);
+  }
+}
+function setSplit(v){
+  split=Math.max(0,Math.min(1,v));byId('split').value=Math.round(100*split);
+  write('percent',Math.round(split*100)+'% FR20');
+  draw();
+}
+function onDrag(c){
+  const set=e=>{const rect=c.getBoundingClientRect();setSplit((e.clientX-rect.left)/rect.width);};
+  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);set(e);};
+  c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))set(e);};
+}
+onDrag(surface);onDrag(slice);
+byId('split').oninput=e=>setSplit(Number(e.target.value)/100);
+byId('onlyNew').onclick=()=>setSplit(0);
+byId('half').onclick=()=>setSplit(0.5);
+byId('onlyOld').onclick=()=>setSplit(1);
+pan.onclick=e=>{
+  const r=pan.getBoundingClientRect();
+  load(Math.min(list().length-1,Math.floor(list().length*(e.clientX-r.left)/r.width)));
+};
+function arrange(){
+  const plane=mode==='plane';
+  byId('places').hidden=plane;
+  byId('wholeXY').hidden=!plane||!images;
+  const paired=byId('pair').getAttribute('aria-pressed')==='true';
+  byId('paired').hidden=mode!=='regions'||!paired||!images;
+  byId('turnpair').hidden=mode!=='turn'||!paired||!images;
+  byId('viewer').hidden=plane||paired||!images;
+  byId('overview').hidden=mode!=='turn'||!images;
+  write('pair',paired?'Show divider':'Side by side');
+}
+byId('pair').onclick=()=>{
+  pressed('pair',byId('pair').getAttribute('aria-pressed')!=='true');draw();arrange();
+};
+async function load(i){
+  const seq=++version, region=mode==='regions';
+  index=(i+list().length)%list().length;
+  byId('location').selectedIndex=index;
+  const r=list()[index], z=r.centre_xyz[2], name=fmt(index+1);
+  images=null;arrange();byId('status').hidden=false;
+  write('status','Loading the scan…');
+  try{
+    if(!region && !stripImages)stripImages=[image(data.strip.reference),image(data.strip.refined)];
+    const a=await Promise.all(region?[image(r.image)]:[...stripImages,image(r.reference),image(r.refined)]);
+    if(seq!==version)return;
+    images=a;
+    if(region)byId('paired').src=r.image;
+    write('caption',(region?'Region ':'Section ')+name+' of '+list().length);
+    write('type',region ? (index===3?'Pilot window used during development.':'One of ten fixed comparison windows.') : 'The strip spans one turn. Select another section above.');
+    write('winding',r.turns.toFixed(3));write('modelz',region?r.spiral_z:3180);write('scanz',z.toFixed(0));
+    write('scanxy',r.centre_xyz.slice(0,2).map(n=>n.toFixed(1)).join(', '));
+    if(!region)write('stationNote','Section '+name+' of 12   ·   turn '+r.turns.toFixed(3)+'   ·   scan z '+z.toFixed(0));
+    write('xyLabel',' · Scan z = '+z.toFixed(0));
+    const d=region?r.displacement_p50_p95_max:data.strip.displacement_median_p95_max;
+    write('median',(9.596*d[0]).toFixed(1)+' µm');write('upper',(9.596*d[1]).toFixed(1)+' µm');
+    const issues=region && (r.baseline.opposing_triangle_normals || r.refined.opposing_triangle_normals);
+    byId('warning').className=issues?'note warn':'note';
+    write('warning',!region?'Displacements cover the whole turn. The short ticks show the chosen column. Scale bars are on the CT slices.':
+      issues?'Inspect this area closely. Flagged mesh cells rose from '+r.baseline.opposing_triangle_normals+' to '+r.refined.opposing_triangle_normals+'. Both fits are unreliable here.':
+      'Neither mesh has opposing triangle normals in this window. Check the cross-section for sheet changes.');
+    draw();arrange();byId('status').hidden=true;
+  }catch(e){
+    if(seq===version)write('status','Image unavailable. Please open the complete offline file.');
+  }
+}
+const xy=byId('xy'),Z=data.plane;
+let zoom=1, centre=[1408,1088], style='ctBoth',drag=null;
+function paintXY(){
+  if(mode!=='plane'||!images)return;
+  const c=xy.getContext('2d'), w=xy.width,h=xy.height,s=zoom/2;
+  centre=centre.map((n,i)=>{let side=i?2176:2816,d=side/(2*zoom);return Math.max(d,Math.min(side-d,n));});
+  const left=centre[0]-w/(2*s),top=centre[1]-h/(2*s);
+  c.drawImage(images[0],left,top,w/s,h/s,0,0,w,h);
+  const lines=(style==='ctOld'||style==='ctBoth'?['reference']:[]).concat(
+    style==='ctNew'||style==='ctBoth'?['refined']:[]);
+  for(const arm of lines){
+    c.beginPath();
+    Z[arm].xy.forEach(([x,y],i)=>{
+      let a=(x-Z.x[0]-left+.5)*s,b=(y-Z.y[0]-top+.5)*s;
+      if(i===0)c.moveTo(a,b);else c.lineTo(a,b);
+    });
+    c.setLineDash(style==='ctBoth' && arm==='refined' && zoom<=4 ? [14,10] : []);
+    c.lineJoin='round';c.lineWidth=5;c.strokeStyle='#081617';c.stroke();
+    c.lineWidth=2.5;c.strokeStyle=arm==='reference'?'#ffc45f':'#28ead7';c.stroke();
+  }
+  c.setLineDash([]);
+  const mm=zoom<=2?5:zoom<=8?1:0.5,len=1000*mm*s/Z.L2_micrometres;
+  c.fillStyle='rgba(5,18,18,.85)';c.fillRect(15,h-86,len+42,72);
+  c.fillStyle='white';c.font='25px sans-serif';c.fillText(mm+' mm',35,h-48);c.fillRect(35,h-36,len,5);
+  write('zoomLabel','z 3180 · '+zoom+'×');
+}
+function level(n){
+  zoom=Math.min(32,Math.max(1,n));
+  if(zoom===1)byId('jump').selectedIndex=0;
+  paintXY();
+}
+function whole(){
+  centre=[1408,1088];level(1);
+}
+if(Z){
+  byId('jump').replaceChildren(new Option('Whole turn',0),...Z.columns.map((j,i)=>new Option('Station '+fmt(i+1),i+1)));
+  byId('jump').onchange=e=>{
+    const i=e.target.selectedIndex-1;
+    if(i<0){whole();return;}
+    const [x,y]=Z.reference.xy[Z.columns[i]];
+    centre=[x-Z.x[0]+.5,y-Z.y[0]+.5];level(8);
+  };
+  byId('more').onclick=()=>level(zoom*2);
+  byId('less').onclick=()=>level(zoom/2);
+  byId('home').onclick=whole;
+  for(const key of ['ctOnly','ctOld','ctNew','ctBoth'])byId(key).onclick=()=>{
+    pressed(style,false);style=key;pressed(style,true);paintXY();
+  };
+  xy.onpointerdown=e=>{xy.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,...centre];};
+  xy.onpointermove=e=>{
+    if(!drag||!xy.hasPointerCapture(e.pointerId))return;
+    const r=xy.getBoundingClientRect(),f=2816/(zoom*r.width);
+    centre=[drag[2]+(drag[0]-e.clientX)*f,drag[3]+(drag[1]-e.clientY)*f];paintXY();
+  };
+  xy.onpointerup=xy.onpointercancel=()=>{drag=null;};
+  xy.onkeydown=e=>{
+    const step={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+    if(step){e.preventDefault();centre=centre.map((c,i)=>c+step[i]*256/zoom);paintXY();}
+  };
+}
+async function planeView(){
+  const seq=++version;
+  images=null;arrange();byId('status').hidden=false;write('status','Loading the XY slice…');
+  try{
+    const a=await image(Z.image);if(seq!==version)return;
+    images=[a];paintXY();arrange();byId('status').hidden=true;
+  }catch(e){if(seq===version)write('status','XY image unavailable.');}
+}
+function choose(key){
+  if(key==='regions')stripImages=null;
+  mode=key;pressed('regions',key==='regions');pressed('turn',key==='turn');
+  pressed('planeTab',key==='plane');
+  if(key==='plane'){planeView();return;}
+  byId('location').replaceChildren(...list().map((_,i)=>new Option((mode==='regions'?'Region ':'Section ')+fmt(i+1),i)));
+  load(0);
+}
+byId('prev').onclick=()=>load(index-1);
+byId('next').onclick=()=>load(index+1);
+byId('location').onchange=e=>load(Number(e.target.value));
+byId('regions').onclick=()=>choose('regions');
+byId('turn').onclick=()=>choose('turn');
+byId('planeTab').onclick=()=>choose('plane');
+byId('planeTab').hidden=!Z;
+if(!data.strip){byId('modes').hidden=!Z;byId('turn').hidden=true;byId('extra').hidden=true;}
+choose('regions');
+</script>
+</html>

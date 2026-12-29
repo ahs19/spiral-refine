@@ -1,0 +1,82 @@
+{
+  "checkpoint_io.py": [
+    2788,
+    "b952534f031761ec2c06dcd216482cd2edccc6f81037385447b3d2e72303280b"
+  ],
+  "checkpoint_migrations.py": [
+    6773,
+    "087afbff6409c4f550abc38886383926c4e55d4ef42450bff57dbb83fe12279c"
+  ],
+  "config.py": [
+    40674,
+    "cae2e73b2c20d7bd86bff6bd168456a08d0ed4db3d7908113b53927f2bd640e5"
+  ],
+  "devices.py": [
+    3891,
+    "593520ee8723dbbef7467861eb479f39b3d90c2c1366e973765e2d5c8227c790"
+  ],
+  "flatten_spiral_checkpoint.py": [
+    19087,
+    "6afc5a7e82b859ff403d9f0fcc1f3040688c018db5d4cc9b7599a717292de9bb"
+  ],
+  "flow_fields.py": [
+    56839,
+    "c0bf0ae02781c324f6a29ec5029dc9d6f551c6e2420f216c50016047b5de3afd"
+  ],
+  "flow_grad_smoothing.py": [
+    18865,
+    "6361d60d7bd6115d2c2a60d7a88a4d73734a6bd73d48144b755894d7aef8c51e"
+  ],
+  "flow_triton.py": [
+    124903,
+    "a9a547f7798970f5f8f9209346b9b1ed03a3dbfb0bc1351b687aafd611cdcf1c"
+  ],
+  "gap_parameterization.py": [
+    3493,
+    "81bd250cfc34947c0efa2076860bc89e322ea95456dc37ba3eade0a3d7071d50"
+  ],
+  "gap_triton.py": [
+    16397,
+    "59e9c7cb79979785172c67f25fe5bbbd5a5681393730fd5c6b79627d52f290fa"
+  ],
+  "geom_utils.py": [
+    7263,
+    "d2a969c65ddad6d5822907dac8a83d2c5ced8d496f3c392ba74c4adc325c4af6"
+  ],
+  "sample_spiral.py": [
+    12324,
+    "021083c61ba2245c11f4ef1587b2aa8b153592f3be9c5fa80a52c82547160be3"
+  ],
+  "satisfaction_metrics.py": [
+    53078,
+    "2885e4f8545f11294bbcd2193c967432cb044f84e4e7345b9b74138cef9fcc96"
+  ],
+  "spiral_helpers.py": [
+    65569,
+    "97340034227cf72a85606816f7c7e3eaed97c3453fa77deb5a3378465b6adc5d"
+  ],
+  "spiral_sampling.py": [
+    321,
+    "341acdbfacebf68658ac1af39df8130db948a8919551dfb677b15323fe9f6c43"
+  ],
+  "surface_orientation.py": [
+    3504,
+    "fafb3e93869168892fc12a0287c949639e4260cf5e85f90e326fd767f454894f"
+  ],
+  "tifxyz.py": [
+    20659,
+    "7b43b348baab6f710143a2efefa2ed3b1e26760054859a286cf4cbc4d742ca03"
+  ],
+  "transforms.py": [
+    29156,
+    "1d0c750740e49c2eda9401084e203834da70a84f6d29112c570f2b9e45a778de"
+  ],
+  "umbilicus.py": [
+    1332,
+    "07a8bd8d7b7fc0dc1947d7817e8cc7ad25a965915f6780147ce018d7c919c0ea"
+  ],
+  "cpp/spiral_sampling.cpp": [
+    60822,
+    "ade3f4dc42c4f72d86fc4b7341b04fd100b1b319c44a2d0c19b7c11178e61299"
+  ]
+}
