@@ -30,6 +30,24 @@ The development subset comprised 23 lines with mean L2 z in [2900, 3540] plus 10
 
 Per-line quarter-turn fractions improved on 49 and 48 of all 51 lines, including 27 and 26 of the 28 reserved lines. Line 001022 declined by 3.43 and 2.71 pp. Lines cluster around turns 49 to 53. The split tests transfer away from a development band, with no guarantee of spatial or statistical independence. There is no evidence here for accuracy on a new scan or across the full [atlas](inspect.md).
 
+### Do the gains depend on overlapping heights or large patches?
+
+The split used the **mean** height of the sampled points on each line. This left 1,853 of the 83,767 reserved samples inside the nominal development band. The two lines that enter it are 001001 and 001032. Development lines also extend beyond the band. Across *all* original points on the 23 development lines, the height range is 2857.703 to 3515.128 L2 voxels.
+
+We therefore checked two stricter subsets after the main analysis. For each, exclude an entire line if its full height range touches the indicated interval. Keep both seeds paired and retain the primary scoring rule.
+
+| Reserved lines | Lines | Sampled points | Quarter-turn gain, pp [90% interval] | Improved lines, seeds 1 and 2 |
+|---|---:|---:|---:|---:|
+| Original split by mean height | 28 | 83,767 | +2.948 [1.749, 4.033] | 27, 26 |
+| Entirely outside 2900 to 3540 | 26 | 77,772 | +2.892 [1.869, 3.804] | 25, 24 |
+| Entirely outside the full development trace range | 23 | 68,861 | +3.024 [2.023, 3.837] | 22, 21 |
+
+The last row excludes 001001, 001010, 001032, 001048 and 001049. Steps over half a turn fell from 70 to 23 and 72 to 21. These are post hoc checks of the correction on one scan. The line sets share fitted models, images and training inputs. Height separation alone cannot demonstrate generalisation to a new volume.
+
+Giving each of the 597 held patches equal weight yields +6.676 pp [5.357, 8.110], compared with +7.135 pp when pooling quads. For seeds 1 and 2 respectively, 456 and 454 patches improved, 118 and 112 worsened, and 23 and 31 tied. The aggregate gain includes local losses.
+
+[Replay the checks](../scripts/check_transfer.py) with `python scripts/check_transfer.py` from this checkout. Use `--data data` after fetching score inputs to compare the saved [height ranges](../results/transfer/line-extents.json) to every original point. [Detailed output](../results/transfer/summary.json) uses 4,000 paired draws from five height blocks for lines and ten for patches. Each analysis starts with random seed 0. These additional checks do not enter the published decision.
+
 ## Sudden jumps and sustained errors
 
 The primary test keeps every eighth trace point, unwraps winding and centres each line at its own median. A constant one-turn error can pass. It excludes points more than three turns from the median. Of 152,139 points, exclusions rose from 42 to 44 and from 36 to 42. Between consecutive scored points, steps larger than half a turn fell from 160 to 67 (−58.1%) and from 170 to 62 (−63.5%). No edge spans an exclusion.

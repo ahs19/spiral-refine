@@ -1,0 +1,18 @@
+{
+  "seed": 2,
+  "villa": "0bddf2757ea1e97572e86d06d448d8e4a7e207b3",
+  "torch": "2.16.0+cpu",
+  "correction_sha256": "4405bf9a155408e8e361b7adb01ef55094f2a999614056a122a1be68fcbd6b2f",
+  "winding": 51,
+  "step_l2": 20,
+  "grid_shape": [
+    402,
+    310
+  ],
+  "height_mask_differences_before_cleanup": 1,
+  "valid_direct": 115209,
+  "valid_moved": 115209,
+  "valid_both": 115209,
+  "different_mask_rows_columns": [],
+  "max_abs_component_error_l2": 0.0
+}

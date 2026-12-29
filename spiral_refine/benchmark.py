@@ -117,6 +117,10 @@ def benchmark(data: Dataset, seed, out, correction_path=None, progress=print):
 
     t0 = time.monotonic()
     out = Path(out)
+    if correction_path is None and any(
+        (folder / f"seed{seed}_refined.json").exists() for folder in (out, out / "protocol")
+    ):
+        raise ValueError("Existing refined scores for this seed. Use a new baseline directory.")
     data.verify([*SCORE, "anchors"])
     base = FR20(data.checkpoint(seed), data.file("axis"))
     lines = load_lines(data)

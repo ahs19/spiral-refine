@@ -17,16 +17,56 @@ Level 0 means full scan coordinates. Level 2 means the fitting grid, downsampled
 
 ## Use the original transform
 
-At [Villa revision 0bddf2757](https://github.com/ScrollPrize/villa/tree/0bddf2757ea1e97572e86d06d448d8e4a7e207b3/spiral-fitting), `flatten_spiral_checkpoint.py` gets its transform in `_export_source_surface`. After the original line that obtains it, wrap the transform before the first call to `transform.inv`. Pass the path to the checkpoint that produced that model. This check reads the checkpoint once.
+### Try one winding without editing Villa
+
+Use [the optional environment in the reproduction guide](reproduce.md), the verified score inputs, both correction files and the pinned Villa source on PYTHONPATH. From this checkout run
+
+```sh
+for seed in 1 2
+do
+  python scripts/check_villa_export.py --seed "$seed" \
+    --correction "runs/seed$seed.npz" --out "runs/export-check$seed"
+done
+```
+
+[The checker](../scripts/check_villa_export.py) supplies the original Villa exporter with a model built from verified tensors and substitutes its transform in memory. It compares applying the correction before export with moving the exported mesh afterwards. The exporter receives winding 51 at step 20 in L2, 9.596 µm per voxel. Each run writes three TIFXYZ folders and a comparison report. No Lasagna service is started.
+
+| FR20 seed | Direct export | Moved mesh | Valid in both | Different masks | Maximum absolute coordinate difference on shared vertices |
+|---|---:|---:|---:|---:|---:|
+| [1](../results/transfer/villa-export1.json) | 115,501 | 115,502 | 115,500 | 3 | 0 L2 |
+| [2](../results/transfer/villa-export2.json) | 115,209 | 115,209 | 115,209 | 0 | 0 L2 |
+
+Masks need separate attention. Villa clips the corrected coordinates to its height range before applying three erosion steps and keeping the largest connected component. Moving a saved grid preserves its existing holes. The pre-cleanup height masks differed at 10 and 1 vertices respectively. After cleanup the seed 1 discrepancies were at zero-based row and column pairs (388, 190), (388, 192) and (389, 185). Compare on common support and check boundaries before use. Exact coordinate agreement in this example establishes consistency between implementations. It provides no guarantee of correct physical winding or a collision-free surface.
+
+### Insert the wrapper into a trusted Villa checkout
+
+At [Villa revision 0bddf2757](https://github.com/ScrollPrize/villa/blob/0bddf2757ea1e97572e86d06d448d8e4a7e207b3/spiral-fitting/flatten_spiral_checkpoint.py), `checkpoint_path` is local to `main`. The exporter receives a loaded dictionary and needs an explicit path to verify the field. Use only trusted, digest-verified inputs. The upstream command loads a training checkpoint with pickle support before the adapter runs. For the numerical-tensors-only route, use the checker above.
+
+1. In the call to `_export_source_surface` in `main`, after `work / "source",` add these keyword arguments. This example assumes a seed 1 checkpoint and a correction path relative to the process working directory.
+
+```text
+            checkpoint_path=checkpoint_path,
+            correction_path=Path("runs/seed1.npz").resolve(strict=True),
+```
+
+2. In the definition of `_export_source_surface`, just after the existing `*,` add
+
+```text
+    checkpoint_path: Path,
+    correction_path: Path,
+```
+
+3. Keep the existing `transform = model.get_slice_to_spiral_transform()` line. Immediately below it insert
 
 ```python
-from spiral_refine.correction import Correction
-from spiral_refine.villa import VillaTransform
+    from spiral_refine.correction import Correction
+    from spiral_refine.villa import VillaTransform
 
-transform = model.get_slice_to_spiral_transform()
-field = Correction.load("runs/seed1.npz")
-transform = VillaTransform(transform, field, checkpoint_path)
+    field = Correction.load(correction_path)
+    transform = VillaTransform(transform, field, checkpoint_path)
 ```
+
+4. In that function's `save_combined_tifxyz` call, replace the source argument with `source="Refined PHerc0332 20251211183505 FR20 L2 via Villa",` so a later mesh command recognises the correction. Use the scan's L2 umbilicus and `--voxel-size-um 9.596` for these checkpoints. This integration check covers source surface export only. The downstream Lasagna flattening stage has not been tested here.
 
 The normal forward call takes scan-space **ZYX**. The `.inv(spiral_zyx)` call used for surface export returns scan-space **ZYX**. Both take float32 PyTorch tensors with final dimension 3. The correction itself runs on the CPU, so accelerator tensors incur a host transfer. Use this wrapper for inference. It does not propagate a training gradient. Keep the original winding order, pitch, coordinate scaling and subsequent flattening steps. Apply either this wrapper or the mesh command once per surface.
 

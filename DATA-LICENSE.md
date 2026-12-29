@@ -10,6 +10,10 @@ Credit **Vesuvius Challenge, Scroll Prize, Inc. and contributors**. The public [
 
 The distributed data and their derivatives are offered under **CC BY-NC 4.0**. These include the numerical corrections, the cropped example, meshes, image and measurement assets, the input catalogue, tables, and the data in the viewer and technical report. Keep the attribution and licence with these materials. Indicate modifications, provide a link to the licence and use the materials only for noncommercial purposes. A separate licence or permission may be required for other uses.
 
+## Dataset citation
+
+G. Angelotti, S. Parsons, S. Johnson, E. R. Dal Prà, J. Rudolph, P. Tafforeau, A. Mirone, P. Henderson, H. Schilling, F. McDonald, D. Josey, Y. Nader, C. S. Parker and W. B. Seales. [*Vesuvius Challenge - CT Scans of Herculaneum Papyri*](https://scrollprize.org/data#how-to-cite). Vesuvius Challenge. This work uses PHerc0332, scan 20251211183505.
+
 ## Origin and changes
 
 - The [scan of PHerc0332, ID 20251211183505](https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0332/volumes/20251211183505-2.399um-0.2m-78keV-masked.zarr/2/.zarray) is used at level 2. The figures resample and window the X-ray data, place fitted curves over XY images and compare model surfaces. No ink labels have been added.

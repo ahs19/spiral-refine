@@ -2,11 +2,11 @@
 
 **A CPU correction for virtual unrolling of PHerc0332 in the [Vesuvius Challenge](https://scrollprize.org/2026_open_problems).** A small shift between adjacent layers can mix unrelated fibres in a flattened image. Spiral Refine uses existing tracks and local sheet orientation to move a fitted surface closer to the traced papyrus. It works in both directions, keeps the original [FR20 weights](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/fr20/README.md) unchanged and exports standard TIFXYZ meshes.
 
-[**Technical note**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/Spiral-Refine.pdf) · [**Offline CT viewer**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/PHerc0332-compare.html) · [**Small working demo**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/spiral-refine-demo.zip) · [**All downloads**](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1)
+[**Technical note, revision 1**](docs/Spiral-Refine-rev1.pdf) · [**Offline CT viewer**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/PHerc0332-compare.html) · [**Small working demo**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/spiral-refine-demo.zip) · [**All downloads**](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1)
 
 ## How well does the correction follow hand tracings?
 
-On 51 hand-traced lines, the fraction of sampled points within a quarter turn of their line’s median winding rose by **3.34 percentage points**. Abrupt steps larger than half a turn fell by **58% and 64%** in the two fits. The direction of the effect held on the 28 lines reserved during development. A separate test using absolute fibre labels was inconclusive.
+On 51 hand-traced lines, the fraction of sampled points within a quarter turn of their line’s median winding rose by **3.34 percentage points**. Abrupt steps larger than half a turn fell by **58% and 64%** in the two fits. The gain was 2.95 points on 28 reserved lines. In a [post hoc check](docs/results.md#how-much-was-unseen) it was 3.02 points on the 23 whose full height ranges were disjoint from those of the development traces. A separate test using absolute fibre labels was inconclusive.
 
 | Test on the same scan | FR20 → refined, seed 1 | FR20 → refined, seed 2 | Mean change in pp unless indicated, paired 90% interval |
 |---|---:|---:|---:|
@@ -92,6 +92,10 @@ The correction introduces some new jumps. Long runs of large errors can grow eve
 - [Mesh and transform integration](docs/villa.md) and [visual inspection guide](docs/inspect.md)
 
 The [PHerc0332 catalogue](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/README.md) describes NTW as the later baseline. Its checkpoints were not published there. We compare the two available FR20 checkpoints directly. The [open problem](https://scrollprize.org/2026_open_problems) is to improve the global spiral fit under uncertain local evidence.
+
+## What changed since v0.1.1?
+
+The [frozen release](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1) remains available with its original [note](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/Spiral-Refine.pdf), fields, meshes and checksums. This checkout adds [height and patch sensitivity checks](scripts/check_transfer.py), a [tested Villa export example](docs/villa.md), safeguards against stale or incomplete score files and a revised note with the dataset citation. The fitting method, fields and primary scores are unchanged.
 
 ## Credit and licence
 

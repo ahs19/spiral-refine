@@ -1,6 +1,6 @@
 # Reproduce Spiral Refine
 
-Use the [v0.1.1 release](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1) and run commands from the root of the extracted source or checkout. Use a new Python environment and fresh output paths. The examples below use a POSIX shell unless marked PowerShell.
+Use the [v0.1.1 release assets](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1) and run commands from the root of this source checkout. For an exact copy of the original release use its tagged source. Revision 1 of the note and the supplementary transfer and Villa export checks require the updated checkout. Use a new Python environment and fresh output paths. The examples below use a POSIX shell unless marked PowerShell.
 
 | Goal | Requirements | What to check |
 |---|---|---|
@@ -24,6 +24,10 @@ python -m spiral_refine.demo --out runs/example
 ```
 
 The first script uses only the standard library. It recalculates the effects from the per-unit counts in [results](../results/). The second script uses NumPy and the saved patch heights to reproduce 16 intervals and 12 leave-one-group-out ranges per experiment. The archived results include a separate Windows CPU repeat. For new runs the interval script also checks this repeat when the results root contains a directory named `windows`. Neither script loads the FR20 model or executes the original decision code. The [small demo](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/spiral-refine-demo.zip) runs separately with the same four dependencies. See [the example](../examples/region-04/README.md) for coordinate tolerances.
+
+### Supplemental height and patch checks
+
+From this checkout, `python scripts/check_transfer.py` uses NumPy and the archived counts to replay [two stricter line selections and an equal-patch analysis](results.md#how-much-was-unseen). After installing the package and fetching score inputs in steps 2 and 3, run `python scripts/check_transfer.py --data data` to verify the table against the original point lists. Neither step changes the frozen comparison.
 
 ## 2. Install the package
 
@@ -95,6 +99,8 @@ done
 spiral-refine compare --scores runs/scores --out runs/scores/compared.json
 python scripts/replay.py runs/scores
 ```
+
+In this checkout, `compare` checks the expected FR20 checkpoint for each seed, correction digest format, count bounds and the frozen IDs, sizes and line split before resampling. This also rejects the same accidental omission across both seeds and arms. It checks the records supplied. It cannot establish that the recorded correction digest belongs to the field you intended to test. Compare it with the actual file and use a fresh output folder for each experiment. This checkout refuses a baseline-only run if it would leave a previous refined score for the same seed alongside it.
 
 Each `score` invocation measures the checkpoint and its correction with the same code. It writes detailed files plus compact inputs in `protocol/`. Check `minus_published` for baseline discrepancies and the SHA-256 fields for input identity. Expect about +3.34 pp on the quarter-turn test, +7.14 pp on patches and −0.67 pp on absolute fibre error. Use both seeds. Floating-point changes can move individual samples across thresholds. Compare counts and paired effects before drawing conclusions. See [the observed differences](results.md).
 
@@ -213,7 +219,7 @@ python scripts/check_meshes.py --atlas runs/atlas --crossing examples/crossing
 python scripts/check_strip.py --villa
 ```
 
-On Windows set `$env:PYTHONPATH = (Resolve-Path runs/villa-src).Path` in PowerShell. The interval script here expects all three score directories from sections 4 and 7. The final two checks require the meshes from section 6. They verify the original Villa reader, the 18 atlas seams, mesh counts and coordinates. The [integration guide](villa.md) explains the model wrapper. The [results](results.md) separate the transformation, frozen line and anchor, and compiled patch comparisons.
+On Windows set `$env:PYTHONPATH = (Resolve-Path runs/villa-src).Path` in PowerShell. The interval script here expects all three score directories from sections 4 and 7. The final two checks require the meshes from section 6. They verify the original Villa reader, the 18 atlas seams, mesh counts and coordinates. The [integration guide](villa.md) gives an optional matched export test using the original Villa exporter on winding 51. The [results](results.md) separate the transformation, frozen line and anchor, and compiled patch comparisons.
 
 ## Source and reuse
 

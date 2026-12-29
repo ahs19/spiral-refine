@@ -7,12 +7,74 @@ threshold associated with this test.
 
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 from pathlib import Path
 
 import numpy as np
 
 from .data import Dataset
+from .fr20 import CHECKPOINTS
+from .metrics import DEVELOPMENT_Z
+
+# Frozen identities and sample sizes, independent of model predictions. Derived
+# from scores_trim.json (either seed) and the trace split in docs/protocol.md.
+# Each line is ID, total samples and, for traces only, subset. Join fields by
+# tab and sorted rows by LF, without a trailing newline. Patch sizes are
+# frozen_area / 400. Fibre sizes are the original held record counts.
+_COHORT = {
+    "lines": "bbea21fb13a6d37470b8ead98932e0164ae5c76b5856d7c2904690d4a238f2e2",
+    "fibres": "37a75cb84e376c53c4c75661ba2d4b79f50acd89269dfbf33e6ec0e60223d126",
+    "patches": "530e981f5197c8c2e41bd4d307ad567b62ebf3e4461b5abed23a75348ac68e1f",
+}
+
+
+def validate_score(score, seed, arm):
+    """Reject incomplete or substituted populations before making a decision."""
+    if (
+        score["seed"] != seed
+        or score["arm"] != arm
+        or score["checkpoint_sha256"] != CHECKPOINTS[seed]
+    ):
+        raise ValueError("Mismatched FR20 checkpoint, seed or comparison arm")
+    correction = score["correction_sha256"]
+    if arm == "reference":
+        if correction is not None:
+            raise ValueError("The reference must have no correction")
+    elif not isinstance(correction, str) or not re.fullmatch("[0-9a-f]{64}", correction):
+        raise ValueError("Missing or malformed correction digest")
+
+    for group, key, identity, counts in [
+        ("lines", "per_line", "seq", ("points", "scored", "n025", "n05", "jumps")),
+        ("patches", "per_patch", "name", ("quads", "satisfied")),
+        ("fibres", "per_fibre", "fibre", ("n", "off")),
+    ]:
+        rows = []
+        for item in score[group][key]:
+            numbers = [item[k] for k in counts]
+            if any(type(x) is not int or x < 0 for x in numbers) or numbers[0] <= 0:
+                raise ValueError(f"Invalid counts for {group}")
+            name = item[identity]
+            if not isinstance(name, str) or any(c in name for c in "\t\r\n"):
+                raise ValueError(f"Invalid identity for {group}")
+            record = f"{name}\t{numbers[0]}"
+            if group == "lines":
+                total, scored, q, h, jumps = numbers
+                if not (q <= h <= scored <= total and jumps < scored):
+                    raise ValueError("Invalid trace counts")
+                z = item["mean_z"]
+                if type(z) not in (float, int) or not np.isfinite(z):
+                    raise ValueError("Invalid trace height")
+                subset = "development" if DEVELOPMENT_Z[0] <= z <= DEVELOPMENT_Z[1] else "held"
+                if item["subset"] != subset:
+                    raise ValueError("Line subset disagrees with its mean height")
+                record += f"\t{subset}"
+            elif numbers[1] > numbers[0]:
+                raise ValueError(f"Count exceeds population for {group}")
+            rows.append(record)
+        if hashlib.sha256("\n".join(sorted(rows)).encode("utf8")).hexdigest() != _COHORT[group]:
+            raise ValueError(f"Expected the complete frozen cohort for {group}")
 
 
 def blocks(n, count):
@@ -94,12 +156,7 @@ def compare(data: Dataset, folder, n=4000):
     ]
     for i, row in enumerate(scores):
         for j, r in enumerate(row):
-            if (
-                r["seed"] != j + 1
-                or r["arm"] != ("reference", "refined")[i]
-                or (r["checkpoint_sha256"] != scores[0][j]["checkpoint_sha256"])
-            ):
-                raise ValueError("Mismatched model comparisons")
+            validate_score(r, j + 1, ("reference", "refined")[i])
 
     def arrays(section, rows, key, cols, sorter, select=lambda row: True):
         stores = []

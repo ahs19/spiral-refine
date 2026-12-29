@@ -107,7 +107,14 @@ class Note:
         if self.y > 797:
             print("CHECK HEIGHT", self.n)
         self.rule(802)
-        self.line(L, 810, "Technical note   /   v0.1.1   /   29 December 2026", 8, "Body", SUB)
+        self.line(
+            L,
+            810,
+            "Technical note   /   v0.1.1, revision 1   /   29 December 2026",
+            8,
+            "Body",
+            SUB,
+        )
         self.line(R - 48, 810, "Code and data", 8, "Strong", GREEN, "right", TAG)
         self.line(R, 810, f"{self.n:02d} / 09", 8, "Strong", INK, "right")
         self.pdf.showPage()
@@ -316,7 +323,7 @@ def report(path):
     )
     n.plot("effects.png")
     n.caption(
-        "Figure 2. A positive change favours the correction except for fibre error. The reserved subset excludes the highlighted band. Trace 001022 lost 3.43 and 2.71 points. The two seeds share evidence and evaluation units."
+        "Figure 2. A positive change favours the correction except for fibre error. The shaded band selects lines by mean height. Trace 001022 lost 3.43 and 2.71 points. The two seeds share evidence and evaluation units."
     )
     n.head("What the paired scores measure")
     n.para(
@@ -327,16 +334,17 @@ def report(path):
     )
     n.head("How much independence is there?")
     n.para(
-        "Settings were selected on 23 lines at mean z 2900 to 3540 and 104 other patches. On the remaining 28 lines, 27 improved for seed 1 and 26 for seed 2. Both reference scores were already known. Nearby traces can overlap. The gain on the reserved lines is a within-scan transfer check."
+        "We selected settings on 23 lines with mean z from 2900 to 3540 and 104 other patches. Both reference scores were known. Of the 28 reserved lines, 27 improved for seed 1 and 26 for seed 2. Five enter the full height range of the development traces. Excluding all five in a post hoc check left a gain of 3.02 points [2.02, 3.84] on 23 lines."
     )
     n.para(
-        "The 90% intervals use paired resampling of ten blocks ordered by height, five blocks for the reserved lines and whole fibres for the absolute test. The full-line gain stayed positive with five blocks and ranged from 3.05 to 3.58 points on omitting one of ten blocks. These intervals describe variation across units within this scan."
+        "Paired 90% intervals resample ten height blocks for lines or patches, five for reserved subsets and whole fibres for the absolute test. Omitting one of ten blocks gave gains of 3.05 to 3.58 points on the line test. These checks address variation within one scan."
     )
     n.links(
         [
             ("Frozen evaluation plan", REPO + "/blob/v0.1.1/docs/protocol.md"),
             ("Paired counts", REPO + "/tree/v0.1.1/results/scores"),
             ("Offline replay", REPO + "/blob/v0.1.1/scripts/replay.py"),
+            ("Height checks", REPO + "/blob/main/docs/results.md"),
         ]
     )
     n.finish()
@@ -541,7 +549,10 @@ def report(path):
     )
     n.head("Sources and reuse")
     n.para(
-        "The software is MIT licensed and includes the Villa notice. CT, annotations, meshes, figures and derived data are credited to the Vesuvius Challenge, Scroll Prize, Inc. and contributors under CC BY-NC 4.0. Changes include spatial correction, sampling, measurement and graphical overlays. OpenAI Codex assisted with research, implementation, experiments, analysis, testing and writing."
+        "G. Angelotti, S. Parsons, S. Johnson, E. R. Dal Prà, J. Rudolph, P. Tafforeau, A. Mirone, P. Henderson, H. Schilling, F. McDonald, D. Josey, Y. Nader, C. S. Parker and W. B. Seales. Vesuvius Challenge - CT Scans of Herculaneum Papyri. Vesuvius Challenge. PHerc0332, scan 20251211183505."
+    )
+    n.para(
+        "Credit for CT, annotations and derived data goes to Vesuvius Challenge, Scroll Prize, Inc. and contributors under CC BY-NC 4.0. Changes include correction, sampling, measurement and overlays. The software is MIT licensed with the Villa notice. OpenAI Codex assisted with research, implementation, experiments, testing, analysis and writing."
     )
     n.links(
         [
@@ -553,8 +564,9 @@ def report(path):
     )
     n.links(
         [
-            ("Full reproduction guide", REPO + "/blob/v0.1.1/docs/reproduce.md"),
-            ("Attribution", REPO + "/blob/v0.1.1/DATA-LICENSE.md"),
+            ("Full reproduction guide", REPO + "/blob/main/docs/reproduce.md"),
+            ("Attribution", REPO + "/blob/main/DATA-LICENSE.md"),
+            ("Dataset citation", "https://scrollprize.org/data#how-to-cite"),
             ("Versioned release", TAG),
         ]
     )
