@@ -1,6 +1,6 @@
 # Reading the CT comparisons
 
-[Download the offline viewer](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/PHerc0332-compare.html) and open it locally. The images, measurements and code are embedded. The [strip archive](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/PHerc0332-strip.zip) provides the underlying intensity rasters, meshes and scan-plane coordinates.
+[Download the offline viewer](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/PHerc0332-compare.html) and open it locally. The images, measurements and code are embedded. The [strip archive](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/PHerc0332-strip.zip) provides the underlying intensity rasters, meshes and scan-plane coordinates.
 
 Start with the whole XY view. Turn off the overlays to locate a layer in the CT, zoom in, then toggle FR20 (gold) and refined (teal). Where the two paths separate, follow the layer in both directions. A brighter rendering may come from sampling a **different** layer. The section underneath is useful for judging that risk. Some regions have no unambiguous path.
 
@@ -49,8 +49,8 @@ The two polylines measure 64.12 and 64.01 mm. The median distance between corres
 
 ## A wider surface for inspection
 
-The [atlas](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/PHerc0332-atlas.zip) covers turns 57.499 to 11.501 and z 920 to 8136 at an eight-voxel L2 stride. It supplies 19 corrected L0 TIFXYZ tiles with 23,901 distinct columns and 903 rows. Consecutive tiles share one column. All 18 seams matched in the [Villa readback](../results/atlas/mesh-check.json).
+The [atlas](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/PHerc0332-atlas.zip) covers turns 57.499 to 11.501 and z 920 to 8136 at an eight-voxel L2 stride. It supplies 19 corrected L0 TIFXYZ tiles with 23,901 distinct columns and 903 rows. Consecutive tiles share one column. All 18 seams matched in the [Villa readback](../results/atlas/mesh-check.json).
 
-After clipping against the inset shell, the exporter masks vertices of suspect quads, including nonpositive triangle-normal dot products and sides longer than three grid steps. This removes a further 262,661 cells including neighbours. The [index](../results/atlas/index.json) reports 20,595,313 usable quads out of 21,557,800. Gaps are intentional. None of these counts represents readable area. Most of this grid lies outside the narrow range of the hand-traced test.
+After clipping against the inset shell, the exporter masks vertices of suspect quads, including nonpositive triangle-normal dot products and sides longer than three grid steps. This removes a further 262,661 cells including neighbours. The v0.1.0 export retained 20,595,313 of 21,557,800 cells at this stage. A later [intersection check](contacts.md) implicated 139 cells in 14 tiles. Masking all their corners removed 600 cells including neighbours. The [v0.1.1 index](../results/atlas/index.json) reports 20,594,713 retained cells. Keep only quads with four valid corners. A renderer that fills holes or interpolates a new mesh changes the geometry being checked. Gaps are intentional. None of these counts represents readable area. Most of this grid lies outside the narrow range of the hand-traced test.
 
-[Reproduce the figures](reproduce.md) · [Interpret the numerical evidence](results.md) · [Data credit and licence](../DATA-LICENSE.md)
+[Inspect the weakly supported crossing on an oblique CT section](../examples/crossing/) · [Reproduce the figures](reproduce.md) · [Interpret the numerical evidence](results.md) · [Data credit and licence](../DATA-LICENSE.md)

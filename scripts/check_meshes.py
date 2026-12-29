@@ -36,7 +36,7 @@ def check_tile(path, expected):
     return xyz[:, 0].copy(), xyz[:, -1].copy(), mesh.uuid
 
 
-def check(out, example, atlas=None):
+def check(out, example, atlas=None, crossing=None):
     import torch
 
     demo = json.loads((example / "demo.json").read_text())
@@ -69,6 +69,19 @@ def check(out, example, atlas=None):
             "valid_quads": count,
             "shared_edges": len(tiles) - 1,
         }
+    if crossing:
+        data = json.loads((crossing / "windows.json").read_bytes())
+        report["crossing"] = {}
+        for arm in ("reference", "refined"):
+            rows = data[arm]["windows"]
+            if [r["name"] for r in rows] != [arm + "-outer", arm + "-inner"]:
+                raise ValueError("Unexpected window names or order")
+            for row in rows:
+                _, _, uid = check_tile(crossing / row["name"], row)
+                if uid in ids:
+                    raise ValueError("Duplicate window identifier")
+                ids.add(uid)
+                report["crossing"][row["name"]] = row["valid_quads"]
     report["distinct_mesh_ids"] = len(ids)
     dump(out, report)
     print(json.dumps(report, indent=2))
@@ -78,6 +91,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--example", type=Path, default=Path("examples/region-04"))
     p.add_argument("--atlas", type=Path)
+    p.add_argument("--crossing", type=Path, help="Optional paired high-resolution TIFXYZ windows.")
     p.add_argument("--out", type=Path, default=Path("runs/mesh-check.json"))
     args = p.parse_args()
-    check(args.out, args.example, args.atlas)
+    check(args.out, args.example, args.atlas, args.crossing)

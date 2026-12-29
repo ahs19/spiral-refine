@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -199,6 +200,11 @@ def main():
     band = Band(**{name: getattr(args, name) for name in asdict(Band())})
     report = export_atlas(args.out, model, Shell(d), band)
     print(json.dumps({k: v for k, v in report.items() if k != "tiles"}, indent=2))
+    print(
+        "Local shape checks only. Before use, check contacts across the entire mesh. "
+        "See https://github.com/ahs19/spiral-refine/blob/v0.1.1/docs/contacts.md",
+        file=sys.stderr,
+    )
 
 
 if __name__ == "__main__":

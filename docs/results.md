@@ -63,6 +63,8 @@ The [prespecified half-strength field](../results/half/compared.json) gained 2.1
 
 ## Do other implementations agree?
 
+A separate [Windows native CPU repeat](../results/windows/compared.json), using an installed wheel and the same frozen inputs, gave +3.336 pp on the 51 lines, +2.946 pp on the 28 reserved lines, +7.135 pp on patches and −0.666 pp on absolute fibre error. Both the [promotion](../results/windows/promotion.txt) and [S1](../results/windows/s1-decision.txt) decisions matched. These are repeated measurements of the same data. We keep the original Linux totals as the primary result.
+
 1. **Published reference.** The native CPU reference differs from the original published totals by −1 and −3 quarter-turn hits, −1 and +1 jumps, −1 and −1 satisfied quads, and zero fibre misses. Small net counts can conceal offsetting differences. See `minus_published` in the reference files for [seed 1](../results/scores/seed1_reference.json) and [seed 2](../results/scores/seed2_reference.json).
 2. **Original transform.** With the [Villa PyTorch transform](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/fr20/README.md) and this package’s metric code, the [paired result](../results/villa/compared.json) is +3.335 pp on lines and +7.137 pp on patches. The same local verdict follows.
 3. **Original line and anchor functions.** An [adapter](../scripts/check_frozen.py) supplies the verified transform and remaps the input locations to the [frozen S1 code](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/eval/frozen_s1_scorer/s1_score.py). This gives 59.988% to 63.349% with 161 to 66 jumps for [seed 1](../results/diagnostics/frozen1.json), and 60.036% to 63.344% with 169 to 62 for [seed 2](../results/diagnostics/frozen2.json). The patch test is separate.
@@ -87,6 +89,10 @@ Two additional exploratory checks keep the target fixed and project radially in 
 - For [absolute fibre labels](../results/diagnostics/absolute.json), the equal-fibre change was −0.139 L2 voxel, or −1.33 µm [−3.37, +1.14]. Thirteen fibres improved and nine worsened. Both maxima rose. The combined 0.45-turn and 6-voxel hit rate changed by +1.054 pp [−1.699, +3.615]. No point was rejected by the phase check and the aligned integers agreed. These data leave absolute accuracy unresolved.
 
 The added warp was probed at 46,349 locations per fit. The minimum finite-difference Jacobian determinants were 0.486 and 0.484. Maximum per-axis round-trip error was 0.000489 L2 voxel or less. These numbers concern the additional warp alone. See the [method](method.md) for its mathematical limit and the [visual comparisons](inspect.md) for a local breakdown in window 10. No claim of recovered writing follows from these measurements.
+
+## Geometry of the delivered meshes
+
+The uniform-grid atlas can have crossings even when the additional warp is locally well behaved. On the 20,572,781 valid cells shared by the seed 1 control and the original corrected atlas, we found no triangle contacts in FR20 and 344 in the corrected export, implicating 120 cells. This is an adverse result for coarse, unscreened meshes. The [mesh checks](contacts.md) address this separate issue, including every compatible choice of the two cell diagonals. They led to a small mask change in v0.1.1 after the benchmark was frozen. The full-turn example, coefficients and scored observations have not changed.
 
 ## Baseline scope
 

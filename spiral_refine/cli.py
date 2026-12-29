@@ -80,7 +80,7 @@ def parser():
                 "--dry-run", action="store_true", help="report sizes without network requests"
             )
     p = sub.add_parser(
-        "coefficients", help="fetch a digest-checked v0.1.0 correction (CC BY-NC 4.0)"
+        "coefficients", help="fetch a digest-checked v0.1.1 correction (CC BY-NC 4.0)"
     )
     seed(p)
     p.add_argument("--out", type=Path, default=Path("runs"))
@@ -132,6 +132,16 @@ def progress(msg):
     print(msg, flush=True)
 
 
+def report_mesh(info):
+    print(json.dumps(info, indent=2))
+    print(
+        "This export has not been checked for self-intersections. Coarse sampling can "
+        "cause crossings. Check the mesh before use. "
+        "https://github.com/ahs19/spiral-refine/blob/v0.1.1/docs/contacts.md",
+        file=sys.stderr,
+    )
+
+
 def run(args):
     if args.cmd == "catalogue":
         for key in sorted({e.group for e in entries()}):
@@ -149,7 +159,7 @@ def run(args):
             level=args.level,
             seed=args.seed,
         )
-        print(json.dumps(info, indent=2))
+        report_mesh(info)
         return
     data = Dataset(args.data)
     if args.cmd in ("fetch", "verify"):
@@ -184,7 +194,7 @@ def run(args):
         if args.correction:
             model = Refined(model, Correction.load(args.correction))
         info = export_window(args.out, model, region, Shell(data), args.level)
-        print(json.dumps(info, indent=2))
+        report_mesh(info)
 
 
 def main(argv=None):

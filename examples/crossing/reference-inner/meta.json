@@ -1,0 +1,28 @@
+{
+  "scale": [
+    0.25,
+    0.25
+  ],
+  "bbox": [
+    [
+      8519.9140625,
+      4339.6845703125,
+      23851.47265625
+    ],
+    [
+      9368.7109375,
+      4852.85107421875,
+      24670.6953125
+    ]
+  ],
+  "area_vx2": 575424,
+  "area_cm2": 0.03311680780224,
+  "format": "tifxyz",
+  "type": "seg",
+  "uuid": "772c7074-209d-5374-99cb-0bbe1c67539b",
+  "source": "Reference PHerc0332 20251211183505 FR20 seed 1 L0. Local inner window from nominal cell (640, 3965).",
+  "spiral_refine_level": 0,
+  "grid_orientation": {
+    "z_direction_is_top_to_bottom": null
+  }
+}

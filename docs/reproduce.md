@@ -1,13 +1,14 @@
 # Reproduce Spiral Refine
 
-Use the [v0.1.0 release](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.0) and run commands from the root of the extracted source or checkout. Use a new Python environment and fresh output paths. The examples below use a POSIX shell unless marked PowerShell.
+Use the [v0.1.1 release](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1) and run commands from the root of the extracted source or checkout. Use a new Python environment and fresh output paths. The examples below use a POSIX shell unless marked PowerShell.
 
 | Goal | Requirements | What to check |
 |---|---|---|
-| Replay the published counts | Python 3.10+ | All three comparisons, offline |
+| Replay the published counts | Python 3.10+ | Four archived comparisons, offline |
 | Move the example mesh | Four packages, no compiler | 20,453 vertices against the expected TIFXYZ |
 | Move a full mesh | One matching coefficient file, about 180 MB, and the package | [Seed, scale, mask and export](villa.md) |
 | Rescore both fits | Native C++17 build, two fields and score inputs | [Paired effects and regressions](results.md) |
+| Rebuild the corrected atlas from the original ZIP | Installed package and the [first release](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.0) | [Mask, geometry, checksums and seams](contacts.md) |
 | Refit from public inputs | Native build, PyAMG, larger input cache | Settings, residuals and rescored output |
 | Regenerate CT or use upstream implementations | Additional downloads detailed below | [Matched views](inspect.md) and alternative checks |
 
@@ -22,7 +23,7 @@ python scripts/intervals.py
 python -m spiral_refine.demo --out runs/example
 ```
 
-The first script uses only the standard library. It recalculates the effects from the per-unit counts in [results](../results/). The second script uses NumPy and the saved patch heights to reproduce 16 intervals and 12 leave-one-group-out ranges per experiment. Neither script loads the FR20 model or executes the original decision code. The [small demo](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/spiral-refine-demo.zip) runs separately with the same four dependencies. See [the example](../examples/region-04/README.md) for coordinate tolerances.
+The first script uses only the standard library. It recalculates the effects from the per-unit counts in [results](../results/). The second script uses NumPy and the saved patch heights to reproduce 16 intervals and 12 leave-one-group-out ranges per experiment. The archived results include a separate Windows CPU repeat. For new runs the interval script also checks this repeat when the results root contains a directory named `windows`. Neither script loads the FR20 model or executes the original decision code. The [small demo](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/spiral-refine-demo.zip) runs separately with the same four dependencies. See [the example](../examples/region-04/README.md) for coordinate tolerances.
 
 ## 2. Install the package
 
@@ -73,7 +74,7 @@ do
 done
 ```
 
-The dry run lists 2,457 files totalling 7,802,385,963 bytes for both seeds including fitting, scoring, comparisons and export. It excludes the correction downloads, CT, decision scripts, Villa source and development-only subset. The score and compare fetches above avoid the full training download. The release fields are checked against the digests in [the downloader](../spiral_refine/data.py). Manually downloaded files may also be placed at `runs/seed1.npz` and `runs/seed2.npz` after checking [SHA256SUMS](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/SHA256SUMS).
+The dry run lists 2,457 files totalling 7,802,385,963 bytes for both seeds including fitting, scoring, comparisons and export. It excludes the correction downloads, CT, decision scripts, Villa source and development-only subset. The score and compare fetches above avoid the full training download. The release fields are checked against the digests in [the downloader](../spiral_refine/data.py). Manually downloaded files may also be placed at `runs/seed1.npz` and `runs/seed2.npz` after checking [SHA256SUMS](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/SHA256SUMS).
 
 For moving a matching mesh, only the field and mesh are needed. See [integration](villa.md). For generating a new surface, add the export inputs.
 
@@ -153,10 +154,13 @@ The [seed 1](../results/fit/seed1.fit.json) and [seed 2](../results/fit/seed2.fi
 The [report](../scripts/report.py) can be rendered directly from the checked-in measurements and figures. Its text and layout document the published run. The viewer can be built immediately with the ten local windows.
 
 ```sh
+python scripts/contacts/plot.py --out runs/contacts.png
 python scripts/report.py --out runs/Spiral-Refine.pdf
 python scripts/build_viewer.py --out runs/ten-windows.html
 python scripts/pack_demo.py --out runs/spiral-refine-demo.zip
 ```
+
+The atlas also uses a separate C++17 contact checker. [Compile and test it](contacts.md) before running the final four atlas commands. A short alternative in that guide rebuilds the corrected atlas directly from v0.1.0 using only Python and the installed package.
 
 To sample CT again, first finish the score and export fetches and the seed 1 audit above. CT chunks are additional public data in `data/ct/`. The strip touches 1,265 uncompressed 128-cubes, with additional chunks for the fixed XY plane and other views. Each full chunk is 2 MiB. Refer to the [strip](../results/strip/ct-chunks.json) and [plane](../results/plane/ct-chunks.json) inventories. Add `--offline` to CT commands if the cache is complete. On a transient download failure retry with the same verified cache. Use fresh destinations for completed exports.
 
@@ -168,12 +172,14 @@ python -m spiral_refine.plane
 python scripts/check_strip.py
 python scripts/plates.py --results runs/scores --strip runs/strip --plane runs/plane --out runs/figures
 python scripts/build_viewer.py --figures runs/figures --strip runs/strip --plane runs/plane --out runs/PHerc0332-compare.html
-python -m spiral_refine.atlas --seed 1 --correction runs/seed1.npz --out runs/atlas
 python scripts/pack_assets.py strip --out runs/PHerc0332-strip.zip
+python -m spiral_refine.atlas --seed 1 --correction runs/seed1.npz --out runs/atlas-raw
+python scripts/contacts/screen.py --source runs/atlas-raw --report runs/input-contacts.json --out runs/atlas
 python scripts/pack_assets.py atlas --out runs/PHerc0332-atlas.zip
+python scripts/contacts/verify.py --source runs/atlas-raw --report runs/input-contacts.json --screened runs/PHerc0332-atlas.zip --out runs/final-contacts.json
 ```
 
-The atlas needs the checkpoint, axis and shell but no CT. The paired strip includes a separate mesh transfer check. Allow for fresh mesh UUIDs, software-dependent rasterisation and compression differences. The [viewer test](../scripts/test_viewer.cjs) exercises the local template and embedded pictures with a minimal DOM and real Canvas. An optional Node.js 24 check from the root is
+The atlas needs the checkpoint, axis and shell but no CT. The first export applies local masks only. Test each fresh export on its own coordinates. The checker above expects the standard seed 1 atlas with its default grid. Different resolutions or extents require a new geometric test. The paired strip includes a separate mesh transfer check. Allow for fresh mesh UUIDs, software-dependent rasterisation and compression differences. The [viewer test](../scripts/test_viewer.cjs) exercises the local template and embedded pictures with a minimal DOM and real Canvas. An optional Node.js 24 check from the root is
 
 ```sh
 npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100
@@ -203,7 +209,7 @@ do
 done
 python scripts/check_protocol.py --scores runs/villa
 python scripts/intervals.py --results runs --prepare-from data --heights runs/patch-z.json
-python scripts/check_meshes.py --atlas runs/atlas
+python scripts/check_meshes.py --atlas runs/atlas --crossing examples/crossing
 python scripts/check_strip.py --villa
 ```
 
@@ -211,4 +217,4 @@ On Windows set `$env:PYTHONPATH = (Resolve-Path runs/villa-src).Path` in PowerSh
 
 ## Source and reuse
 
-Download [SHA256SUMS](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/SHA256SUMS) alongside the release assets. Use `sha256sum -c SHA256SUMS` for the full set, or compare an individual file with `Get-FileHash -Algorithm SHA256` in PowerShell. The example and mesh archives also contain internal manifests. Read the [licences and credits](../DATA-LICENSE.md) before reusing the data products.
+Download [SHA256SUMS](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/SHA256SUMS) alongside the release assets. Use `sha256sum -c SHA256SUMS` for the full set, or compare an individual file with `Get-FileHash -Algorithm SHA256` in PowerShell. The example and mesh archives also contain internal manifests. Read the [licences and credits](../DATA-LICENSE.md) before reusing the data products.

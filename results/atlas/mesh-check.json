@@ -6,7 +6,7 @@
   },
   "atlas": {
     "tiles": 19,
-    "valid_quads": 20595313,
+    "valid_quads": 20594713,
     "shared_edges": 18
   },
   "distinct_mesh_ids": 21

@@ -23,3 +23,6 @@ runs/
 *.lib
 *.whl
 node_modules/
+*.exe
+scripts/contacts/contacts
+

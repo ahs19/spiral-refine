@@ -14,19 +14,29 @@
   "columns": 23901,
   "nominal_first_turn": 57.498863643352976,
   "nominal_last_turn": 11.500696516496216,
-  "valid_quads": 20595313,
   "all_quads": 21557800,
-  "nominal_cm2": 1213.7488995626293,
-  "triangle_area_cm2": 1489.5475632141968,
+  "valid_quads": 20594713,
+  "nominal_cm2": 1213.7135396076853,
+  "triangle_area_cm2": 1489.5125982195343,
   "opposing_triangle_normals": 0,
+  "contact_mask": {
+    "strategy": "Mask all four vertices of both quads in every confirmed pair.",
+    "input_quads": 20595313,
+    "triangle_pair_defects": 425,
+    "affected_quads": 139,
+    "vertices_masked": 355,
+    "quads_removed": 600,
+    "retained_quads": 20594713,
+    "retained_vertices": 20709162
+  },
   "tiles": [
     {
-      "valid_vertices": 1024312,
+      "valid_vertices": 1024230,
       "vertices": 1156743,
-      "valid_quads": 1015543,
+      "valid_quads": 1015408,
       "opposing_triangle_normals": 0,
-      "triangle_area_cm2": 67.48252529833772,
-      "nominal_cm2": 59.849257872824325,
+      "triangle_area_cm2": 67.47722793200818,
+      "nominal_cm2": 59.84130188296192,
       "level": 0,
       "directory": "PHerc0332-s1-01",
       "start": 0,
@@ -34,21 +44,22 @@
       "first_turn": 57.498863643352976,
       "last_turn": 56.00124009786896,
       "shell_quads": 1025532,
-      "removed_quads": 9989,
+      "removed_quads": 10124,
+      "contact_quads_removed": 135,
       "sha256": {
-        "meta.json": "884b3baf64a43bd00bc7eecbaaf1343a42b22434942b167ed124787c644edbfd",
-        "x.tif": "d6da7e16631352c48c17b2fd288f6e5bc33a8552fcc9c9640794b1f8a24390b0",
-        "y.tif": "e3d06a24df46c85420730f994167404a0240e347f207b72094490e3393b60a7e",
-        "z.tif": "1d5db60d1b909d2e5ef41521f0f6421f08df61f5674416aa78bbcbbf40fd16e0"
+        "meta.json": "2093c86e9dc5c58afc067a1c237972f76a45a5fd6f4ab3b0a600bfb143527604",
+        "x.tif": "58df92b4396044809c6f0811cf97e109e20889171dda764b9af9e8db6a812d62",
+        "y.tif": "d1edaa0bbb860f79e0f4251f8f210ac2b7d7ed7fedc53320b9e6ac7ff7fa18db",
+        "z.tif": "23576f891526723e501ed2b7a06ed7c1d595f337017d255d4851dc9e4add7b5f"
       }
     },
     {
-      "valid_vertices": 1010583,
+      "valid_vertices": 1010521,
       "vertices": 1156743,
-      "valid_quads": 1001952,
+      "valid_quads": 1001849,
       "opposing_triangle_normals": 0,
-      "triangle_area_cm2": 69.22551293264088,
-      "nominal_cm2": 59.04829596008449,
+      "triangle_area_cm2": 69.21832942615394,
+      "nominal_cm2": 59.04222583448577,
       "level": 0,
       "directory": "PHerc0332-s1-02",
       "start": 1280,
@@ -56,21 +67,22 @@
       "first_turn": 56.00124009786896,
       "last_turn": 54.46245004332282,
       "shell_quads": 1012873,
-      "removed_quads": 10921,
+      "removed_quads": 11024,
+      "contact_quads_removed": 103,
       "sha256": {
-        "meta.json": "a55e77cb141d35bc4e42c89ab684388abf7dee347d6561471b1a0d7ad600df01",
-        "x.tif": "df0c284288e0a4cd4d9c90de4430ab626ca01e41d6bbad33683dea94193c53bb",
-        "y.tif": "90ade446c1fcb30abbf8f835d12db50aea2c56ead315900658b611f582faefc4",
-        "z.tif": "b4c7e510dca7c7e40e43d496ec594d6ed6b5fffa3a8608c066baa9366ba1ac9e"
+        "meta.json": "31298179b7df218ca96f8418b41bbaa2e6245bbc037df3a41bf039046c398645",
+        "x.tif": "d8853d74e3280f84ae0888eaecea3bdf0cb57599ea9f98b2cf283bd5c0b2ba0b",
+        "y.tif": "7dd0ce9eaceea4eaf26a65aab0bb1be9a376619a49910bec212d31f1910edd56",
+        "z.tif": "df978f2f56704eaddbccec08c2f921b94b83a272a303af81e1e5113d2488ccf7"
       }
     },
     {
-      "valid_vertices": 1058536,
+      "valid_vertices": 1058491,
       "vertices": 1156743,
-      "valid_quads": 1052086,
+      "valid_quads": 1052007,
       "opposing_triangle_normals": 0,
-      "triangle_area_cm2": 71.86503592927397,
-      "nominal_cm2": 62.00285592868864,
+      "triangle_area_cm2": 71.8599536487016,
+      "nominal_cm2": 61.99820020128769,
       "level": 0,
       "directory": "PHerc0332-s1-03",
       "start": 2560,
@@ -78,21 +90,22 @@
       "first_turn": 54.46245004332282,
       "last_turn": 52.878899732726104,
       "shell_quads": 1061534,
-      "removed_quads": 9448,
+      "removed_quads": 9527,
+      "contact_quads_removed": 79,
       "sha256": {
-        "meta.json": "ec120e5895c5f962bea7b02c9ddf69cc2f10fd8cadc3c943291a8f2262ed8190",
-        "x.tif": "718d3360cc36e000d98d85ce6a0e2439fcc8b5f958eab4f1b1ed1485f931b219",
-        "y.tif": "24416df30582effbc183e20ef342d0f094b7fccf83e081bdc54434eef26e7624",
-        "z.tif": "ef12202d7a303f97ac1cdce63997d75f1bcb1704eca67490e909452396e59667"
+        "meta.json": "6cd309af0b444472e5621f332330eebe76d923b5c360090d58b02d72ea062d8b",
+        "x.tif": "fb561bcb2f61004e66e6688dfc8caafce5a5d86fff0db0bd68e39339ea1d2794",
+        "y.tif": "6dc48b8440223102c98ac40264010d3f4031bbb6476474f7e9d92ee079c80f58",
+        "z.tif": "1813bb4476a6379269c8c0a9be373518f05d3cb07078ac187cfe096ae33dc659"
       }
     },
     {
-      "valid_vertices": 1067583,
+      "valid_vertices": 1067550,
       "vertices": 1156743,
-      "valid_quads": 1061313,
+      "valid_quads": 1061253,
       "opposing_triangle_normals": 0,
-      "triangle_area_cm2": 73.3113199497961,
-      "nominal_cm2": 62.54663310246913,
+      "triangle_area_cm2": 73.30683067509898,
+      "nominal_cm2": 62.54309710697473,
       "level": 0,
       "directory": "PHerc0332-s1-04",
       "start": 3840,
@@ -100,12 +113,13 @@
       "first_turn": 52.878899732726104,
       "last_turn": 51.24643996577683,
       "shell_quads": 1071139,
-      "removed_quads": 9826,
+      "removed_quads": 9886,
+      "contact_quads_removed": 60,
       "sha256": {
-        "meta.json": "a0de9428a7d189e22c0d2b3776659ea400974be55c08501cf228913b7e630df9",
-        "x.tif": "6e80eb89e0f5c8462467cbfb15732b3c12bd4f60bbcbd93a89f208408b6ae311",
-        "y.tif": "43caae33dc76c4a37982eaab73602af185d7d35b41d97153d6c58723d4565273",
-        "z.tif": "ccc787fa186696461e55179c21825f13b29e948ac1be91fc584d147501b0c363"
+        "meta.json": "ccca76431104aca1c9e4cae0a74fc08df5393d71a64e0bc6193e002655e2da76",
+        "x.tif": "bc66b4c9b23f568235d1996803645a74540241cf893a4305de94bc11c1f60008",
+        "y.tif": "f5f9ec46da95e82b356ccd1500c0a36cb90bae83f61166e0995238514c6ac731",
+        "z.tif": "8993b4c478ba6863dfed4f41856a70dfc4ed1049255879bb6e0f39cd171c20b4"
       }
     },
     {
@@ -123,20 +137,21 @@
       "last_turn": 49.56023790689706,
       "shell_quads": 1083976,
       "removed_quads": 12026,
+      "contact_quads_removed": 0,
       "sha256": {
-        "meta.json": "a465b2ee89982bc0f11cab857c28030ba59c6581dcc81f46e9135254cff1c625",
+        "meta.json": "a321c20a0e902ce877382c986b32fb66f63c40507d5cf94765c2b2f51bf68dac",
         "x.tif": "ad99925f71f0055d8d0f9c788d0465621872531b262cb68ebbb0fa2def723017",
         "y.tif": "b5ff9d5fc99b536b02bf76802310bc5b29c4560791bcb03b71a2271fc4df0a78",
         "z.tif": "dc5639770b40f771cb8e635aefaa00e8712dd71a362e6afb0f2443949f8b81ef"
       }
     },
     {
-      "valid_vertices": 1104150,
+      "valid_vertices": 1104139,
       "vertices": 1156743,
-      "valid_quads": 1097416,
+      "valid_quads": 1097400,
       "opposing_triangle_normals": 0,
-      "triangle_area_cm2": 76.78747870208927,
-      "nominal_cm2": 64.67430052470785,
+      "triangle_area_cm2": 76.78662685984976,
+      "nominal_cm2": 64.67335759257601,
       "level": 0,
       "directory": "PHerc0332-s1-06",
       "start": 6400,
@@ -144,21 +159,22 @@
       "first_turn": 49.56023790689706,
       "last_turn": 47.81460816121474,
       "shell_quads": 1106968,
-      "removed_quads": 9552,
+      "removed_quads": 9568,
+      "contact_quads_removed": 16,
       "sha256": {
-        "meta.json": "b495c5147d6449135582e91964d4e23b26c12bddbd4c6f5649a0f74656c4025f",
-        "x.tif": "07fbadbc33b09937295d0813b745cb541e20408e46db22e5382eed8861018c20",
-        "y.tif": "c6bec991bba8337f32069f9effdb3d40b361e26b626aee21b25f4a0c55274654",
-        "z.tif": "9685615b7f7c22cffb83ad292d3d952740121028c90b9ba0b454e0464e43f673"
+        "meta.json": "6964dcc1e6eb4fdd5da9ea1bc8cf8984316ba4839e01addffba658cb339cd52f",
+        "x.tif": "7a01488d747af7ce112d3a9c1a0f7d4642773c6ccd00cf57cfe5087f8b489ec2",
+        "y.tif": "f90ff2c3c47af37669c65e73a2a7e789948f5f0dbef11f8cae06a66dd3387d98",
+        "z.tif": "0635e5ed0a810ae8e27c47692afa9ec5934a0ec1082d9b390058e254558847b8"
       }
     },
     {
-      "valid_vertices": 1122473,
+      "valid_vertices": 1122461,
       "vertices": 1156743,
-      "valid_quads": 1117819,
+      "valid_quads": 1117795,
       "opposing_triangle_normals": 0,
-      "triangle_area_cm2": 77.27500509218659,
-      "nominal_cm2": 65.87671579257857,
+      "triangle_area_cm2": 77.27242592277287,
+      "nominal_cm2": 65.87530139438081,
       "level": 0,
       "directory": "PHerc0332-s1-07",
       "start": 7680,
@@ -166,21 +182,22 @@
       "first_turn": 47.81460816121474,
       "last_turn": 46.002786065984864,
       "shell_quads": 1124331,
-      "removed_quads": 6512,
+      "removed_quads": 6536,
+      "contact_quads_removed": 24,
       "sha256": {
-        "meta.json": "976764c5d66624da71312b6f6ca258a883edc15f75627f4fbbb259fd053a58df",
-        "x.tif": "cf3b4eec6bbce8fd0dfd2d35105a0bcd1a01b801cdd0ab6911c54c934e3178f0",
-        "y.tif": "88f1e2a332b273f2cb1bd2d0ee11195a3722d927acb0d858cae9f8868d9651d8",
-        "z.tif": "45b9464bb5bec08230db32b3a8682080f3b4ca5458ef7e305f2177f9578ad760"
+        "meta.json": "35a58aa8bf3474d0ae55dfa07175f9c67accddde390352f28107e0361ece76be",
+        "x.tif": "dd2842e540385d2915496d08a46af56f7a2d974671a2a1a3ff6a8d76d29043fa",
+        "y.tif": "b2fcc08cada3367e5b6abb430a75c86e35e35629695544d2a93f6b849016fee3",
+        "z.tif": "29b3883374d14b26d780fdc984edc691faa5171c33c81d999c67a2b310640e3b"
       }
     },
     {
-      "valid_vertices": 1126110,
+      "valid_vertices": 1126101,
       "vertices": 1156743,
-      "valid_quads": 1121209,
+      "valid_quads": 1121193,
       "opposing_triangle_normals": 0,
-      "triangle_area_cm2": 78.623590150543,
-      "nominal_cm2": 66.07649953801216,
+      "triangle_area_cm2": 78.62295076633622,
+      "nominal_cm2": 66.07555660588032,
       "level": 0,
       "directory": "PHerc0332-s1-08",
       "start": 8960,
@@ -188,12 +205,13 @@
       "first_turn": 46.002786065984864,
       "last_turn": 44.11661702867796,
       "shell_quads": 1129708,
-      "removed_quads": 8499,
+      "removed_quads": 8515,
+      "contact_quads_removed": 16,
       "sha256": {
-        "meta.json": "f23ddd3dace16f5c14d2693a1bb5b66424c05af31d0574aaecaf2b0b12e6dcd3",
-        "x.tif": "1d5283ae951d8809444838e241e54421cc618ef762390e8dfc36e6addc59173f",
-        "y.tif": "0062c2a86a7cdbb3d23f1c15aaeb43346e0a5cb0098d403d507f2ab72e6e1c98",
-        "z.tif": "20f87553a42d46cfd1700cd0da272750b5011d2d01f1ae90fdc76f139a0a6a5b"
+        "meta.json": "30ece429f675da5e5192aee2069fd1ad702b48317e30c89f8368d58ae157fc09",
+        "x.tif": "9443f0003ecaa7694e1a109d09114d1dd4db23956ff81d8a0dc5e3b3fa8cc0db",
+        "y.tif": "02dcff4e9a4de2df1ee7959335dbe61403c011781dac4f84980997c96d7a64a9",
+        "z.tif": "79162335b27337ebaae8add279a2043a4e6084f6ec0b368967ad7e166a51a437"
       }
     },
     {
@@ -211,8 +229,9 @@
       "last_turn": 42.14612046532048,
       "shell_quads": 1133821,
       "removed_quads": 8999,
+      "contact_quads_removed": 0,
       "sha256": {
-        "meta.json": "6c2b0ea6ca71b4a1135a6f9b7f982cfec276aec91c059d99da5105690de645f7",
+        "meta.json": "e9d2904f825a09a2cb9c7a972e1936f8d5b8580dcc71577c6d24f08398032865",
         "x.tif": "5d7bc54442d5f01f105bb8de8f963c8d447287675dd75bf415e0612985e19bec",
         "y.tif": "c43d0ef6e519f5cae6c31da51cc32a01c671f544299636695fbc982021869c9e",
         "z.tif": "0bfbb87cf9c8c0c58c7a472955bbd7764d1eaaecf829898e79473ef9e37b554e"
@@ -233,8 +252,9 @@
       "last_turn": 40.078860294419215,
       "shell_quads": 1137637,
       "removed_quads": 9911,
+      "contact_quads_removed": 0,
       "sha256": {
-        "meta.json": "9d550a343cf4ebd8f93dad27a8aef77ff02136734a334233f5f92126ceecda3b",
+        "meta.json": "2185847588e9356f017152134942fa6290584a24d2ba256425eec29e16fd2ac9",
         "x.tif": "6bc51e8e885b35799868fd39a9f9cb9661bfda999be60a04da3d5c0e76000b96",
         "y.tif": "8e6d40b2757609cf76be9845203e5822bb2bbfa02431bdc0bb616c2c0a859f43",
         "z.tif": "15898416c1a7350c5a624815ea4b282784bf53e944d88dfce584b41cec5b4226"
@@ -255,20 +275,21 @@
       "last_turn": 37.8990054582154,
       "shell_quads": 1140882,
       "removed_quads": 8322,
+      "contact_quads_removed": 0,
       "sha256": {
-        "meta.json": "1bd62b76c66400d50a17eea5b4a8e0a2a326406dab8a5382e0b8950b0b3255b1",
+        "meta.json": "e0c09b319d20bad355fffd10ca6f97aa1e664c4253974161b2911962b34d5eeb",
         "x.tif": "0576166791def1ec771eea0d59b4e7c26d164d78fc7fb0ae1576ff84f45f94b3",
         "y.tif": "dc71190adb30284605d42577ca2f5d042982933807a3fe910a2039d99d2c9ec2",
         "z.tif": "08207c7f463729187022fa96f058fd02b6a3a92616bbcfce342b26ed51b76a1e"
       }
     },
     {
-      "valid_vertices": 1139587,
+      "valid_vertices": 1139581,
       "vertices": 1156743,
-      "valid_quads": 1134871,
+      "valid_quads": 1134860,
       "opposing_triangle_normals": 0,
-      "triangle_area_cm2": 82.24183153791847,
-      "nominal_cm2": 66.88164571208705,
+      "triangle_area_cm2": 82.24088660316356,
+      "nominal_cm2": 66.88099744624641,
       "level": 0,
       "directory": "PHerc0332-s1-12",
       "start": 14080,
@@ -276,21 +297,22 @@
       "first_turn": 37.8990054582154,
       "last_turn": 35.5858706082078,
       "shell_quads": 1143031,
-      "removed_quads": 8160,
+      "removed_quads": 8171,
+      "contact_quads_removed": 11,
       "sha256": {
-        "meta.json": "ade65ce61f9765ae9660aa43011f626d3d47d8ab5c2670727a56b12cff2e9811",
-        "x.tif": "d8b7b153ac30422f0541730f171e052fe52bf219d9186451953843b4f3de5e20",
-        "y.tif": "dbd2e379bcd6195d28a150104c67b708f46df3a42510e62638030062ce778bcb",
-        "z.tif": "ba24d319fedde8888c32bb9ec9cb81e98e483cf8ec80b476614f1757f14566da"
+        "meta.json": "45e0743ea0e329513ec845843649a3b5e584df834ea6438fd0c85571ecfa61f1",
+        "x.tif": "e4d5675bd0cb77546784578497b804953ef16760e9efe575f2de55b154a8960e",
+        "y.tif": "f21af4a2396c71384c6b7e11845258115cdd35e4cca83dbf44428618ef9bcc98",
+        "z.tif": "0ed81b435c3808e1d4c89209eeaabd190b4a07728f91deaafe1099366d610833"
       }
     },
     {
-      "valid_vertices": 1138793,
+      "valid_vertices": 1138779,
       "vertices": 1156743,
-      "valid_quads": 1132788,
+      "valid_quads": 1132761,
       "opposing_triangle_normals": 0,
-      "triangle_area_cm2": 83.72113935599607,
-      "nominal_cm2": 66.75888773517313,
+      "triangle_area_cm2": 83.71904426132978,
+      "nominal_cm2": 66.75729653720065,
       "level": 0,
       "directory": "PHerc0332-s1-13",
       "start": 15360,
@@ -298,21 +320,22 @@
       "first_turn": 35.5858706082078,
       "last_turn": 33.11153513756762,
       "shell_quads": 1145112,
-      "removed_quads": 12324,
+      "removed_quads": 12351,
+      "contact_quads_removed": 27,
       "sha256": {
-        "meta.json": "61712f8effa52ee82355100a620185266fcb6cdc1bacd09d287cc4cc4f259eab",
-        "x.tif": "8b6fc30fa6aaf00cbb223cf71d67c6943c7044ddc8d3e1621a88ebb8d6976ea3",
-        "y.tif": "832b02d120ab508b7da3b58478ea4966099d17dd175cd4841ffd877cbc06bc98",
-        "z.tif": "1ef3285e5208bc49d3ec9e2828ce1e4b01e3c15bb0f79d27e0afa2107de960ee"
+        "meta.json": "20f20b0fbc3ca30abefe0b638ca5b6cbf33cf4ca5db49b40d5185210fd2c0726",
+        "x.tif": "fbeb13779a4a24da7fd1b32f49cbb6ab9d0ad56ceb30fbc1fdc8282bec9cdee8",
+        "y.tif": "71bff249db581e18a85416e13b2a5565248b0dd473c9b9b1b0f3f5894dc08927",
+        "z.tif": "3df47b89551cfa82ff9b7be08f0b62a483ce94d52c6e23f22475711320cf8639"
       }
     },
     {
-      "valid_vertices": 1138296,
+      "valid_vertices": 1138288,
       "vertices": 1156743,
-      "valid_quads": 1130383,
+      "valid_quads": 1130370,
       "opposing_triangle_normals": 0,
-      "triangle_area_cm2": 84.56986318200639,
-      "nominal_cm2": 66.61715324910593,
+      "triangle_area_cm2": 84.5689174425508,
+      "nominal_cm2": 66.61638711674881,
       "level": 0,
       "directory": "PHerc0332-s1-14",
       "start": 16640,
@@ -320,21 +343,22 @@
       "first_turn": 33.11153513756762,
       "last_turn": 30.436710258972514,
       "shell_quads": 1150064,
-      "removed_quads": 19681,
+      "removed_quads": 19694,
+      "contact_quads_removed": 13,
       "sha256": {
-        "meta.json": "bed9a1a878c09175844b07ba5adfe066031678944d2bf164d854312a0e25c23b",
-        "x.tif": "54d33f90f32a38475b74901c1d4da2039df6eb93dcf2bf618a0c324c5a0c1282",
-        "y.tif": "4f34e5373d037e65be52c54aaef6276fc74d1a48287529aa33e14a2450bd143e",
-        "z.tif": "cfadfcf3d34f525377d4b5600cc04887fbc2f762be2fcadd158afc669b5f6ef0"
+        "meta.json": "029c0f51f719eb8b067f99aff5e66131359dfd36a79b3c03e1a7814edd7ab261",
+        "x.tif": "e2b35a14c5b5736dde2422b8cc7ed21d095d85ac3f6986b596b36503559385ee",
+        "y.tif": "450583f21ea7c9cad4b789ac7b6efaa2861cbaa662a9632a4cb04ac76ab321db",
+        "z.tif": "1cd9d393492902b84a1f38c0cef393082a8ae24f1f97bddf466651683f628db6"
       }
     },
     {
-      "valid_vertices": 1141737,
+      "valid_vertices": 1141716,
       "vertices": 1156743,
-      "valid_quads": 1134391,
+      "valid_quads": 1134360,
       "opposing_triangle_normals": 0,
-      "triangle_area_cm2": 84.59460183356295,
-      "nominal_cm2": 66.85335774813184,
+      "triangle_area_cm2": 84.59352753091807,
+      "nominal_cm2": 66.8515308171264,
       "level": 0,
       "directory": "PHerc0332-s1-15",
       "start": 17920,
@@ -342,21 +366,22 @@
       "first_turn": 30.436710258972514,
       "last_turn": 27.50296172434725,
       "shell_quads": 1152571,
-      "removed_quads": 18180,
+      "removed_quads": 18211,
+      "contact_quads_removed": 31,
       "sha256": {
-        "meta.json": "1c7e2875aadb75acf4424311e612cdef904101c8c9a1cd4c40853fe665c90cfb",
-        "x.tif": "75991b0e5e4b23d462ec54149ae81fb20d20d8a3cb2b22e7013053f9e39f67ea",
-        "y.tif": "d8798c69d8ab5c097a33d443f7b18f74474b27ab971b654501561926df744c68",
-        "z.tif": "0a6ef30505fa1973dc53d3bc6a6a95709150f1893bf06f295d2f160a74a4a6fc"
+        "meta.json": "231f29c99b96d770147884a879b9984e4c75e22927c68f1937a31ee071f29762",
+        "x.tif": "214d1719de3fdef2dae7fbd111876bb4a55d7d473eef3ffc9c5fe89a3b88c811",
+        "y.tif": "48591caf21dcb33e0f84b1318f96f5a3fe3b1ca4eeae24eb98cba5509adbf824",
+        "z.tif": "308ecbce956eea20d2d4f737e323566613980b09c7a145e05799620c7fcc2bd3"
       }
     },
     {
-      "valid_vertices": 1140588,
+      "valid_vertices": 1140552,
       "vertices": 1156743,
-      "valid_quads": 1132607,
+      "valid_quads": 1132550,
       "opposing_triangle_normals": 0,
-      "triangle_area_cm2": 85.02823052164214,
-      "nominal_cm2": 66.74822081543168,
+      "triangle_area_cm2": 85.02683755518026,
+      "nominal_cm2": 66.74486161971201,
       "level": 0,
       "directory": "PHerc0332-s1-16",
       "start": 19200,
@@ -364,12 +389,13 @@
       "first_turn": 27.50296172434725,
       "last_turn": 24.216367932313414,
       "shell_quads": 1154065,
-      "removed_quads": 21458,
+      "removed_quads": 21515,
+      "contact_quads_removed": 57,
       "sha256": {
-        "meta.json": "892f21fd2677884d7c53dbd2a33c6589fd30327fcc28c5235f19031f29809099",
-        "x.tif": "cd198427274b4272aa57f50726e12ba9827185b7e702eadc41f149d6a879152c",
-        "y.tif": "7a63633a88255861a439c195e30b1d3d4cc897533077b0830287469da28c1615",
-        "z.tif": "538d8d8b7422a1e861ffcd1bd8f3d9ee0d47779b6259bdcfe53f7d898cc7fddb"
+        "meta.json": "4a9f463fcc03f8001e99d1ee60b5fb06887e5e562c7bc3b8f8ae0888bab5b73a",
+        "x.tif": "a19f98daed9eb2b4392c760e8741220c3ae74eff9c451d413bd8f78681c7f476",
+        "y.tif": "51bbcb566a41b1b05f9185482eefb2209d1a759e3c53029cd2bfbce62eed7dd6",
+        "z.tif": "78eee05d02d518990385bddf090b33d4dec11861d8d083d642aaca880a945b22"
       }
     },
     {
@@ -387,20 +413,21 @@
       "last_turn": 20.407156785192907,
       "shell_quads": 1154537,
       "removed_quads": 28031,
+      "contact_quads_removed": 0,
       "sha256": {
-        "meta.json": "767d09b7514e2e25ca6bb776036d8addcd3d98b379a50d7ab4a6a94849106922",
+        "meta.json": "ecf4863093e501807da4f5ec68c7ca8310bd896a8350522ecd9d553d741f13bd",
         "x.tif": "944a16ed21ce9f659bb84a94f6fc2cd227133fd94a6361161f0329ab5d3b081c",
         "y.tif": "62e55b019cdce452b622168f8dace298f28b846d0f006477c48a2b8ee0165910",
         "z.tif": "e136efdb275544b18fa4e401cc82a81fe48cd5acc5d4bd199463de590dc81922"
       }
     },
     {
-      "valid_vertices": 1140063,
+      "valid_vertices": 1140055,
       "vertices": 1156743,
-      "valid_quads": 1131549,
+      "valid_quads": 1131534,
       "opposing_triangle_normals": 0,
-      "triangle_area_cm2": 88.75449885573872,
-      "nominal_cm2": 66.68586942821376,
+      "triangle_area_cm2": 88.75400157053579,
+      "nominal_cm2": 66.68498542934016,
       "level": 0,
       "directory": "PHerc0332-s1-18",
       "start": 21760,
@@ -408,21 +435,22 @@
       "first_turn": 20.407156785192907,
       "last_turn": 15.699414647613848,
       "shell_quads": 1154473,
-      "removed_quads": 22924,
+      "removed_quads": 22939,
+      "contact_quads_removed": 15,
       "sha256": {
-        "meta.json": "b86b6d12503cf023450948a5d0cefd6f4964087f82670e40c048389fad7c055a",
-        "x.tif": "3dfff0663d46fd6775d336fa8a1c705067de8827836370c61231a9e0388066e3",
-        "y.tif": "add85d6a282248b11466fe2462bd5f5cdb7505a7f6bd4d58804744669900c989",
-        "z.tif": "9dc76ecf10170b0b5a636f414be26cecf99994de5e3b302a0a3f43f7b72b4a0f"
+        "meta.json": "89bb840c25e045176758ed0d0b5ed18aa5c2a74a29521b64aacbf41ac1391773",
+        "x.tif": "85863d48857f5a4e9880201a2a73f0e8286481cd5f9d96f7e1d9b621966880fd",
+        "y.tif": "a9681eb929c021d735dd8f6b7c216ad8181ba678aa0452d437b7fe8fa56730c6",
+        "z.tif": "9765dbbd4744ee2fad585060b43df01767ad0bd5c4c2a2fb7c04fdcc067fee4d"
       }
     },
     {
-      "valid_vertices": 757223,
+      "valid_vertices": 757215,
       "vertices": 777483,
-      "valid_quads": 747822,
+      "valid_quads": 747809,
       "opposing_triangle_normals": 0,
-      "triangle_area_cm2": 62.86613158675409,
-      "nominal_cm2": 44.071587043553286,
+      "triangle_area_cm2": 62.86423973922411,
+      "nominal_cm2": 44.070820911196165,
       "level": 0,
       "directory": "PHerc0332-s1-19",
       "start": 23040,
@@ -430,12 +458,13 @@
       "first_turn": 15.699414647613848,
       "last_turn": 11.500696516496216,
       "shell_quads": 775720,
-      "removed_quads": 27898,
+      "removed_quads": 27911,
+      "contact_quads_removed": 13,
       "sha256": {
-        "meta.json": "8d2ab0a2e361e2e010684b1d96ef6f7814cd42559c9ae36954e26b10d28d48ec",
-        "x.tif": "9119a0b4203a4a7896c8371074b48ace3d72ae62a70d9ce2a7dcef0222fa239b",
-        "y.tif": "8954e116d89623b536192a684f21997118baac3eabd93d303c860d080efef656",
-        "z.tif": "10220f392fb9264f12752522fb32e68beb9933f74c76829fb38e3c4a4ea7da6e"
+        "meta.json": "32cf1ba9d66d86569dce57f8dc01d000ff784eeed61295311a26338aca6f5be2",
+        "x.tif": "76d1a3c4b50e27d9404e1c5e2c4bc5376e45965137830a2471275dfe5ca529a7",
+        "y.tif": "3ecc25480ebe095820d260d66f2ed90a06437dc9bd9a7e19c59ae8793de3fd29",
+        "z.tif": "518c92b2564dddd9caedeab6073b52640a478b38da5ca4d89990c1b707168778"
       }
     }
   ]

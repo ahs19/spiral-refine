@@ -1,0 +1,20 @@
+{
+  "mesh": "refined",
+  "archive_sha256": "9b73565490bd37cc3a3a1af075aa20a75585b1883a4ff392a81091addc4d358f",
+  "seams_merged": 0,
+  "z_slab_L0": 256,
+  "quads": 595968,
+  "triangles": 2383872,
+  "zero_area": 0,
+  "overlapping_boxes": 32612413,
+  "incident_pairs": 28544530,
+  "tested_pairs": 1684011,
+  "nonincident_contacts": 0,
+  "incompatible_pairs": 2383872,
+  "beyond_incidence": 0,
+  "confirmed_pairs": 0,
+  "by_kind": {},
+  "affected_quads": 0,
+  "quad_indices": [],
+  "triangle_id_pairs": []
+}

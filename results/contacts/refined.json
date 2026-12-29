@@ -1,0 +1,37 @@
+{
+  "scan": "PHerc0332 20251211183505",
+  "mesh": "refined",
+  "asset": "https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/PHerc0332-strip.zip",
+  "asset_sha256": "9b73565490bd37cc3a3a1af075aa20a75585b1883a4ff392a81091addc4d358f",
+  "rows": 385,
+  "columns": 1553,
+  "valid_vertices": 597905,
+  "seams_merged": 0,
+  "integer_units_per_L0": 4096,
+  "z_slab_L0": 384,
+  "exact_round_trip": true,
+  "diagonals": {
+    "top_right_to_bottom_left": {
+      "quads": 595968,
+      "triangles": 1191936,
+      "zero_area": 0,
+      "overlapping_boxes": 7729015,
+      "incident_pairs": 7136133,
+      "tested_pairs": 592882,
+      "nonincident_contacts": 0,
+      "triangle_id_pairs": [],
+      "example_faces": []
+    },
+    "top_left_to_bottom_right": {
+      "quads": 595968,
+      "triangles": 1191936,
+      "zero_area": 0,
+      "overlapping_boxes": 7687916,
+      "incident_pairs": 7136133,
+      "tested_pairs": 551783,
+      "nonincident_contacts": 0,
+      "triangle_id_pairs": [],
+      "example_faces": []
+    }
+  }
+}

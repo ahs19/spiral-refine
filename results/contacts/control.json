@@ -1,0 +1,38 @@
+{
+  "mesh": "PHerc0332 seed 1 before contact masking",
+  "source": {
+    "seed": 1,
+    "checkpoint": "4592ac0c0066e6c2b422e186d8236f28993aa46932f53c860936e5e316e9a5c8",
+    "grid": "04f9c9aae293f623696334135d1e34094412788a8178da27b93a7ef0e9fa6038"
+  },
+  "refined_archive_sha256": "50705e26b0153683811bf8d30029f31a73d6dd9379fb9ebf5d31d427a2e4c26b",
+  "correction_sha256": "61c3a93ac2040b3723aebd908a8acdb5f5746600b50447d17093b285f9b1538c",
+  "reference_quads": 20582450,
+  "refined_quads": 20595313,
+  "common_quads": 20572781,
+  "common_vertices": 20689605,
+  "reference_only_quads": 9669,
+  "refined_only_quads": 22532,
+  "common_support_pairs": {
+    "reference": 0,
+    "refined": 344,
+    "both": 0,
+    "only_reference": 0,
+    "only_refined": 344
+  },
+  "common_support_implicated_cells": {
+    "reference": 0,
+    "refined": 120,
+    "both": 0,
+    "only_reference": 0,
+    "only_refined": 120
+  },
+  "readback": {
+    "row_step": 13,
+    "column_step": 17,
+    "points": 94039,
+    "exact": 33602,
+    "max_abs_L2": 0.009765625,
+    "mean_abs_max_axis_L2": 0.00016390359402083178
+  }
+}

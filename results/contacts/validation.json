@@ -1,0 +1,13 @@
+{
+  "predicate": {
+    "pairs": 4120,
+    "contacts": 2396,
+    "disjoint": 1724
+  },
+  "pruning": {
+    "triangulations": 26,
+    "tree_runs": 78,
+    "contacts": 3341,
+    "rejects_degenerate": true
+  }
+}

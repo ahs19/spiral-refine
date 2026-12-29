@@ -14,7 +14,7 @@ START = """# PHerc0332 • 20251211183505 • FR20 seed 1
 
 Derived Vesuvius Challenge data, Scroll Prize, Inc. and contributors, CC BY-NC 4.0.
 See DATA-LICENSE.md for attribution and terms. See the tagged source and detailed
-instructions at https://github.com/ahs19/spiral-refine/releases/tag/v0.1.0.
+instructions at https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1.
 
 TIFXYZ coordinates are float32 at full-resolution level 0, with -1 for a missing
 vertex. Divide by four to work at level 2. Each L2 voxel measures 9.596 µm.
@@ -28,7 +28,10 @@ Use the mesh directory itself in a compatible reader. Adjacent tiles share exact
 one column. Keep one copy of a shared column if stitching. Columns move inwards
 from turn 57.499 to 11.501. Rows follow spiral z from 920 through 8136. Spacing
 is nominally eight L2 voxels. Missing vertices reflect a shell and geometry screen.
-The field was already applied. Do not run the move command a second time.
+In v0.1.1 the four corners of each cell in a confirmed triangle contact were
+also masked on both sides of the contact. Keep only cells with four valid corners.
+Do not bridge holes. See index.json for counts and docs/contacts.md in the source
+for the method. The field was already applied. Do not run the move command a second time.
 """,
     "strip": """The strip/ folder includes reference.tifxyz and refined.tifxyz. Both have
 1,553 columns and 385 rows. Move the reference mesh only, using the complete
@@ -55,7 +58,17 @@ def load(path):
 def sources(runs, kind):
     if kind == "atlas":
         p = runs / "atlas/index.json"
-        tiles = load(p)["tiles"]
+        index = load(p)
+        tiles = index["tiles"]
+        mask = index.get("contact_mask")
+        if (
+            not mask
+            or mask["retained_quads"] != index["valid_quads"]
+            or mask["retained_quads"] + mask["quads_removed"] != mask["input_quads"]
+            or sum(t["valid_quads"] for t in tiles) != index["valid_quads"]
+            or sum(t["contact_quads_removed"] for t in tiles) != mask["quads_removed"]
+        ):
+            raise ValueError("Missing or inconsistent atlas contact screen")
         if len(tiles) != 19:
             raise ValueError("Expected the released 19-tile band")
         yield "atlas/index.json", p, None

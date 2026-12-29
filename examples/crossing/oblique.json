@@ -1,0 +1,35 @@
+{
+  "scan": "PHerc0332 20251211183505",
+  "level": 2,
+  "origin_xyz": [
+    2243.5581893930967,
+    1108.1489835710347,
+    6061.3458852769745
+  ],
+  "basis_xyz": [
+    [
+      0.7330296643335864,
+      -0.027964090124721785,
+      0.6796216012388703
+    ],
+    [
+      0.337342015974424,
+      -0.8526722580186568,
+      -0.3989365672179937
+    ]
+  ],
+  "edges_left_right_bottom_top": [
+    -72,
+    72,
+    -36,
+    24
+  ],
+  "pixels_per_voxel": 4,
+  "source": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0332/volumes/20251211183505-2.399um-0.2m-78keV-masked.zarr/2/",
+  "chunks": {
+    "46/8/17": "db1209bdbaecd1b8a6e914cb07ac46aa1d466fee1b088c1e8de62cdce7813722",
+    "47/8/17": "119ad3836f2f60e0e45a057167df53c886035005cffa39a5f330a9b76c4379b8",
+    "47/8/18": "89fa1b8ba37032ff2db85bf35aea4f704a2ba7d5b8d920bf60128b35040e0029"
+  },
+  "sha256": "d3147289384498bd6eec47a6d7827b742f4b1497b617238f8a10155486f00e09"
+}

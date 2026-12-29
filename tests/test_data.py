@@ -39,7 +39,7 @@ def test_restore_named_asset(tmp_path, monkeypatch):
 
     buf = b"seed one"
     item = ReleaseEntry("seed1.npz", "release", len(buf), hashlib.sha256(buf).hexdigest())
-    assert item.url.endswith("/v0.1.0/seed1.npz")
+    assert item.url.endswith("/v0.1.1/seed1.npz")
     monkeypatch.setitem(CORRECTIONS, 1, item)
     p = tmp_path / item.name
     p.write_bytes(buf)

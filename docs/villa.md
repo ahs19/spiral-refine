@@ -13,6 +13,8 @@ The optional `--seed` confirms a known source when the mesh has no seed metadata
 
 Level 0 means full scan coordinates. Level 2 means the fitting grid, downsampled fourfold in every axis. Both use floating point x.tif, y.tif and z.tif with the same units as meta.json. The command keeps isotropic scale and grid orientation. A zero in mask.tif or an invalid vertex gives a hole, written as (-1, -1, -1). The result gets a new UUID. Ancillary textures, winding labels, overlap lists and annotations are not copied. Render again from the CT at the moved coordinates.
 
+**Coarse triangles can cross after transfer.** A pointwise correction does not preserve the straight lines between sample points. [Test the saved mesh for self-intersections](contacts.md) before using it. The optional checker can leave an explicit gap on both sides of each contact and retest the export. Use a merged grid for tiled inputs.
+
 ## Use the original transform
 
 At [Villa revision 0bddf2757](https://github.com/ScrollPrize/villa/tree/0bddf2757ea1e97572e86d06d448d8e4a7e207b3/spiral-fitting), `flatten_spiral_checkpoint.py` gets its transform in `_export_source_surface`. After the original line that obtains it, wrap the transform before the first call to `transform.inv`. Pass the path to the checkpoint that produced that model. This check reads the checkpoint once.

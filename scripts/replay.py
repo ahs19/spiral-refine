@@ -108,7 +108,7 @@ if __name__ == "__main__":
         "folders",
         nargs="*",
         type=Path,
-        default=[Path("results") / n for n in ("scores", "half", "villa")],
+        default=[Path("results") / n for n in ("scores", "half", "villa", "windows")],
     )
     for path in p.parse_args().folders:
         replay(path)

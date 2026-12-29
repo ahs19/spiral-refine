@@ -131,5 +131,8 @@ if __name__ == "__main__":
     if args.prepare_from:
         heights(args.prepare_from, args.heights)
     z = read(args.heights)
-    for experiment in ("scores", "half", "villa"):
+    experiments = ["scores", "half", "villa"]
+    if (args.results / "windows").is_dir():
+        experiments.append("windows")
+    for experiment in experiments:
         check(args.results / experiment, z)

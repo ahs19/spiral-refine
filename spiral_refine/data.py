@@ -157,7 +157,7 @@ class Dataset:
 class ReleaseEntry(Entry):
     @property
     def url(self):
-        return "https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/" + self.name
+        return "https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/" + self.name
 
 
 CORRECTIONS = {

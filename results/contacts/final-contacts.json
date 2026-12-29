@@ -1,0 +1,33 @@
+{
+  "quads": 20594713,
+  "triangles": 82378852,
+  "zero_area": 0,
+  "overlapping_boxes": 1209650083,
+  "incident_pairs": 985177408,
+  "tested_pairs": 142093823,
+  "nonincident_contacts": 0,
+  "incompatible_pairs": 82378852,
+  "beyond_incidence": 0,
+  "confirmed_pairs": 0,
+  "by_kind": {},
+  "affected_quads": 0,
+  "quad_indices": [],
+  "triangle_id_pairs": [],
+  "archive_sha256": "4bec4409afc26e1c07b1bb412b27a79e9effee70a1d6a8f1d9b168cc8bd9291a",
+  "scan": "PHerc0332 20251211183505",
+  "matched_seams": 18,
+  "input_valid_quads": 20595313,
+  "z_slab_L0": 384,
+  "retained_coordinates_unchanged": true,
+  "verified_archive_members": 82,
+  "contact_mask": {
+    "strategy": "Mask all four vertices of both quads in every confirmed pair.",
+    "input_quads": 20595313,
+    "triangle_pair_defects": 425,
+    "affected_quads": 139,
+    "vertices_masked": 355,
+    "quads_removed": 600,
+    "retained_quads": 20594713,
+    "retained_vertices": 20709162
+  }
+}

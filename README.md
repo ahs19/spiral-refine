@@ -1,10 +1,10 @@
 # Spiral Refine
 
-**A CPU correction for virtual unrolling of PHerc0332.** A small shift between adjacent layers can mix unrelated fibres in a flattened image. Spiral Refine uses existing tracks and local sheet orientation to move a fitted surface closer to the traced papyrus. It works in both directions, keeps the original [FR20 weights](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/fr20/README.md) unchanged and exports standard TIFXYZ meshes.
+**A CPU correction for virtual unrolling of PHerc0332 in the [Vesuvius Challenge](https://scrollprize.org/2026_open_problems).** A small shift between adjacent layers can mix unrelated fibres in a flattened image. Spiral Refine uses existing tracks and local sheet orientation to move a fitted surface closer to the traced papyrus. It works in both directions, keeps the original [FR20 weights](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/fr20/README.md) unchanged and exports standard TIFXYZ meshes.
 
-[**Technical note**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/Spiral-Refine.pdf) · [**Offline CT viewer**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/PHerc0332-compare.html) · [**Small working demo**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/spiral-refine-demo.zip) · [**All downloads**](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.0)
+[**Technical note**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/Spiral-Refine.pdf) · [**Offline CT viewer**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/PHerc0332-compare.html) · [**Small working demo**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/spiral-refine-demo.zip) · [**All downloads**](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1)
 
-## What changed?
+## How well does the correction follow hand tracings?
 
 On 51 hand-traced lines, the fraction of sampled points within a quarter turn of their line’s median winding rose by **3.34 percentage points**. Abrupt steps larger than half a turn fell by **58% and 64%** in the two fits. The direction of the effect held on the 28 lines reserved during development. A separate test using absolute fibre labels was inconclusive.
 
@@ -25,13 +25,13 @@ Both columns use the same spiral grid, CT contrast and XY slice. Region 06 had t
 
 ![Region 06. Matched surface renderings above gold FR20 and teal refined contours on the same XY slice at scan z 4545.](figures/region-06.webp)
 
-The full-turn example spans 6,209 columns by 1,537 rows. Its surface images and continuous scan-plane intersections use **9,543,233 common samples** and one crossing per column. Zoom into the [offline viewer](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/PHerc0332-compare.html) and toggle either contour to expose the CT underneath. Download the HTML file and open it locally.
+The full-turn example spans 6,209 columns by 1,537 rows. Its surface images and continuous scan-plane intersections use **9,543,233 common samples** and one crossing per column. Zoom into the [offline viewer](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/PHerc0332-compare.html) and toggle either contour to expose the CT underneath. Download the HTML file and open it locally.
 
 ![The published and corrected surfaces along one turn. Twelve stations are marked.](figures/turn.webp)
 
 ![The two meshes intersect the same unrotated CT section at scan z 3180. The endpoints belong to neighbouring turns.](figures/xy-turn.webp)
 
-[All 10 local comparisons and coordinates](docs/inspect.md) · [Stations 01 to 06](figures/stations-01-06.webp) · [Stations 07 to 12](figures/stations-07-12.webp) · [Rasters, meshes and intersection coordinates](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/PHerc0332-strip.zip)
+[All 10 local comparisons and coordinates](docs/inspect.md) · [Stations 01 to 06](figures/stations-01-06.webp) · [Stations 07 to 12](figures/stations-07-12.webp) · [Rasters, meshes and intersection coordinates](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/PHerc0332-strip.zip)
 
 ## Try it without the scan
 
@@ -44,11 +44,13 @@ python scripts/intervals.py
 python -m spiral_refine.demo --out runs/example
 ```
 
-The [demo](examples/region-04/) tests both directions on all 20,453 vertices against an independently exported surface. The [standalone ZIP](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/spiral-refine-demo.zip) contains the example and comparison image. Its local field is cropped for that mesh.
+The [demo](examples/region-04/) tests both directions on all 20,453 vertices against an independently exported surface. The [standalone ZIP](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/spiral-refine-demo.zip) contains the example and comparison image. Its local field is cropped for that mesh.
 
 ## Use the result
 
-With the package [installed](docs/reproduce.md), download the coefficient field for your original FR20 seed. The following example uses the L0 mesh in the [strip download](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/PHerc0332-strip.zip), extracted into the current directory. The correction alone needs no checkpoint download.
+**Check new meshes for crossings.** The correction acts on vertices. A coarse triangle can cut across an adjacent winding even when its vertices move only slightly. The [screening tool](docs/contacts.md) flags both sides and can export a new mesh with gaps.
+
+With the package [installed](docs/reproduce.md), download the coefficient field for your original FR20 seed. The following example uses the L0 mesh in the [strip download](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/PHerc0332-strip.zip), extracted into the current directory. The correction alone needs no checkpoint download.
 
 ```sh
 spiral-refine coefficients --seed 1 --out runs
@@ -56,7 +58,15 @@ spiral-refine move --level 0 --seed 1 --correction runs/seed1.npz \
   --source PHerc0332-strip/strip/reference.tifxyz --out runs/moved
 ```
 
-This reproduced the 597,905 directly exported vertices exactly in our native test. Apply it once to a matching FR20 export. Do not apply it to hand tracings, NTW, already-refined meshes or another scan. For new surfaces, use the [Villa transform adapter](docs/villa.md). For visual inspection without a model, download the [19-tile seed 1 atlas](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/PHerc0332-atlas.zip). Its 20,595,313 screened quads describe geometry only.
+This reproduced the 597,905 directly exported vertices exactly in our native test. Apply it once to a matching FR20 export. Do not apply it to hand tracings, NTW, already-refined meshes or another scan. For new surfaces, use the [Villa transform adapter](docs/villa.md). For visual inspection without a model, download the [19-tile seed 1 atlas](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/PHerc0332-atlas.zip). It retains 20,594,713 quads after the checks below.
+
+## What changed in the atlas?
+
+**Use the v0.1.1 atlas for inspection.** The correction introduced crossings on a coarse grid. On 20,572,781 cells shared by both fits, we found 344 triangle-pair contacts in the original corrected atlas and none in FR20. Across its whole support, 139 corrected cells were involved. The revised atlas masks both sides of every contact, leaves gaps and passes a second test. [Screen fresh exports](docs/contacts.md) before use. The model fields, the two full-turn examples and all benchmark scores are unchanged.
+
+![Two nominal windings cross in the original mesh. The revised mesh leaves a gap at this location. An inset enlarges the intersection and bars count affected cells in each tile.](figures/contacts.png)
+
+This example uses a plane through a long crossing. The colours identify nominal windings of one fitted mesh. [See the selection rule, before and after counts and executable checks](docs/contacts.md). Preserve holes when rendering. A mesh can avoid self-intersection and still follow the wrong physical layer. The [dense example with four downloadable meshes](examples/crossing/) shows this risk against the CT.
 
 ## Check the limits
 
@@ -74,6 +84,7 @@ The correction introduces some new jumps. Long runs of large errors can grow eve
 
 ## Method and evidence
 
+- [Check the atlas, verify its coordinates and reproduce the mask](docs/contacts.md)
 - [How the graph, spatial solver and reversible warp work](docs/method.md)
 - [Evaluation plan](docs/protocol.md) and [prespecified sensitivity checks](docs/sensitivity.md)
 - [Full results, adverse cases and independent Villa implementations](docs/results.md)

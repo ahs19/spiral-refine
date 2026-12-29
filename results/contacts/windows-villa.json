@@ -1,0 +1,14 @@
+{
+  "torch": "2.16.0+cpu",
+  "example": {
+    "reference": 20160,
+    "expected": 20160
+  },
+  "crossing": {
+    "reference-outer": 34157,
+    "reference-inner": 35964,
+    "refined-outer": 38459,
+    "refined-inner": 39505
+  },
+  "distinct_mesh_ids": 6
+}

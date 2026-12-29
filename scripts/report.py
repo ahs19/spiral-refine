@@ -23,7 +23,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 REPO = "https://github.com/ahs19/spiral-refine"
-TAG = REPO + "/releases/tag/v0.1.0"
+TAG = REPO + "/releases/tag/v0.1.1"
 ROOT = "https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/"
 PRIOR = "https://scrollprize.org/2026_open_problems"
 VILLA = "https://github.com/ScrollPrize/villa/tree/0bddf2757ea1e97572e86d06d448d8e4a7e207b3/spiral-fitting"
@@ -107,9 +107,9 @@ class Note:
         if self.y > 797:
             print("CHECK HEIGHT", self.n)
         self.rule(802)
-        self.line(L, 810, "Technical note   /   v0.1.0   /   29 December 2026", 8, "Body", SUB)
+        self.line(L, 810, "Technical note   /   v0.1.1   /   29 December 2026", 8, "Body", SUB)
         self.line(R - 48, 810, "Code and data", 8, "Strong", GREEN, "right", TAG)
-        self.line(R, 810, f"{self.n:02d} / 08", 8, "Strong", INK, "right")
+        self.line(R, 810, f"{self.n:02d} / 09", 8, "Strong", INK, "right")
         self.pdf.showPage()
 
     def para(self, s, size=10, leading=14.25, c=INK, space=10, x=L, w=D, font="Body"):
@@ -263,7 +263,7 @@ def report(path):
         [
             ("Source and results", REPO),
             ("Download the release", TAG),
-            ("Inspection guide", REPO + "/blob/v0.1.0/docs/inspect.md"),
+            ("Inspection guide", REPO + "/blob/v0.1.1/docs/inspect.md"),
         ]
     )
     n.finish()
@@ -302,9 +302,9 @@ def report(path):
     )
     n.links(
         [
-            ("Equations and weights", REPO + "/blob/v0.1.0/docs/method.md"),
-            ("Solver", REPO + "/blob/v0.1.0/spiral_refine/fit.py"),
-            ("Warp", REPO + "/blob/v0.1.0/native/warp.h"),
+            ("Equations and weights", REPO + "/blob/v0.1.1/docs/method.md"),
+            ("Solver", REPO + "/blob/v0.1.1/spiral_refine/fit.py"),
+            ("Warp", REPO + "/blob/v0.1.1/native/warp.h"),
         ]
     )
     n.finish()
@@ -334,9 +334,9 @@ def report(path):
     )
     n.links(
         [
-            ("Frozen evaluation plan", REPO + "/blob/v0.1.0/docs/protocol.md"),
-            ("Paired counts", REPO + "/tree/v0.1.0/results/scores"),
-            ("Offline replay", REPO + "/blob/v0.1.0/scripts/replay.py"),
+            ("Frozen evaluation plan", REPO + "/blob/v0.1.1/docs/protocol.md"),
+            ("Paired counts", REPO + "/tree/v0.1.1/results/scores"),
+            ("Offline replay", REPO + "/blob/v0.1.1/scripts/replay.py"),
         ]
     )
     n.finish()
@@ -349,10 +349,10 @@ def report(path):
     )
     n.links(
         [
-            ("Inspect the 12 local sections", REPO + "/blob/v0.1.0/docs/inspect.md"),
+            ("Inspect the 12 local sections", REPO + "/blob/v0.1.1/docs/inspect.md"),
             (
                 "Download the interactive viewer",
-                REPO + "/releases/download/v0.1.0/PHerc0332-compare.html",
+                REPO + "/releases/download/v0.1.1/PHerc0332-compare.html",
             ),
         ]
     )
@@ -459,19 +459,64 @@ def report(path):
     n.links(
         [
             ("FR20 release notes", ROOT + "fr20/README.md"),
-            ("All diagnostics", REPO + "/tree/v0.1.0/results/diagnostics"),
+            ("All diagnostics", REPO + "/tree/v0.1.1/results/diagnostics"),
         ]
     )
     n.finish()
 
     n.start(
-        "08   /   Reproduction",
+        "08   /   Mesh integrity",
+        "Where adjacent windings cross",
+        "Before masking, the correction introduced crossings on a coarse grid. On 20,572,781 shared cells we found 344 triangle-pair contacts in the corrected mesh and none in FR20.",
+    )
+    n.plot("contacts.png")
+    n.caption(
+        "Figure 6. A and B show the same plane and scale. C enlarges the crossing between nominal windings 801 columns apart. We selected the longest intersection among 106 transverse pairs on the standard diagonal over 64 columns apart. D counts implicated cells across both diagonals."
+    )
+    n.head("Test the whole surface")
+    n.para(
+        "Test the 19 tiles as one grid with both diagonals allowed. Each row uses its own valid cells. The test allows normal shared edges and corners."
+    )
+    n.table(
+        ("Mesh", "Valid cells", "Separate¹", "Shared²", "Affected cells"),
+        [
+            ("Full turn, each fit", "595,968", "0", "0", "0"),
+            ("FR20 control", "20,582,450", "27", "0", "9"),
+            ("Atlas v0.1.0", "20,595,313", "363", "62", "139"),
+            ("Atlas v0.1.1", "20,594,713", "0", "0", "0"),
+        ],
+        (30, 19, 15, 14, 22),
+    )
+    n.caption(
+        "¹ Contact between triangles without a common vertex. ² Overlap beyond a shared corner or edge. These count possible triangle pairs. Multiple pairs can occupy one location."
+    )
+    n.para(
+        "Masking both sides removed 355 vertices and 600 cells (0.003%) without moving any vertex. Keep the gaps. A mesh with no crossings can still follow the wrong sheet."
+    )
+    n.para(
+        "Of 66 selected cell pairs with crossings at step eight, one still crossed at step four. None crossed at steps two, one or half a voxel. The CT at the illustrated crossing gives little support for either fit.",
+        size=9.5,
+        leading=13.5,
+        space=9,
+    )
+    n.links(
+        [
+            ("Local CT example", REPO + "/tree/v0.1.1/examples/crossing"),
+            ("Method and control", REPO + "/blob/v0.1.1/docs/contacts.md"),
+            ("Archived pair lists", REPO + "/tree/v0.1.1/results/contacts"),
+            ("Screened atlas", REPO + "/releases/download/v0.1.1/PHerc0332-atlas.zip"),
+        ]
+    )
+    n.finish()
+
+    n.start(
+        "09   /   Reproduction",
         "Try the correction on a real mesh",
         "Start with the bundled TIFXYZ example. The full scan, an accelerator and a compiler are unnecessary for this check.",
     )
     n.head("Verify the numerical evidence")
     n.para(
-        "From the root of the v0.1.0 source checkout, use a fresh Python 3.10 or later environment. The first command uses only the standard library. The next two checks run offline once the four demo dependencies are installed."
+        "From the root of the v0.1.1 source checkout, use a fresh Python 3.10 or later environment. The first command uses only the standard library. The next two checks run offline once the four demo dependencies are installed."
     )
     n.commands("""
        python scripts/replay.py
@@ -492,7 +537,7 @@ def report(path):
          --correction runs/seed1.npz --out runs/moved
     """)
     n.para(
-        "With the full-turn example, moving the old mesh reproduced all 597,905 directly exported vertices exactly. Villa’s reader checked the strip and a separate 19-tile L0 atlas, including 18 shared seams. The atlas retains 20,595,313 quads after removing cells near sharp local folds and long edges. This count measures mesh coverage only. Check the corresponding CT before treating any region as reliable."
+        "With the full-turn example, moving the old mesh reproduced all 597,905 directly exported vertices exactly. Villa’s reader checked the strip and a separate 19-tile L0 atlas, including 18 shared seams. The atlas retains 20,594,713 quads after local screening and contact masking. This count measures mesh coverage only. Check the corresponding CT before treating any region as reliable."
     )
     n.head("Sources and reuse")
     n.para(
@@ -508,8 +553,8 @@ def report(path):
     )
     n.links(
         [
-            ("Full reproduction guide", REPO + "/blob/v0.1.0/docs/reproduce.md"),
-            ("Attribution", REPO + "/blob/v0.1.0/DATA-LICENSE.md"),
+            ("Full reproduction guide", REPO + "/blob/v0.1.1/docs/reproduce.md"),
+            ("Attribution", REPO + "/blob/v0.1.1/DATA-LICENSE.md"),
             ("Versioned release", TAG),
         ]
     )

@@ -1,0 +1,206 @@
+{
+  "step_L2": 1,
+  "level": 0,
+  "radius_cells": 12,
+  "input_atlas_sha256": "50705e26b0153683811bf8d30029f31a73d6dd9379fb9ebf5d31d427a2e4c26b",
+  "checkpoint_sha256": "4592ac0c0066e6c2b422e186d8236f28993aa46932f53c860936e5e316e9a5c8",
+  "correction_sha256": "61c3a93ac2040b3723aebd908a8acdb5f5746600b50447d17093b285f9b1538c",
+  "reference": {
+    "windows": [
+      {
+        "first_z": 5944,
+        "last_z": 6144,
+        "first_turn": 53.735858761856896,
+        "last_turn": 53.704958678358544,
+        "shell_quads": 34157,
+        "local_quads": 34157,
+        "cell": [
+          640,
+          3164
+        ],
+        "name": "reference-outer",
+        "valid_vertices": 34708,
+        "vertices": 40401,
+        "valid_quads": 34157,
+        "opposing_triangle_normals": 0,
+        "triangle_area_cm2": 0.03208531979760622,
+        "nominal_cm2": 0.03145286408912,
+        "level": 0,
+        "sha256": {
+          "meta.json": "76832c9ed251f801d9abbe7cb7325bc9a2e9b4fd8754377c3bf149fa1288850a",
+          "x.tif": "eafdd4ef0fd19aa17c7ebb18818595a3a5e3fc98296b3130f5c3b7fcd9a541da",
+          "y.tif": "49fe33fc0dbe1eb739fb4fd3ccb4a38a791ae284849b9127cf9bc95259797f9d",
+          "z.tif": "556c8b02a9598ef214c4b6b627d9a85f430dc4602d8934b9c1ae897f01a0a29c"
+        }
+      },
+      {
+        "first_z": 5944,
+        "last_z": 6144,
+        "first_turn": 52.73681780600673,
+        "last_turn": 52.70533200800384,
+        "shell_quads": 35964,
+        "local_quads": 35964,
+        "cell": [
+          640,
+          3965
+        ],
+        "name": "reference-inner",
+        "valid_vertices": 36491,
+        "vertices": 40401,
+        "valid_quads": 35964,
+        "opposing_triangle_normals": 0,
+        "triangle_area_cm2": 0.03431806128605186,
+        "nominal_cm2": 0.03311680780224,
+        "level": 0,
+        "sha256": {
+          "meta.json": "9df8ef21fefd849498bf3bc9c2cdb88d078ca499d1a139dde1aeabafd78fe71b",
+          "x.tif": "5387b372dc7e9a074875668c991360fb24ba99b7f7a80f181c51ee750e584d26",
+          "y.tif": "5ea7ed87ba2b797f06dfffc39f1acbfeb73dfb4cede7073574987bf9e9dfbacd",
+          "z.tif": "45a195080467a001dec0ec2a05e777be028eae8340c124da955ca0878761562b"
+        }
+      }
+    ],
+    "combined_width": 403,
+    "before_contact_screen": {
+      "quads": 70121,
+      "triangles": 280484,
+      "zero_area": 0,
+      "overlapping_boxes": 3832621,
+      "incident_pairs": 3332995,
+      "tested_pairs": 219142,
+      "nonincident_contacts": 0,
+      "incompatible_pairs": 280484,
+      "beyond_incidence": 0,
+      "confirmed_pairs": 0,
+      "by_kind": {},
+      "affected_quads": 0,
+      "quad_indices": [],
+      "triangle_id_pairs": []
+    },
+    "contact_mask": {
+      "strategy": "Mask all four vertices of both quads in every confirmed pair.",
+      "input_quads": 70121,
+      "triangle_pair_defects": 0,
+      "affected_quads": 0,
+      "vertices_masked": 0,
+      "quads_removed": 0,
+      "retained_quads": 70121,
+      "retained_vertices": 71199
+    },
+    "after_contact_screen": {
+      "quads": 70121,
+      "triangles": 280484,
+      "zero_area": 0,
+      "overlapping_boxes": 3832621,
+      "incident_pairs": 3332995,
+      "tested_pairs": 219142,
+      "nonincident_contacts": 0,
+      "incompatible_pairs": 280484,
+      "beyond_incidence": 0,
+      "confirmed_pairs": 0,
+      "by_kind": {},
+      "affected_quads": 0,
+      "quad_indices": [],
+      "triangle_id_pairs": []
+    }
+  },
+  "refined": {
+    "windows": [
+      {
+        "first_z": 5944,
+        "last_z": 6144,
+        "first_turn": 53.735858761856896,
+        "last_turn": 53.704958678358544,
+        "shell_quads": 38459,
+        "local_quads": 38459,
+        "cell": [
+          640,
+          3164
+        ],
+        "name": "refined-outer",
+        "valid_vertices": 39027,
+        "vertices": 40401,
+        "valid_quads": 38459,
+        "opposing_triangle_normals": 0,
+        "triangle_area_cm2": 0.036305356981325164,
+        "nominal_cm2": 0.03541428404144,
+        "level": 0,
+        "sha256": {
+          "meta.json": "066870fd159da305f2d256ade3b45f68b9baa9850fc8a3c7233d5c310919a15a",
+          "x.tif": "f59063e013054fbcf05789ac83c8cbe71e519e1d434de25b3066558d29c5d764",
+          "y.tif": "264560b6b96a255d81ef8b994b30877e1b3a79c57d729468977f185ca8d24a07",
+          "z.tif": "f2deb5571809f410063b40863d982b2d65852c388d63f1d5eab5c37c52a76941"
+        }
+      },
+      {
+        "first_z": 5944,
+        "last_z": 6144,
+        "first_turn": 52.73681780600673,
+        "last_turn": 52.70533200800384,
+        "shell_quads": 39505,
+        "local_quads": 39505,
+        "cell": [
+          640,
+          3965
+        ],
+        "name": "refined-inner",
+        "valid_vertices": 39955,
+        "vertices": 40401,
+        "valid_quads": 39505,
+        "opposing_triangle_normals": 0,
+        "triangle_area_cm2": 0.037847068220375514,
+        "nominal_cm2": 0.036377474480800004,
+        "level": 0,
+        "sha256": {
+          "meta.json": "f51a4692c934bd3e30cadb8e69286347bd720e54942c7d8a6be933aa820c9faa",
+          "x.tif": "4c7f4108026883cfeaae3356d21dd1dcffcce24f6b716b527e11c58a4af58e4e",
+          "y.tif": "80f7ca35d5136e01b7daf10dd01ef95d9887c349b05fb95eea10380db0dd090b",
+          "z.tif": "1b7b83c5678707258962ffbbe8d322ee277820e94e6b4893f2c8adcc88cd36f0"
+        }
+      }
+    ],
+    "combined_width": 403,
+    "before_contact_screen": {
+      "quads": 77964,
+      "triangles": 311856,
+      "zero_area": 0,
+      "overlapping_boxes": 4250964,
+      "incident_pairs": 3710912,
+      "tested_pairs": 228196,
+      "nonincident_contacts": 0,
+      "incompatible_pairs": 311856,
+      "beyond_incidence": 0,
+      "confirmed_pairs": 0,
+      "by_kind": {},
+      "affected_quads": 0,
+      "quad_indices": [],
+      "triangle_id_pairs": []
+    },
+    "contact_mask": {
+      "strategy": "Mask all four vertices of both quads in every confirmed pair.",
+      "input_quads": 77964,
+      "triangle_pair_defects": 0,
+      "affected_quads": 0,
+      "vertices_masked": 0,
+      "quads_removed": 0,
+      "retained_quads": 77964,
+      "retained_vertices": 78982
+    },
+    "after_contact_screen": {
+      "quads": 77964,
+      "triangles": 311856,
+      "zero_area": 0,
+      "overlapping_boxes": 4250964,
+      "incident_pairs": 3710912,
+      "tested_pairs": 228196,
+      "nonincident_contacts": 0,
+      "incompatible_pairs": 311856,
+      "beyond_incidence": 0,
+      "confirmed_pairs": 0,
+      "by_kind": {},
+      "affected_quads": 0,
+      "quad_indices": [],
+      "triangle_id_pairs": []
+    }
+  }
+}

@@ -13,3 +13,15 @@ def test_download_sets_and_dry_run(tmp_path, capsys):
     )
     assert "bytes" in capsys.readouterr().out
     assert not list(tmp_path.iterdir())
+
+
+def test_mesh_report_keeps_json_clean_and_warns_about_contacts(capsys):
+    import json
+
+    from spiral_refine.cli import report_mesh
+
+    report_mesh({"valid_quads": 604})
+    result = capsys.readouterr()
+    assert json.loads(result.out) == {"valid_quads": 604}
+    assert "self-intersections" in result.err
+    assert "docs/contacts.md" in result.err
