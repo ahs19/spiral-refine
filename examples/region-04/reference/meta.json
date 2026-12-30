@@ -18,6 +18,7 @@
   "area_vx2": 5160960,
   "area_cm2": 0.29702362152960005,
   "format": "tifxyz",
+  "spiral_refine_level": 0,
   "type": "seg",
   "uuid": "b66448d1-d758-4800-b9dd-c25fd68a1a4b",
   "source": "Reference PHerc0332 20251211183505 FR20 seed 1 L0. Window(turns=51.745, z=3180, width=181, height=113, step=4)",

@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 import tifffile
-from run import ARMS, SHA, sha256
+from run import ARMS, verified_archive
 
 
 def incident(valid, reverse):
@@ -57,11 +57,12 @@ def support(archive, mesh):
 def check(folder, results, mesh):
     kind = "atlas" if mesh == "atlas" else "strip"
     f = folder / f"PHerc0332-{kind}.zip"
-    if sha256(f) != SHA[kind]:
-        raise ValueError("Wrong ZIP digest")
+    checksum, _ = verified_archive(f, kind)
     with zipfile.ZipFile(f) as archive:
         valid = support(archive, mesh)
     r = json.loads((results / f"{mesh}.json").read_text(encoding="utf8"))
+    if r["asset_sha256"] != checksum:
+        raise ValueError("Different archive in saved result")
     if (r["rows"], r["columns"]) != valid.shape or r["valid_vertices"] != valid.sum():
         raise ValueError("Support mismatch")
     for alt, k in enumerate(("top_right_to_bottom_left", "top_left_to_bottom_right")):

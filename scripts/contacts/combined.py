@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 
 import numpy as np
-from run import ARMS, DEFAULT, SCALE, SHA, face, invoke, mesh, sha256
+from run import ARMS, DEFAULT, SCALE, face, invoke, mesh, verified_archive
 from validate import normal, oracle, segment
 
 
@@ -119,8 +119,7 @@ def measure(exe, grid, span, folder):
 def analyse(exe, assets, arm, out, span):
     kind = "atlas" if arm == "atlas" else "strip"
     archive = assets / f"PHerc0332-{kind}.zip"
-    if sha256(archive) != SHA[kind]:
-        raise ValueError("Use the original v0.1.0 mesh archive")
+    checksum, _ = verified_archive(archive, kind)
     out.mkdir(parents=True, exist_ok=True)
     dest = out / f"{arm}-combined.json"
     if dest.exists():
@@ -133,7 +132,7 @@ def analyse(exe, assets, arm, out, span):
         raise ValueError("Different support")
     result = {
         "mesh": arm,
-        "archive_sha256": SHA[kind],
+        "archive_sha256": checksum,
         "seams_merged": seams,
         "z_slab_L0": span,
         **stats,
@@ -142,7 +141,10 @@ def analyse(exe, assets, arm, out, span):
     # convention. Check complete reported pairs wherever they are present.
     fixed = out / f"{arm}.json"
     if fixed.exists():
-        saves = json.loads(fixed.read_text())["diagonals"]
+        run = json.loads(fixed.read_text())
+        if run["asset_sha256"] != checksum:
+            raise ValueError("The uniform and combined tests must use the same ZIP")
+        saves = run["diagonals"]
         width = grid.shape[1]
         for alt, key in enumerate(("top_right_to_bottom_left", "top_left_to_bottom_right")):
 

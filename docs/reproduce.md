@@ -1,6 +1,6 @@
 # Reproduce Spiral Refine
 
-Use the [v0.1.1 release assets](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1) and run commands from the root of this source checkout. For an exact copy of the original release use its tagged source. Revision 1 of the note and the supplementary transfer and Villa export checks require the updated checkout. Use a new Python environment and fresh output paths. The examples below use a POSIX shell unless marked PowerShell.
+Work from the [v0.1.2 source checkout](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.2) for the current note, demo, Villa hook and extra checks. Use the [v0.1.1 assets](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1) for the unchanged coefficient files, atlas, strip and viewer. An exact rebuild of a historical package requires its own tagged checkout. Use a new Python environment and fresh output paths. The examples below use a POSIX shell unless marked PowerShell.
 
 | Goal | Requirements | What to check |
 |---|---|---|
@@ -23,9 +23,11 @@ python scripts/intervals.py
 python -m spiral_refine.demo --out runs/example
 ```
 
-The first script uses only the standard library. It recalculates the effects from the per-unit counts in [results](../results/). The second script uses NumPy and the saved patch heights to reproduce 16 intervals and 12 leave-one-group-out ranges per experiment. The archived results include a separate Windows CPU repeat. For new runs the interval script also checks this repeat when the results root contains a directory named `windows`. Neither script loads the FR20 model or executes the original decision code. The [small demo](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/spiral-refine-demo.zip) runs separately with the same four dependencies. See [the example](../examples/region-04/README.md) for coordinate tolerances.
+The first script uses only the standard library. It recalculates the effects from the per-unit counts in [results](../results/). The second script uses NumPy and the saved patch heights to reproduce 16 intervals and 12 leave-one-group-out ranges per experiment. The archived results include a separate Windows CPU repeat. For new runs the interval script also checks this repeat when the results root contains a directory named `windows`. Neither script loads the FR20 model or executes the original decision code. The [small demo](https://github.com/ahs19/spiral-refine/releases/download/v0.1.2/spiral-refine-demo.zip) runs separately with the same four dependencies. See [the example](../examples/region-04/README.md) for coordinate tolerances.
 
 ### Supplemental height and patch checks
+
+Run `python -m scripts.check_strength` from the same source root for the paired half-versus-full comparison, exact block draws and the [new trace and fibre diagnostics](strength.md). It uses the demo dependencies. The [mesh instructions](contacts.md) cover the 119 local contacts and current strip archive.
 
 From this checkout, `python scripts/check_transfer.py` uses NumPy and the archived counts to replay [two stricter line selections and an equal-patch analysis](results.md#how-much-was-unseen). After installing the package and fetching score inputs in steps 2 and 3, run `python scripts/check_transfer.py --data data` to verify the table against the original point lists. Neither step changes the frozen comparison.
 
@@ -84,8 +86,8 @@ For moving a matching mesh, only the field and mesh are needed. See [integration
 
 ```sh
 spiral-refine fetch --for export --seeds 1
-spiral-refine export --seed 1 --level 0 --turns 51.74 --z 3180 --out runs/reference
-spiral-refine export --seed 1 --level 0 --turns 51.74 --z 3180 --correction runs/seed1.npz --out runs/refined
+spiral-refine export --seed 1 --level 0 --turns 51.745 --z 3180 --out runs/reference
+spiral-refine export --seed 1 --level 0 --turns 51.745 --z 3180 --correction runs/seed1.npz --out runs/refined
 ```
 
 ## 4. Score the frozen fields
@@ -118,10 +120,13 @@ For the [strength check](sensitivity.md), halve the encoded grid with ties round
 for i in 1 2
 do
   python -m spiral_refine.strength "runs/seed$i.npz" "runs/half$i.npz"
+  python scripts/check_fields.py --seed "$i" --full "runs/seed$i.npz" --half "runs/half$i.npz"
   spiral-refine score --seed "$i" --correction "runs/half$i.npz" --out runs/half
 done
 python scripts/check_protocol.py --scores runs/half
 ```
+
+The [field checker](../scripts/check_fields.py) verifies the downloaded archive, full shape, origin, spacing, transform convention, seed and [signed-byte array digests](../results/strength/fields.json). For a locally generated half field it distinguishes identical coefficients from identical NPZ files. Previous Windows writes changed two platform bytes in the ZIP directory. The current writer uses the original Linux header convention. Here both new half files reproduced their archived SHA-256 checksums exactly. Different compression libraries can still produce different archives. Always verify a download against the published file checksum.
 
 For additional diagnostics, keep the first two full-strength files in `runs/` and use
 
@@ -161,7 +166,8 @@ The [report](../scripts/report.py) can be rendered directly from the checked-in 
 
 ```sh
 python scripts/contacts/plot.py --out runs/contacts.png
-python scripts/report.py --out runs/Spiral-Refine.pdf
+python scripts/plot_strength.py --out runs/strength.png
+python scripts/report.py --out runs/Spiral-Refine-rev2.pdf
 python scripts/build_viewer.py --out runs/ten-windows.html
 python scripts/pack_demo.py --out runs/spiral-refine-demo.zip
 ```
@@ -223,4 +229,4 @@ On Windows set `$env:PYTHONPATH = (Resolve-Path runs/villa-src).Path` in PowerSh
 
 ## Source and reuse
 
-Download [SHA256SUMS](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/SHA256SUMS) alongside the release assets. Use `sha256sum -c SHA256SUMS` for the full set, or compare an individual file with `Get-FileHash -Algorithm SHA256` in PowerShell. The example and mesh archives also contain internal manifests. Read the [licences and credits](../DATA-LICENSE.md) before reusing the data products.
+Keep the [v0.1.2 checksums](https://github.com/ahs19/spiral-refine/releases/download/v0.1.2/SHA256SUMS) with the update, and the [v0.1.1 checksums](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/SHA256SUMS) in a separate directory with the retained assets. Use `sha256sum -c SHA256SUMS` for the full set, or compare an individual file with `Get-FileHash -Algorithm SHA256` in PowerShell. The example and mesh archives also contain internal manifests. Read the [licences and credits](../DATA-LICENSE.md) before reusing the data products.

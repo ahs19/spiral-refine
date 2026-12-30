@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import numpy as np
 from scipy.ndimage import spline_filter
@@ -100,10 +101,19 @@ class Correction:
             "direction": "scan to base",
             "coefficient_scale": 1 / 16,
         }
-        with open(path, "wb") as out:
-            np.savez_compressed(
-                out, metadata=json.dumps(meta, sort_keys=True), coefficients=self.coefficients
-            )
+        # Match the original Linux NPZ layout on Windows too. The default
+        # creator-system byte otherwise changes two bytes of the directory.
+        with ZipFile(path, "w", compression=ZIP_DEFLATED) as archive:
+            for key, array in (
+                ("metadata", np.asarray(json.dumps(meta, sort_keys=True))),
+                ("coefficients", self.coefficients),
+            ):
+                entry = ZipInfo(key + ".npy", date_time=(1980, 1, 1, 0, 0, 0))
+                entry.create_system = 3
+                entry.compress_type = ZIP_DEFLATED
+                entry.external_attr = 0o600 << 16
+                with archive.open(entry, "w", force_zip64=True) as out:
+                    np.lib.format.write_array(out, array, allow_pickle=False)
 
     @classmethod
     def load(cls, path: str | Path):

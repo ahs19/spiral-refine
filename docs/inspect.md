@@ -15,7 +15,7 @@ Each link opens one paired view. The top row samples identical ideal coordinates
 | [01](../figures/region-01.webp) | 13.12 | 1510 | 1532 | 86.35 → 87.93 | 0.76 / 3.35 / 4.24 | 0 → 0 |
 | [02](../figures/region-02.webp) | 30.37 | 2270 | 2248 | 87.87 → 88.50 | 0.57 / 2.25 / 3.95 | 0 → 0 |
 | [03](../figures/region-03.webp) | 47.62 | 3030 | 3033 | 71.04 → 68.88 | 1.35 / 3.58 / 4.33 | 0 → 0 |
-| [04](../figures/region-04.webp) | 51.74 | 3180 | 3178 | 101.63 → 103.88 | 0.77 / 2.03 / 3.63 | 0 → 0 |
+| [04](../figures/region-04.webp) | 51.745 | 3180 | 3178 | 101.63 → 103.88 | 0.77 / 2.03 / 3.63 | 0 → 0 |
 | [05](../figures/region-05.webp) | 19.87 | 3790 | 3795 | 85.98 → 88.64 | 0.77 / 2.18 / 4.21 | 0 → 0 |
 | [06](../figures/region-06.webp) | 36.12 | 4550 | 4545 | 88.17 → 96.17 | 1.18 / 2.88 / 4.27 | 0 → 0 |
 | [07](../figures/region-07.webp) | 53.37 | 5310 | 5281 | 91.66 → 94.19 | 1.05 / 3.33 / 4.62 | 0 → 0 |
@@ -51,6 +51,8 @@ The two polylines measure 64.12 and 64.01 mm. The median distance between corres
 
 The [atlas](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/PHerc0332-atlas.zip) covers turns 57.499 to 11.501 and z 920 to 8136 at an eight-voxel L2 stride. It supplies 19 corrected L0 TIFXYZ tiles with 23,901 distinct columns and 903 rows. Consecutive tiles share one column. All 18 seams matched in the [Villa readback](../results/atlas/mesh-check.json).
 
-After clipping against the inset shell, the exporter masks vertices of suspect quads, including nonpositive triangle-normal dot products and sides longer than three grid steps. This removes a further 262,661 cells including neighbours. The v0.1.0 export retained 20,595,313 of 21,557,800 cells at this stage. A later [intersection check](contacts.md) implicated 139 cells in 14 tiles. Masking all their corners removed 600 cells including neighbours. The [v0.1.1 index](../results/atlas/index.json) reports 20,594,713 retained cells. Keep only quads with four valid corners. A renderer that fills holes or interpolates a new mesh changes the geometry being checked. Gaps are intentional. None of these counts represents readable area. Most of this grid lies outside the narrow range of the hand-traced test.
+After clipping against the inset shell, the exporter masks vertices of suspect quads, including nonpositive triangle-normal dot products and sides longer than three grid steps. This removes a further 262,661 cells including neighbours. The v0.1.0 export retained 20,595,313 of 21,557,800 cells at this stage. A later [intersection check](contacts.md) implicated 139 cells in 14 tiles. Masking all their corners removed 600 cells including neighbours. The [v0.1.1 index](../results/atlas/index.json) reports 20,594,713 retained cells. Keep only quads with four valid corners. A renderer that fills holes or interpolates a new mesh changes the geometry being checked. Gaps are intentional. None of these counts represents readable area.
+
+The [screened index](../results/atlas/index.json) lists **1,213.71 cm²** of nominal area from the valid cell count and parameter spacing. Summing the areas of the corresponding 3D triangles gives **1,489.51 cm²**, 22.72% more. The difference reflects local stretching and the triangulation. Neither number measures distinct physical papyrus or legible text. Most of this grid lies outside the narrow range of the hand-traced test.
 
 [Inspect the weakly supported crossing on an oblique CT section](../examples/crossing/) · [Reproduce the figures](reproduce.md) · [Interpret the numerical evidence](results.md) · [Data credit and licence](../DATA-LICENSE.md)

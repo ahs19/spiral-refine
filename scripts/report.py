@@ -23,7 +23,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 REPO = "https://github.com/ahs19/spiral-refine"
-TAG = REPO + "/releases/tag/v0.1.1"
+TAG = REPO + "/releases/tag/v0.1.2"
 ROOT = "https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/"
 PRIOR = "https://scrollprize.org/2026_open_problems"
 VILLA = "https://github.com/ScrollPrize/villa/tree/0bddf2757ea1e97572e86d06d448d8e4a7e207b3/spiral-fitting"
@@ -110,13 +110,13 @@ class Note:
         self.line(
             L,
             810,
-            "Technical note   /   v0.1.1, revision 1   /   29 December 2026",
+            "Technical note   /   v0.1.2, revision 2   /   29 December 2026",
             8,
             "Body",
             SUB,
         )
         self.line(R - 48, 810, "Code and data", 8, "Strong", GREEN, "right", TAG)
-        self.line(R, 810, f"{self.n:02d} / 09", 8, "Strong", INK, "right")
+        self.line(R, 810, f"{self.n:02d} / 10", 8, "Strong", INK, "right")
         self.pdf.showPage()
 
     def para(self, s, size=10, leading=14.25, c=INK, space=10, x=L, w=D, font="Body"):
@@ -270,7 +270,7 @@ def report(path):
         [
             ("Source and results", REPO),
             ("Download the release", TAG),
-            ("Inspection guide", REPO + "/blob/v0.1.1/docs/inspect.md"),
+            ("Inspection guide", REPO + "/blob/v0.1.2/docs/inspect.md"),
         ]
     )
     n.finish()
@@ -309,9 +309,9 @@ def report(path):
     )
     n.links(
         [
-            ("Equations and weights", REPO + "/blob/v0.1.1/docs/method.md"),
-            ("Solver", REPO + "/blob/v0.1.1/spiral_refine/fit.py"),
-            ("Warp", REPO + "/blob/v0.1.1/native/warp.h"),
+            ("Equations and weights", REPO + "/blob/v0.1.2/docs/method.md"),
+            ("Solver", REPO + "/blob/v0.1.2/spiral_refine/fit.py"),
+            ("Warp", REPO + "/blob/v0.1.2/native/warp.h"),
         ]
     )
     n.finish()
@@ -337,14 +337,14 @@ def report(path):
         "We selected settings on 23 lines with mean z from 2900 to 3540 and 104 other patches. Both reference scores were known. Of the 28 reserved lines, 27 improved for seed 1 and 26 for seed 2. Five enter the full height range of the development traces. Excluding all five in a post hoc check left a gain of 3.02 points [2.02, 3.84] on 23 lines."
     )
     n.para(
-        "Paired 90% intervals resample ten height blocks for lines or patches, five for reserved subsets and whole fibres for the absolute test. Omitting one of ten blocks gave gains of 3.05 to 3.58 points on the line test. These checks address variation within one scan."
+        "Paired 90% intervals resample ten height blocks for lines or patches, five for reserved subsets and whole fibres for the absolute test. Keeping the two reserved height ranges separate gave [1.91, 3.98] points over all 3,125 five-block draws. These checks concern one scan."
     )
     n.links(
         [
-            ("Frozen evaluation plan", REPO + "/blob/v0.1.1/docs/protocol.md"),
-            ("Paired counts", REPO + "/tree/v0.1.1/results/scores"),
-            ("Offline replay", REPO + "/blob/v0.1.1/scripts/replay.py"),
-            ("Height checks", REPO + "/blob/main/docs/results.md"),
+            ("Frozen evaluation plan", REPO + "/blob/v0.1.2/docs/protocol.md"),
+            ("Paired counts", REPO + "/tree/v0.1.2/results/scores"),
+            ("Offline replay", REPO + "/blob/v0.1.2/scripts/replay.py"),
+            ("Height checks", REPO + "/blob/v0.1.2/docs/results.md"),
         ]
     )
     n.finish()
@@ -357,7 +357,7 @@ def report(path):
     )
     n.links(
         [
-            ("Inspect the 12 local sections", REPO + "/blob/v0.1.1/docs/inspect.md"),
+            ("Inspect the 12 local sections", REPO + "/blob/v0.1.2/docs/inspect.md"),
             (
                 "Download the interactive viewer",
                 REPO + "/releases/download/v0.1.1/PHerc0332-compare.html",
@@ -410,10 +410,10 @@ def report(path):
         "Fix each line’s integer label at its rounded FR20 median. Preserve each model’s own azimuth and z, set the ideal radius to that winding and invert. The distance from the trace to this projection decreased on 50 of 51 lines per seed. The mean change was −5.36 µm, with a paired 90% interval of −6.26 to −4.45 µm. The point moves along an ideal radius, so the distance depends on the model. It need not be the shortest distance to a physical sheet."
     )
     n.para(
-        "On the 3,522 points with held absolute labels the equal-fibre change was −1.33 µm [−3.37, +1.14]. Thirteen fibres improved and nine worsened. The worst error increased in both fits. No phases were rejected. A further check applied the patch tolerances to these labelled fibre points. The gain was 1.05 points [−1.70, +3.61]. Both exploratory tests agree with the inconclusive binary result."
+        "On held fibres the distance change was −1.33 µm [−3.37, +1.14] with equal fibre weights and −0.41 µm [−2.22, +1.88] pooling all 3,522 points. Both maxima rose. Hits within 0.45 turn and 6 L2 voxels gained 1.05 points [−1.70, +3.61] with equal weights. Pooled counts were 2,504 → 2,510 and 2,513 → 2,513. Absolute accuracy remains unresolved."
     )
     n.box(
-        "Halving the quantised velocity retained a 2.16-point quarter-turn gain and a 4.46-point patch gain. All eight sampling offsets gave a quarter-turn gain of at least 3.28 points. These are correlated sensitivity checks."
+        "All eight sampling offsets at full strength gave at least +3.28 points on the quarter-turn test. At the standard offset, half strength gave +2.16 points on lines and +4.46 on patches. These checks are correlated."
     )
     n.finish()
 
@@ -455,31 +455,79 @@ def report(path):
     )
     n.head("Where the evidence stops")
     n.para(
-        "The traces concentrate near turns 49 to 53. A constant error of exactly one winding can disappear when each line is centred. The 597 graph patches are automatically generated. They are useful geometry checks but weaker evidence than an independent manual assignment. Training and held fibres share no exact coordinates or fibre IDs. Twelve held points lie within eight L2 voxels of a training point."
+        "All 51 traces have rounded FR20 median label 51 in both seeds. A whole-turn offset disappears on centring. The 597 machine patches may share CT evidence with the tracks. The catalogue distinguishes the evaluation patches from a separate set grown from the 0.3 tracks. Held fibres share no IDs or exact coordinates with training anchors, but 12, 76 and 458 held points fall within 8, 16 and 32 L2 voxels of a training point."
     )
     n.para(
         "The ten CT windows were fixed before scoring the full corrections. Region 04 was a development pilot. The continuous strip was added later around the same height. Its intensity rose from 93.0 to 96.0 on average. Contrast and brightness depend on density and sampling. The figures are evidence for inspection only."
     )
     n.head("Which baseline?")
     n.para(
-        "The public scan catalogue lists NTW as its current baseline and FR20 as the newest fit with downloadable checkpoints. The paired comparison is against those FR20 files. NTW turns off track inputs and has similar published reference scores. We did not run NTW, test another scroll or evaluate ink recognition. This evaluation supports a correction to FR20 on this scan. A fresh set of independently traced windings would test how well it transfers."
+        "The public catalogue lists NTW as the current baseline. We compare with FR20, the newest fit there with downloadable checkpoints. We did not run NTW, test another scroll or evaluate ink recognition. On 2,960 held points with labels outside 49 to 53 and over 32 L2 voxels from training anchors, pooled error changed by −0.68 points [−1.63, +0.22]. This exploratory subset does not establish transfer."
     )
     n.links(
         [
             ("FR20 release notes", ROOT + "fr20/README.md"),
-            ("All diagnostics", REPO + "/tree/v0.1.1/results/diagnostics"),
+            ("All diagnostics", REPO + "/tree/v0.1.2/results/diagnostics"),
         ]
     )
     n.finish()
 
     n.start(
-        "08   /   Mesh integrity",
+        "08   /   Correction strength",
+        "A local error despite a better score",
+        "We divided the velocity coefficients by two before integration, rounding ties to even. Full strength remains the primary test. These comparisons are exploratory.",
+    )
+    n.plot("strength.png", w=499)
+    n.caption(
+        "Figure 6. Trace 001051 had the largest increase in flagged samples in both seeds. Shading shows both full-strength runs in seed 1. Each spans at least 16 consecutive samples at or below −0.5 turn. The lower panels measure distance to the fixed model winding from page 5. The columns show separate stretches of the trace."
+    )
+    n.para(
+        "The quarter-turn score improved and one jump disappeared in each seed. In seed 1, mean projection error fell from 158 to 153 µm over the shorter interval but rose from 106 to 126 µm over the longer one. Half strength gave 116 µm there. Neither model identifies the physical sheet with certainty."
+    )
+    n.head("How much depends on centring?")
+    summary = read("strength/paired.json")
+    tests = summary["sustained"]["all"]
+
+    def row(label, key, measure="points"):
+        def pair_for(arm):
+            return " / ".join(f"{i:,}" for i in tests[key][arm][measure])
+
+        return [label, *[pair_for(arm) for arm in ("reference", "half", "full")]]
+
+    n.table(
+        ["All 51 lines    /    seed 1 / seed 2", "FR20", "Half", "Full"],
+        [
+            row("Own median, samples", "0.5"),
+            row("Own median, runs", "0.5", "runs"),
+            row("Fixed FR20 median, samples", "common_median"),
+            row("Rounded FR20 median, samples", "common_integer"),
+        ],
+        (39, 21, 20, 20),
+        step=19.7,
+    )
+    n.para(
+        "Changing the centre reverses the aggregate comparison. With a shared FR20 median, the flagged count on 001051 still rose from zero to 56 and 99. Treat runs as a warning for inspection. A long deviation alone cannot establish a sheet switch.",
+    )
+    n.box(
+        "Equal-weight held fibre error changed by −0.89 points at half strength and −0.67 at full strength. Their direct paired difference was −0.23 [−0.83, +0.35] points. The 22 fibres do not settle which strength is better.",
+    )
+    n.links(
+        [
+            ("Definitions and failure cases", REPO + "/blob/v0.1.2/docs/strength.md"),
+            ("Per-line data", REPO + "/tree/v0.1.2/results/strength"),
+            ("Paired replay", REPO + "/blob/v0.1.2/scripts/check_strength.py"),
+        ]
+    )
+    n.finish()
+
+    n.start(
+        "09   /   Mesh integrity",
         "Where adjacent windings cross",
         "Before masking, the correction introduced crossings on a coarse grid. On 20,572,781 shared cells we found 344 triangle-pair contacts in the corrected mesh and none in FR20.",
     )
     n.plot("contacts.png")
     n.caption(
-        "Figure 6. A and B show the same plane and scale. C enlarges the crossing between nominal windings 801 columns apart. We selected the longest intersection among 106 transverse pairs on the standard diagonal over 64 columns apart. D counts implicated cells across both diagonals."
+        "Figure 7. A and B show the same plane and scale. C enlarges the crossing between nominal windings 801 columns apart. We selected the longest intersection among 106 transverse pairs on the standard diagonal over 64 columns apart. D counts implicated cells across both diagonals."
     )
     n.head("Test the whole surface")
     n.para(
@@ -502,57 +550,82 @@ def report(path):
         "Masking both sides removed 355 vertices and 600 cells (0.003%) without moving any vertex. Keep the gaps. A mesh with no crossings can still follow the wrong sheet."
     )
     n.para(
-        "Of 66 selected cell pairs with crossings at step eight, one still crossed at step four. None crossed at steps two, one or half a voxel. The CT at the illustrated crossing gives little support for either fit.",
+        "Of the 425 pairs, 306 were distant and 119 local. At step four, 1 of 66 distant and 4 of 37 local cell pairs still touched. None did at steps 2, 1 or 0.5. We retested selected sites only. On a fixed coarse FR20 grid of 20,582,450 cells, contacts numbered 27 before motion, 28 at half strength and 388 at full strength.",
         size=9.5,
         leading=13.5,
         space=9,
     )
     n.links(
         [
-            ("Local CT example", REPO + "/tree/v0.1.1/examples/crossing"),
-            ("Method and control", REPO + "/blob/v0.1.1/docs/contacts.md"),
-            ("Archived pair lists", REPO + "/tree/v0.1.1/results/contacts"),
+            ("Local CT example", REPO + "/tree/v0.1.2/examples/crossing"),
+            ("Method and control", REPO + "/blob/v0.1.2/docs/contacts.md"),
+            ("Archived pair lists", REPO + "/tree/v0.1.2/results/contacts"),
             ("Screened atlas", REPO + "/releases/download/v0.1.1/PHerc0332-atlas.zip"),
         ]
     )
     n.finish()
 
     n.start(
-        "09   /   Reproduction",
+        "10   /   Reproduction",
         "Try the correction on a real mesh",
-        "Start with the bundled TIFXYZ example. The full scan, an accelerator and a compiler are unnecessary for this check.",
+        "The bundled TIFXYZ example runs on CPU without a scan download or compiler. The second example uses the full package and a C++17 mesh checker.",
     )
     n.head("Verify the numerical evidence")
     n.para(
-        "From the root of the v0.1.1 source checkout, use a fresh Python 3.10 or later environment. The first command uses only the standard library. The next two checks run offline once the four demo dependencies are installed."
+        "From v0.1.2, use a fresh Python 3.10+ environment. Only installation needs the network for this example."
     )
     n.commands("""
        python scripts/replay.py
        python -m pip install -r requirements-demo.txt
        python scripts/intervals.py
+       python -m scripts.check_strength
        python -m spiral_refine.demo --out runs/example
     """)
     n.para(
-        "The example moves 20,453 vertices in full-resolution coordinates in region 04. It checks every coordinate against a fresh sample of the corrected model, then maps back to the reference. The included field is a crop for this mesh only. Choose an unused output directory."
+        "The demo checks the round trip and direct export at all 20,453 vertices. Use this crop only here."
     )
     n.head("Apply a complete field")
     n.para(
-        "Install the package as described in the reproduction guide. For an original FR20 seed 1 TIFXYZ in full-resolution units, download the matching checksum-verified field and apply it once. Re-render any textures. A mesh already traced by hand in scan space should stay in its original coordinates."
+        "Use the installation guide. The POSIX example moves an original FR20 seed 1 mesh once. Use L0 coordinates and re-render textures. Keep manual CT tracings fixed."
     )
     n.commands("""
        spiral-refine coefficients --seed 1 --out runs
        spiral-refine move --source fr20-mesh --level 0 --seed 1 \\
          --correction runs/seed1.npz --out runs/moved
+       g++ -std=c++17 -O3 -DNDEBUG scripts/contacts/contacts.cpp -o runs/contacts
+       python scripts/contacts/mesh.py --source runs/moved --level 0 --exe runs/contacts \\
+         --report runs/contacts.json --screened runs/checked
     """)
-    n.para(
-        "With the full-turn example, moving the old mesh reproduced all 597,905 directly exported vertices exactly. Villa’s reader checked the strip and a separate 19-tile L0 atlas, including 18 shared seams. The atlas retains 20,594,713 quads after local screening and contact masking. This count measures mesh coverage only. Check the corresponding CT before treating any region as reliable."
+    n.box(
+        "Move and export leave crossings unchecked. The final command tests one grid, masks both sides of each contact and checks the saved copy. Preserve holes. Check tiled atlases together. Inspect the matching CT even after a clean mesh test.",
+        warn=True,
     )
     n.head("Sources and reuse")
     n.para(
-        "G. Angelotti, S. Parsons, S. Johnson, E. R. Dal Prà, J. Rudolph, P. Tafforeau, A. Mirone, P. Henderson, H. Schilling, F. McDonald, D. Josey, Y. Nader, C. S. Parker and W. B. Seales. Vesuvius Challenge - CT Scans of Herculaneum Papyri. Vesuvius Challenge. PHerc0332, scan 20251211183505."
+        "G. Angelotti, S. Parsons, S. Johnson, E. R. Dal Prà, J. Rudolph, P. Tafforeau, A. Mirone, P. Henderson, H. Schilling, F. McDonald, D. Josey, Y. Nader, C. S. Parker and W. B. Seales. Vesuvius Challenge - CT Scans of Herculaneum Papyri. Vesuvius Challenge. PHerc0332, scan 20251211183505.",
+        size=9.2,
+        leading=12.5,
+        space=8,
     )
     n.para(
-        "Credit for CT, annotations and derived data goes to Vesuvius Challenge, Scroll Prize, Inc. and contributors under CC BY-NC 4.0. Changes include correction, sampling, measurement and overlays. The software is MIT licensed with the Villa notice. OpenAI Codex assisted with research, implementation, experiments, testing, analysis and writing."
+        "The CT, annotations and derivatives credit Vesuvius Challenge, Scroll Prize, Inc. and contributors (CC BY-NC 4.0). We corrected, sampled and annotated surfaces. Software is MIT with Villa attribution. OpenAI Codex assisted development, analysis and writing. Antigravity Neon reviewed v0.1.1.",
+        size=9.2,
+        leading=12.5,
+        space=8,
+    )
+    n.para(
+        "P. Henderson (2025), Virtually Unrolling the Herculaneum Papyri by Diffeomorphic Spiral Fitting, arXiv 2512.04927. N. Bell et al. (2023), PyAMG, JOSS 8, 5495. P. Virtanen et al. (2020), SciPy 1.0, Nature Methods 17, 261–272.",
+        size=9.2,
+        leading=12.5,
+        space=8,
+    )
+    n.links(
+        [
+            ("Spiral fitting", "https://arxiv.org/abs/2512.04927"),
+            ("PyAMG", "https://doi.org/10.21105/joss.05495"),
+            ("SciPy", "https://doi.org/10.1038/s41592-019-0686-2"),
+            ("Mesh checks", REPO + "/blob/v0.1.2/docs/contacts.md"),
+        ]
     )
     n.links(
         [
@@ -564,8 +637,8 @@ def report(path):
     )
     n.links(
         [
-            ("Full reproduction guide", REPO + "/blob/main/docs/reproduce.md"),
-            ("Attribution", REPO + "/blob/main/DATA-LICENSE.md"),
+            ("Full reproduction guide", REPO + "/blob/v0.1.2/docs/reproduce.md"),
+            ("Attribution", REPO + "/blob/v0.1.2/DATA-LICENSE.md"),
             ("Dataset citation", "https://scrollprize.org/data#how-to-cite"),
             ("Versioned release", TAG),
         ]

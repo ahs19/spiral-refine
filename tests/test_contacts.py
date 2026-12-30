@@ -396,3 +396,94 @@ def test_recorded_transfer_compares_original_support(screen):
     assert same["pairs_in_both"] + same["only_archived"] == 344
     assert same["pairs_in_both"] + same["only_moved"] == common["refined"]
     assert common["reference"] == 0 and common["refined"] <= changes["refined"]
+
+
+@pytest.mark.parametrize("level", [0, 2])
+def test_screen_preserves_small_float32_coordinates(screen, tmp_path, level):
+    from mesh import load_mesh, save_filtered
+
+    from spiral_refine.surface import read_xyz, write_surface
+
+    yy, xx = np.mgrid[:4, :5]
+    xyz = np.stack([400 + xx, 700 + yy, 3000 + xx], axis=2).astype(np.float32)
+    xyz[0, 0, 0] = np.nextafter(np.float32(1600), np.float32(np.inf)) / 4
+    source = tmp_path / "source"
+    write_surface(source, xyz, 1, "PHerc0332", level=level)
+    meta, grid = load_mesh(source, level)
+    assert meta["_units_per_L0"] == [8192, 4096, 4096]
+    assert grid[0, 0, 0] == 1600 * 8192 + 1
+    meta["scale"][1] *= 1 + 2e-7
+    for first in [True, False]:
+        keep = np.ones_like(xx, dtype=bool)
+        keep[0, 0] = first
+        dest = tmp_path / str(first)
+        out = save_filtered(dest, level, meta, grid, keep)
+        assert np.array_equal(grid[keep], out[keep])
+        assert np.array_equal(read_xyz(source)[keep], read_xyz(dest)[keep])
+        assert "_units_per_L0" not in json.loads((dest / "meta.json").read_bytes())
+    meta["scale"][1] *= 1.1
+    with pytest.raises(ValueError, match="equal positive scale"):
+        save_filtered(tmp_path / "bad", level, meta, grid, keep)
+
+
+def test_checker_never_rounds_to_fit_30_bits(screen):
+    from mesh import exact_grid, span
+
+    data = np.ones((2, 2, 3), np.float64)
+    missing = np.zeros((2, 2), bool)
+    data[0, 0, 0] = np.nextafter(np.float32(1), np.float32(2))
+    data[-1, -1, 0] = 128
+    with pytest.raises(ValueError, match="30-bit"):
+        exact_grid(data, missing)
+    with pytest.raises(ValueError, match="finer precision"):
+        exact_grid(data, missing, [4096] * 3)
+    data[-1, -1, 0] = 127
+    g, units = exact_grid(data, missing)
+    assert units == [2**23, 4096, 4096]
+    assert g[0, 0, 0] == 2**23 + 1
+    assert 0 < span(g, 2**40, 256) < 2**30
+
+
+def test_pinned_replay_accepts_only_lf_or_crlf(screen, tmp_path):
+    body = screen.REPLAY.read_bytes().replace(b"\r\n", b"\n")
+    path = tmp_path / "windows.json"
+    path.write_bytes(body.replace(b"\n", b"\r\n"))
+    assert screen.read_report(path) == json.loads(body)
+    for bad in (body + b" ", body.replace(b"\n", b"\\r\\n"), body.replace(b"\n", b"\r")):
+        path.write_bytes(bad)
+        with pytest.raises(ValueError, match="Published report changed"):
+            screen.read_report(path)
+
+
+def test_strip_versions_and_rejected_zip(screen, monkeypatch, tmp_path):
+    import run
+
+    p = tmp_path / "PHerc0332-strip.zip"
+    for tag, digest in [("v0.1.0", run.SHA["strip"]), ("v0.1.1", run.STRIP_011)]:
+        monkeypatch.setattr(run, "sha256", lambda _, value=digest: value)
+        checksum, url = run.verified_archive(p, "strip")
+        assert checksum == digest and f"/{tag}/" in url
+        with pytest.raises(ValueError, match="unscreened atlas"):
+            run.verified_archive(p, "atlas")
+    monkeypatch.setattr(run, "sha256", lambda _: "0" * 64)
+    with pytest.raises(ValueError, match="strip"):
+        run.verified_archive(p, "strip")
+
+
+def test_local_pairs_pack_without_artificial_contacts(screen):
+    from local_resolution import WIDTH, layout, pack, selected, verify_archived
+
+    a, b = WIDTH + 2, WIDTH + 4
+    report = {"triangle_id_pairs": [[4 * a, 4 * (a + 1)], [4 * a, 4 * b]]}
+    assert list(selected(report)) == [(a, a + 1)]
+    assert layout(a, b) == (1, 2, 1, 3)
+    rows, cols = np.mgrid[0:2, 0:3]
+    x = np.stack([cols + 30, rows + 1, rows + 3], axis=-1).astype(np.int32)
+    p, q = x[:, :2], x[:, 1:]
+    assert verify_archived({(a, a + 1): []}, {a: p, a + 1: q})["triangle_pairs"] == 0
+    with pytest.raises(ValueError, match="disagreement"):
+        verify_archived({(a, a + 1): [(4 * a, 4 * (a + 1))]}, {a: p, a + 1: q})
+    grid, height = pack([p, q])
+    assert grid[:2, :, 0].max() < grid[height : height + 2, :, 0].min()
+    assert np.all(grid[height - 1] == -1)
+    assert np.array_equal(np.diff(grid[:2], axis=1), np.diff(p, axis=1))

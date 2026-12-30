@@ -24,7 +24,42 @@ def hashes(folder):
     return {k: sha256(folder / k) for k in (*KEYS, "mask.tif") if (folder / k).is_file()}
 
 
-def load_mesh(folder, level):
+def exact_grid(l0, missing, units=None):
+    """Scale each axis by a positive power of two without rounding any vertex.
+
+    An invertible diagonal map preserves intersections and incidence. The
+    exact predicates require integer coordinates in [0, 2**30). Pin the
+    same units for the recheck even if filtering removes the finest sample.
+    """
+    grid = np.empty(l0.shape, dtype=np.int32)
+    used = []
+    for i, axis in enumerate("xyz"):
+        scale = SCALE if units is None else units[i]
+        values = l0[..., i] * float(scale)
+        while True:
+            if values.max() >= 2**30:
+                raise ValueError(
+                    f"Exact {axis} coordinates exceed the 30-bit checker limit. "
+                    "Do not round or treat an unchecked mesh as clear."
+                )
+            if np.array_equal(values, np.floor(values)):
+                break
+            if units is not None:
+                raise ValueError("Readback needs finer precision than the input")
+            scale *= 2
+            values *= 2
+        used.append(scale)
+        grid[..., i] = values
+    grid[missing] = -1
+    return grid, used
+
+
+def span(grid, z_units, depth):
+    # Ensure that even a triangle across the entire scan fits the slab limit.
+    return min(2**30 - 1, max(depth * z_units, 1 + int(grid[..., 2].max()) // 128))
+
+
+def load_mesh(folder, level, *, units=None):
     meta = json.loads((folder / "meta.json").read_bytes())
     source = str(meta.get("source", ""))
     if meta.get("format") != "tifxyz" or level not in (0, 2):
@@ -44,18 +79,13 @@ def load_mesh(folder, level):
     xyz = read_xyz(folder)
     missing = np.all(xyz == -1, axis=2)
     xyz[missing] = 0
-    if level == 0:
-        xyz /= 4
-    if not np.isfinite(xyz).all() or xyz.min() < 0 or np.any(xyz >= XYZ_SHAPE):
+    l0 = xyz.astype(np.float64) * (1 if level == 0 else 4)
+    if not np.isfinite(l0).all() or l0.min() < 0 or np.any(l0 >= 4 * np.array(XYZ_SHAPE)):
         raise ValueError("Invalid or out-of-bounds coordinates")
     if not supported_quads(~missing).any():
         raise ValueError("No complete cells")
-    scaled = xyz.astype(np.float64) * (4 * SCALE)
-    grid = scaled.astype(np.int32)
-    if not np.array_equal(grid, scaled):
-        raise ValueError("Coordinates cannot be represented exactly at 1/4096 L0")
-    grid[missing] = -1
-    return meta, grid
+    grid, used = exact_grid(l0, missing, units)
+    return {**meta, "_units_per_L0": used}, grid
 
 
 def save_filtered(out, level, meta, grid, keep):
@@ -64,7 +94,7 @@ def save_filtered(out, level, meta, grid, keep):
         not isinstance(scales, list)
         or len(scales) != 2
         or not all(type(x) in (float, int) and 0 < x < np.inf for x in scales)
-        or scales[0] != scales[1]
+        or not np.isclose(*scales, rtol=1e-6, atol=0)
     ):
         raise ValueError("A new export needs equal positive scale on both axes")
     factor = 4 if level == 0 else 1
@@ -72,16 +102,21 @@ def save_filtered(out, level, meta, grid, keep):
     if not supported_quads(keep).any():
         raise ValueError("No cells remain after masking")
     source = str(meta.get("source", "")) + " | Spiral Refine contact mask"
+    units = meta["_units_per_L0"]
+    l2 = grid.astype(np.float64) / (4 * np.asarray(units, dtype=np.float64))
+    xyz = l2.astype(np.float32)
+    if not np.array_equal(xyz[keep], l2[keep]):
+        raise ValueError("Cannot save coordinates exactly using float32 L2")
     write_surface(
         out,
-        grid.astype(np.float32) / (4 * SCALE),
+        xyz,
         step,
         source,
         valid=keep,
         level=level,
         orientation=meta.get("grid_orientation"),
     )
-    _, saved = load_mesh(out, level)
+    _, saved = load_mesh(out, level, units=units)
     if not np.array_equal(keep, saved[..., 0] >= 0) or not np.array_equal(grid[keep], saved[keep]):
         raise ValueError("Readback differs from intended support")
     return saved
@@ -102,11 +137,13 @@ def check(a):
         raise ValueError("Put the report outside the new mesh directory")
     a.report.parent.mkdir(parents=True, exist_ok=True)
     meta, grid = load_mesh(a.source, a.level)
-    report = measure(a.exe, grid, 256 * SCALE, a.report.parent)
+    units = meta["_units_per_L0"]
+    report = measure(a.exe, grid, span(grid, units[2], 256), a.report.parent)
     keep, mask = make_mask(grid, report)
     result = {
         "input_sha256": hashes(a.source),
         "level": a.level,
+        "integer_units_per_L0_xyz": units,
         "rows": grid.shape[0],
         "columns": grid.shape[1],
         "input": report,
@@ -117,7 +154,7 @@ def check(a):
     )
     if a.screened:
         saved = save_filtered(a.screened, a.level, meta, grid, keep)
-        final = measure(a.exe, saved, 384 * SCALE, a.report.parent)
+        final = measure(a.exe, saved, span(saved, units[2], 384), a.report.parent)
         if final["confirmed_pairs"] or final["quads"] != mask["retained_quads"]:
             raise ValueError("Unexpected contacts or coverage in output")
         result.update(screened=final, output_sha256=hashes(a.screened))

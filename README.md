@@ -2,11 +2,11 @@
 
 **A CPU correction for virtual unrolling of PHerc0332 in the [Vesuvius Challenge](https://scrollprize.org/2026_open_problems).** A small shift between adjacent layers can mix unrelated fibres in a flattened image. Spiral Refine uses existing tracks and local sheet orientation to move a fitted surface closer to the traced papyrus. It works in both directions, keeps the original [FR20 weights](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/fr20/README.md) unchanged and exports standard TIFXYZ meshes.
 
-[**Technical note, revision 1**](docs/Spiral-Refine-rev1.pdf) · [**Offline CT viewer**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/PHerc0332-compare.html) · [**Small working demo**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/spiral-refine-demo.zip) · [**All downloads**](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1)
+[**Technical note, revision 2**](docs/Spiral-Refine-rev2.pdf) · [**Offline CT viewer**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/PHerc0332-compare.html) · [**Small working demo**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.2/spiral-refine-demo.zip) · [**v0.1.2 release**](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.2) · [**Fields and meshes**](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1)
 
 ## How well does the correction follow hand tracings?
 
-On 51 hand-traced lines, the fraction of sampled points within a quarter turn of their line’s median winding rose by **3.34 percentage points**. Abrupt steps larger than half a turn fell by **58% and 64%** in the two fits. The gain was 2.95 points on 28 reserved lines. In a [post hoc check](docs/results.md#how-much-was-unseen) it was 3.02 points on the 23 whose full height ranges were disjoint from those of the development traces. A separate test using absolute fibre labels was inconclusive.
+On 51 hand-traced lines, the fraction of sampled points within a quarter turn of their line’s median winding rose by **3.34 percentage points**. Abrupt steps larger than half a turn fell by **58% and 64%** in the two fits. The gain was 2.95 points on 28 reserved lines. In a [post hoc check](docs/results.md#how-much-was-unseen) it was 3.02 points on the 23 whose full height ranges were disjoint from those of the development traces. All 51 traces cluster in one winding band. The absolute fibre test was inconclusive.
 
 | Test on the same scan | FR20 → refined, seed 1 | FR20 → refined, seed 2 | Mean change in pp unless indicated, paired 90% interval |
 |---|---:|---:|---:|
@@ -41,10 +41,11 @@ Use Python 3.10+ from the checkout root. The first command needs only the standa
 python scripts/replay.py
 python -m pip install -r requirements-demo.txt
 python scripts/intervals.py
+python -m scripts.check_strength
 python -m spiral_refine.demo --out runs/example
 ```
 
-The [demo](examples/region-04/) tests both directions on all 20,453 vertices against an independently exported surface. The [standalone ZIP](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/spiral-refine-demo.zip) contains the example and comparison image. Its local field is cropped for that mesh.
+The [demo](examples/region-04/) tests both directions on all 20,453 vertices against an independently exported surface. The [standalone ZIP](https://github.com/ahs19/spiral-refine/releases/download/v0.1.2/spiral-refine-demo.zip) contains the example and comparison image. Its local field is cropped for that mesh.
 
 ## Use the result
 
@@ -74,6 +75,8 @@ The development band is shaded below. Both reference scores were known throughou
 
 ![Paired effects with 90% intervals and the per-line gains at each height, including the decline on trace 001022.](figures/effects.png)
 
+**Does a smaller correction help?** [Half strength](docs/strength.md) retains a 2.16-point gain on the 51 lines. On 20,582,450 fixed FR20 cells, the number of triangle pairs in contact is 27 for FR20, 28 at half strength and 388 at full strength. Half still introduces ten new contacts. A direct comparison on 22 held fibres does not establish which strength has lower absolute error.
+
 The correction introduces some new jumps. Long runs of large errors can grow even as abrupt jumps fall. In the example below the largest decrease and increase are shown under the same selection rule.
 
 ![Largest decrease and largest increase among edges over half a turn in either fit, with local residuals and CT.](figures/cases.png)
@@ -84,6 +87,7 @@ The correction introduces some new jumps. Long runs of large errors can grow eve
 
 ## Method and evidence
 
+- [Inspect a 5 mm regression on trace 001051 and compare correction strengths](docs/strength.md)
 - [Check the atlas, verify its coordinates and reproduce the mask](docs/contacts.md)
 - [How the graph, spatial solver and reversible warp work](docs/method.md)
 - [Evaluation plan](docs/protocol.md) and [prespecified sensitivity checks](docs/sensitivity.md)
@@ -95,8 +99,12 @@ The [PHerc0332 catalogue](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0
 
 ## What changed since v0.1.1?
 
-The [frozen release](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1) remains available with its original [note](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/Spiral-Refine.pdf), fields, meshes and checksums. This checkout adds [height and patch sensitivity checks](scripts/check_transfer.py), a [tested Villa export example](docs/villa.md), safeguards against stale or incomplete score files and a revised note with the dataset citation. The fitting method, fields and primary scores are unchanged.
+[v0.1.2](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.2) includes the [tested Villa example](docs/villa.md), a corrected Region 04 recipe, [portable field verification](scripts/check_fields.py), more precise single-mesh contact checks, protection against stale score files and [new tests of local folds and correction strength](docs/strength.md). It leaves the fitting method, primary scores and existing fields unchanged. Use the [v0.1.1 downloads](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1) for those fields, the screened atlas, strip and viewer. Check each release against its own checksum list.
+
+## Prior work and software
+
+This correction builds on Paul Henderson’s [Virtually Unrolling the Herculaneum Papyri by Diffeomorphic Spiral Fitting](https://arxiv.org/abs/2512.04927) (2025), the [Villa implementation](https://github.com/ScrollPrize/villa/tree/0bddf2757ea1e97572e86d06d448d8e4a7e207b3/spiral-fitting) and the [PHerc0332 catalogue](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/README.md), including M7 tracks, Lasagna orientation fields and human annotations. The solver uses [PyAMG](https://doi.org/10.21105/joss.05495) (Bell, Olson, Schroder and Southworth, 2023) and [SciPy](https://doi.org/10.1038/s41592-019-0686-2) (Virtanen et al., 2020).
 
 ## Credit and licence
 
-Original software is [MIT](LICENSE). Adaptations retain the [Villa notice](LICENSE-VILLA). Data, models and figures derive from **Vesuvius Challenge, Scroll Prize, Inc. and contributors**, scan 20251211183505, under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). See [source attribution and modifications](DATA-LICENSE.md). OpenAI Codex assisted with research, implementation, experiments, tests, analysis and documentation.
+Original software is [MIT](LICENSE). Adaptations retain the [Villa notice](LICENSE-VILLA). Data, models and figures derive from **Vesuvius Challenge, Scroll Prize, Inc. and contributors**, scan 20251211183505, under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). See [source attribution and modifications](DATA-LICENSE.md). OpenAI Codex assisted with research, implementation, experiments, tests, analysis and documentation. Antigravity Neon provided a second AI review of v0.1.1.

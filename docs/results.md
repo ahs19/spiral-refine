@@ -28,6 +28,10 @@ The quarter-turn gain is +3.334 pp counting off-model points as misses. Using fi
 
 The development subset comprised 23 lines with mean L2 z in [2900, 3540] plus 104 other graph patches. Settings were fixed for the full comparison. The correction solver uses training anchors, M7 tracks and Lasagna fields. It does not consume the 51 test lines, the 597 evaluation patch files or the held winding labels. Their source scan is common. Local normals and traces can follow the same structures as evaluation patches. Both published baseline scores were already known during method development.
 
+The [catalogue](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/README.md) distinguishes the historical `graph_patches/v1` evaluation pool from the unused `tta_regrown` replacement grown from the 0.3 tracks. The correction reads the M7 TTA 0.3 track database. The catalogue does not establish that the evaluated patches grew from that exact database. Shared CT evidence and automated target selection still make this weaker evidence than new manually assigned windings.
+
+Each of the 51 traces has rounded FR20 median winding 51 in both seeds. The [seed 1](../results/diagnostics/physical1.json) and [seed 2](../results/diagnostics/physical2.json) records give mean trace heights of 1918.45 to 4378.37 L2. A rounded model label is a convention for measuring these traces. It cannot establish their physical identity or validate the other turns in the atlas.
+
 Per-line quarter-turn fractions improved on 49 and 48 of all 51 lines, including 27 and 26 of the 28 reserved lines. Line 001022 declined by 3.43 and 2.71 pp. Lines cluster around turns 49 to 53. The split tests transfer away from a development band, with no guarantee of spatial or statistical independence. There is no evidence here for accuracy on a new scan or across the full [atlas](inspect.md).
 
 ### Do the gains depend on overlapping heights or large patches?
@@ -48,7 +52,11 @@ Giving each of the 597 held patches equal weight yields +6.676 pp [5.357, 8.110]
 
 [Replay the checks](../scripts/check_transfer.py) with `python scripts/check_transfer.py` from this checkout. Use `--data data` after fetching score inputs to compare the saved [height ranges](../results/transfer/line-extents.json) to every original point. [Detailed output](../results/transfer/summary.json) uses 4,000 paired draws from five height blocks for lines and ten for patches. Each analysis starts with random seed 0. These additional checks do not enter the published decision.
 
+A block of the original five-block resampling spans the gap between the two reserved height ranges. [Enumerating](../scripts/check_strength.py) all 3,125 ordered draws from blocks of 5, 5, 5, 5 and 8 lines gives a 90% interval of [1.750, 4.033] pp. Splitting at the gap into 5, 5, 6 below and 6, 6 above yields [1.909, 3.977] pp. These alternative groups use the same 28 lines. Each resampled block retains paired counts and both seeds.
+
 ## Sudden jumps and sustained errors
+
+[Compare the strengths and examine trace 001051](strength.md). Full strength increases the **samples** in long half-turn runs when each fit is centred on itself. The **number of runs** actually falls from 149 to 148 and from 148 to 144. Holding the centre fixed at the FR20 median changes the direction of the aggregate sample effect. An adverse 5.01 mm interval remains visible in the spatial projection.
 
 The primary test keeps every eighth trace point, unwraps winding and centres each line at its own median. A constant one-turn error can pass. It excludes points more than three turns from the median. Of 152,139 points, exclusions rose from 42 to 44 and from 36 to 42. Between consecutive scored points, steps larger than half a turn fell from 160 to 67 (−58.1%) and from 170 to 62 (−63.5%). No edge spans an exclusion.
 
@@ -73,7 +81,7 @@ Long, coherent deviations deserve separate attention. Count every point in a sam
 
 ## Held labels and patches
 
-Among the 22 fibres, the seed-averaged miss rate improved for 13, tied for 3 and rose for 6. The worst increase was about 5 pp on fibre ending 000046. Pooled over all 3,522 points the correct fraction increased by 0.568 pp [−0.276, +1.385]. Neither weighting establishes an improvement. The [proximity check](../results/diagnostics/proximity.json) found no shared fibre identifiers or coincident points, even after rounding, between the 20,930 training and 3,522 held points. Twelve held points were within 8 L2 voxels of a training point. Median nearest distance was 77.39.
+Among the 22 fibres, the seed-averaged miss rate improved for 13, tied for 3 and rose for 6. The worst increase was about 5 pp on fibre ending 000046. Pooled over all 3,522 points the correct fraction increased by 0.568 pp [−0.276, +1.385]. Neither weighting establishes an improvement. The [proximity check](../results/diagnostics/proximity.json) found no shared fibre identifiers or coincident points, even after rounding, between the 20,930 training and 3,522 held points. The counts within 8, 16 and 32 L2 voxels of a training point were 12, 76 and 458. Median nearest distance was 77.39 L2 voxels. In the [post hoc subset analysis](strength.md), pooled error on 2,960 held points outside labels 49 to 53 and over 32 L2 voxels from a training anchor changed by −0.68 pp [−1.63, +0.22].
 
 The 597 machine patches supply 418,437 scored quads after erosion. A hit must satisfy the winding tolerance of 0.45 turn and the inverse distance tolerance of 6 L2 voxels. Satisfied counts rose from 313,579 to 344,131 and from 315,296 to 344,459. Individual counts decreased on 118 and 112 patches. Patch targets can change when the model changes. The separate check below penalises that explicitly.
 
@@ -104,7 +112,7 @@ For that last stress test, align angular branches at the seam, give no credit to
 Two additional exploratory checks keep the target fixed and project radially in ideal coordinates at the model’s own azimuth and height. After inversion, measure Euclidean distance to the input point. This is a model-dependent projection distance. It need not be the shortest physical distance to the actual sheet.
 
 - On the lines, the rounded FR20 median fixes the integer. The [change in mean distance](../results/diagnostics/physical.json) was −0.559 L2 voxel, or −5.36 µm [−6.26, −4.45]. The reserved subset averaged −0.482 voxel. Both fits improved on 50 lines and worsened on 001022. A wrong reference integer is still possible.
-- For [absolute fibre labels](../results/diagnostics/absolute.json), the equal-fibre change was −0.139 L2 voxel, or −1.33 µm [−3.37, +1.14]. Thirteen fibres improved and nine worsened. Both maxima rose. The combined 0.45-turn and 6-voxel hit rate changed by +1.054 pp [−1.699, +3.615]. No point was rejected by the phase check and the aligned integers agreed. These data leave absolute accuracy unresolved.
+- For [absolute fibre labels](../results/diagnostics/absolute.json), the equal-fibre change was −0.139 L2 voxel, or −1.33 µm [−3.37, +1.14]. Pooling the 3,522 points instead gives −0.41 µm [−2.22, +1.88]. Thirteen fibres improved and nine worsened. Both maxima rose. The combined 0.45-turn and 6-voxel hit rate changed by +1.054 pp [−1.699, +3.615] with equal fibre weights. Pooled hits changed from [2,504 to 2,510](../results/diagnostics/absolute1.json) and [2,513 to 2,513](../results/diagnostics/absolute2.json). No point was rejected by the phase check and the aligned integers agreed. These data leave absolute accuracy unresolved.
 
 The added warp was probed at 46,349 locations per fit. The minimum finite-difference Jacobian determinants were 0.486 and 0.484. Maximum per-axis round-trip error was 0.000489 L2 voxel or less. These numbers concern the additional warp alone. See the [method](method.md) for its mathematical limit and the [visual comparisons](inspect.md) for a local breakdown in window 10. No claim of recovered writing follows from these measurements.
 

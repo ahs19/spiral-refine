@@ -215,6 +215,20 @@ def export(out, index, xyz, report):
     print(json.dumps(summary, indent=2))
 
 
+def read_report(path):
+    """Accept LF and Windows CRLF serialisations of the same pinned report."""
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    if (
+        hashlib.sha256(raw).hexdigest()
+        != "5c0228acf2226a18f7628d028211566de44c2668b92ea213b009f1ff045b0321"
+    ):
+        raise ValueError("Published report changed")
+    report = json.loads(raw)
+    if report["archive_sha256"] != SHA["atlas"]:
+        raise ValueError("No matching archived report")
+    return report
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     mode = p.add_mutually_exclusive_group(required=True)
@@ -232,15 +246,7 @@ def main():
         if args.report:
             p.error("--report is for fresh runs only")
         index, xyz = read_archive(args.original)
-        raw = REPLAY.read_bytes().replace(b"\\r\\n", b"\\n")
-        if (
-            hashlib.sha256(raw).hexdigest()
-            != "5c0228acf2226a18f7628d028211566de44c2668b92ea213b009f1ff045b0321"
-        ):
-            raise ValueError("Published report changed")
-        report = json.loads(raw)
-        if report["archive_sha256"] != SHA["atlas"]:
-            raise ValueError("No matching archived report")
+        report = read_report(REPLAY)
     else:
         if not args.report or args.report.exists():
             p.error("Select an unused --report path for a fresh evaluation")

@@ -1,0 +1,1235 @@
+{
+  "scan": "PHerc0332 20251211183505",
+  "seed": 1,
+  "selected_atlas_sha256": "50705e26b0153683811bf8d30029f31a73d6dd9379fb9ebf5d31d427a2e4c26b",
+  "checkpoint_sha256": "4592ac0c0066e6c2b422e186d8236f28993aa46932f53c860936e5e316e9a5c8",
+  "correction_sha256": "61c3a93ac2040b3723aebd908a8acdb5f5746600b50447d17093b285f9b1538c",
+  "selection": "absolute column difference <= 1, before contact masking",
+  "archived": {
+    "triangle_pairs": 119,
+    "beyond_incidence": 62,
+    "nonincident": 57
+  },
+  "cells": 62,
+  "pairs": 37,
+  "parent_cells": [
+    [
+      [
+        67,
+        231
+      ],
+      [
+        69,
+        231
+      ]
+    ],
+    [
+      [
+        67,
+        232
+      ],
+      [
+        69,
+        231
+      ]
+    ],
+    [
+      [
+        67,
+        1084
+      ],
+      [
+        69,
+        1084
+      ]
+    ],
+    [
+      [
+        68,
+        231
+      ],
+      [
+        69,
+        231
+      ]
+    ],
+    [
+      [
+        68,
+        232
+      ],
+      [
+        69,
+        231
+      ]
+    ],
+    [
+      [
+        68,
+        1074
+      ],
+      [
+        69,
+        1074
+      ]
+    ],
+    [
+      [
+        68,
+        1075
+      ],
+      [
+        69,
+        1075
+      ]
+    ],
+    [
+      [
+        68,
+        1926
+      ],
+      [
+        69,
+        1926
+      ]
+    ],
+    [
+      [
+        71,
+        226
+      ],
+      [
+        72,
+        226
+      ]
+    ],
+    [
+      [
+        71,
+        228
+      ],
+      [
+        72,
+        228
+      ]
+    ],
+    [
+      [
+        71,
+        229
+      ],
+      [
+        72,
+        229
+      ]
+    ],
+    [
+      [
+        71,
+        230
+      ],
+      [
+        72,
+        230
+      ]
+    ],
+    [
+      [
+        71,
+        1081
+      ],
+      [
+        72,
+        1081
+      ]
+    ],
+    [
+      [
+        71,
+        1083
+      ],
+      [
+        72,
+        1083
+      ]
+    ],
+    [
+      [
+        71,
+        1085
+      ],
+      [
+        72,
+        1085
+      ]
+    ],
+    [
+      [
+        71,
+        3555
+      ],
+      [
+        72,
+        3555
+      ]
+    ],
+    [
+      [
+        80,
+        228
+      ],
+      [
+        81,
+        228
+      ]
+    ],
+    [
+      [
+        159,
+        8978
+      ],
+      [
+        160,
+        8978
+      ]
+    ],
+    [
+      [
+        159,
+        8979
+      ],
+      [
+        160,
+        8978
+      ]
+    ],
+    [
+      [
+        160,
+        8978
+      ],
+      [
+        160,
+        8979
+      ]
+    ],
+    [
+      [
+        698,
+        22527
+      ],
+      [
+        698,
+        22528
+      ]
+    ],
+    [
+      [
+        698,
+        22527
+      ],
+      [
+        699,
+        22528
+      ]
+    ],
+    [
+      [
+        711,
+        7674
+      ],
+      [
+        713,
+        7675
+      ]
+    ],
+    [
+      [
+        711,
+        7675
+      ],
+      [
+        713,
+        7675
+      ]
+    ],
+    [
+      [
+        712,
+        7674
+      ],
+      [
+        713,
+        7675
+      ]
+    ],
+    [
+      [
+        712,
+        7675
+      ],
+      [
+        713,
+        7675
+      ]
+    ],
+    [
+      [
+        839,
+        15039
+      ],
+      [
+        840,
+        15039
+      ]
+    ],
+    [
+      [
+        839,
+        15584
+      ],
+      [
+        840,
+        15584
+      ]
+    ],
+    [
+      [
+        839,
+        15584
+      ],
+      [
+        840,
+        15585
+      ]
+    ],
+    [
+      [
+        839,
+        15589
+      ],
+      [
+        840,
+        15589
+      ]
+    ],
+    [
+      [
+        839,
+        17902
+      ],
+      [
+        840,
+        17902
+      ]
+    ],
+    [
+      [
+        839,
+        17902
+      ],
+      [
+        841,
+        17902
+      ]
+    ],
+    [
+      [
+        839,
+        18354
+      ],
+      [
+        840,
+        18354
+      ]
+    ],
+    [
+      [
+        854,
+        8719
+      ],
+      [
+        855,
+        8719
+      ]
+    ],
+    [
+      [
+        854,
+        23174
+      ],
+      [
+        855,
+        23175
+      ]
+    ],
+    [
+      [
+        854,
+        23175
+      ],
+      [
+        855,
+        23175
+      ]
+    ],
+    [
+      [
+        857,
+        8932
+      ],
+      [
+        858,
+        8932
+      ]
+    ]
+  ],
+  "reference": [
+    {
+      "subdivisions": 1,
+      "step_L2": 8.0,
+      "original_cell_pairs_contacting": 0,
+      "rectangles_with_any_contact": 0,
+      "rectangles": [],
+      "triangle_pairs_across_original_cells": 0,
+      "contacts_by_pair": []
+    },
+    {
+      "subdivisions": 2,
+      "step_L2": 4.0,
+      "original_cell_pairs_contacting": 0,
+      "rectangles_with_any_contact": 0,
+      "rectangles": [],
+      "triangle_pairs_across_original_cells": 0,
+      "contacts_by_pair": []
+    },
+    {
+      "subdivisions": 4,
+      "step_L2": 2.0,
+      "original_cell_pairs_contacting": 0,
+      "rectangles_with_any_contact": 0,
+      "rectangles": [],
+      "triangle_pairs_across_original_cells": 0,
+      "contacts_by_pair": []
+    },
+    {
+      "subdivisions": 8,
+      "step_L2": 1.0,
+      "original_cell_pairs_contacting": 0,
+      "rectangles_with_any_contact": 0,
+      "rectangles": [],
+      "triangle_pairs_across_original_cells": 0,
+      "contacts_by_pair": []
+    },
+    {
+      "subdivisions": 16,
+      "step_L2": 0.5,
+      "original_cell_pairs_contacting": 0,
+      "rectangles_with_any_contact": 0,
+      "rectangles": [],
+      "triangle_pairs_across_original_cells": 0,
+      "contacts_by_pair": []
+    }
+  ],
+  "corner_check": {
+    "occurrences": 296,
+    "exact": 111,
+    "max_abs_L2": 0.0020751953125
+  },
+  "full": [
+    {
+      "subdivisions": 1,
+      "step_L2": 8.0,
+      "original_cell_pairs_contacting": 37,
+      "rectangles_with_any_contact": 37,
+      "rectangles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "triangle_pairs_across_original_cells": 119,
+      "contacts_by_pair": [
+        {
+          "pair": 0,
+          "count": 5,
+          "first": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "pair": 1,
+          "count": 3,
+          "first": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "pair": 2,
+          "count": 4,
+          "first": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              2,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "pair": 3,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "pair": 4,
+          "count": 3,
+          "first": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "pair": 5,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 6,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 7,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "pair": 8,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "pair": 9,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 10,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "pair": 11,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "pair": 12,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 13,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "pair": 14,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 15,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "pair": 16,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "pair": 17,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "pair": 18,
+          "count": 3,
+          "first": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "pair": 19,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 20,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "pair": 21,
+          "count": 4,
+          "first": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 22,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 23,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 24,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 25,
+          "count": 2,
+          "first": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 26,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 27,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "pair": 28,
+          "count": 4,
+          "first": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 29,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 30,
+          "count": 5,
+          "first": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "pair": 31,
+          "count": 4,
+          "first": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 32,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "pair": 33,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "pair": 34,
+          "count": 4,
+          "first": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 35,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "pair": 36,
+          "count": 3,
+          "first": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "subdivisions": 2,
+      "step_L2": 4.0,
+      "original_cell_pairs_contacting": 4,
+      "rectangles_with_any_contact": 5,
+      "rectangles": [
+        20,
+        21,
+        28,
+        34,
+        35
+      ],
+      "triangle_pairs_across_original_cells": 14,
+      "contacts_by_pair": [
+        {
+          "pair": 20,
+          "count": 3,
+          "first": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "pair": 21,
+          "count": 4,
+          "first": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 34,
+          "count": 4,
+          "first": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "pair": 35,
+          "count": 3,
+          "first": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "subdivisions": 4,
+      "step_L2": 2.0,
+      "original_cell_pairs_contacting": 0,
+      "rectangles_with_any_contact": 0,
+      "rectangles": [],
+      "triangle_pairs_across_original_cells": 0,
+      "contacts_by_pair": []
+    },
+    {
+      "subdivisions": 8,
+      "step_L2": 1.0,
+      "original_cell_pairs_contacting": 0,
+      "rectangles_with_any_contact": 0,
+      "rectangles": [],
+      "triangle_pairs_across_original_cells": 0,
+      "contacts_by_pair": []
+    },
+    {
+      "subdivisions": 16,
+      "step_L2": 0.5,
+      "original_cell_pairs_contacting": 0,
+      "rectangles_with_any_contact": 0,
+      "rectangles": [],
+      "triangle_pairs_across_original_cells": 0,
+      "contacts_by_pair": []
+    }
+  ],
+  "half": [
+    {
+      "subdivisions": 1,
+      "step_L2": 8.0,
+      "original_cell_pairs_contacting": 0,
+      "rectangles_with_any_contact": 0,
+      "rectangles": [],
+      "triangle_pairs_across_original_cells": 0,
+      "contacts_by_pair": []
+    },
+    {
+      "subdivisions": 2,
+      "step_L2": 4.0,
+      "original_cell_pairs_contacting": 0,
+      "rectangles_with_any_contact": 0,
+      "rectangles": [],
+      "triangle_pairs_across_original_cells": 0,
+      "contacts_by_pair": []
+    },
+    {
+      "subdivisions": 4,
+      "step_L2": 2.0,
+      "original_cell_pairs_contacting": 0,
+      "rectangles_with_any_contact": 0,
+      "rectangles": [],
+      "triangle_pairs_across_original_cells": 0,
+      "contacts_by_pair": []
+    },
+    {
+      "subdivisions": 8,
+      "step_L2": 1.0,
+      "original_cell_pairs_contacting": 0,
+      "rectangles_with_any_contact": 0,
+      "rectangles": [],
+      "triangle_pairs_across_original_cells": 0,
+      "contacts_by_pair": []
+    },
+    {
+      "subdivisions": 16,
+      "step_L2": 0.5,
+      "original_cell_pairs_contacting": 0,
+      "rectangles_with_any_contact": 0,
+      "rectangles": [],
+      "triangle_pairs_across_original_cells": 0,
+      "contacts_by_pair": []
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "scan": "PHerc0332 20251211183505",
+  "input_grid": {
+    "seed": 1,
+    "checkpoint": "4592ac0c0066e6c2b422e186d8236f28993aa46932f53c860936e5e316e9a5c8",
+    "grid": "04f9c9aae293f623696334135d1e34094412788a8178da27b93a7ef0e9fa6038"
+  },
+  "full_correction_sha256": "61c3a93ac2040b3723aebd908a8acdb5f5746600b50447d17093b285f9b1538c",
+  "half_grid_sha256_le_i32": "ec7a795ed88dcceb59fb2340cf34869cfa20299376742bd1e12cf147d39a2fc9",
+  "z_slab_L0": 256,
+  "quads": 20582450,
+  "summary": {
+    "reference": {
+      "pairs": 27,
+      "local_pairs": 0,
+      "other_pairs": 27,
+      "implicated_cells": 9
+    },
+    "half": {
+      "pairs": 28,
+      "local_pairs": 0,
+      "other_pairs": 28,
+      "implicated_cells": 8
+    },
+    "full": {
+      "pairs": 388,
+      "local_pairs": 130,
+      "other_pairs": 258,
+      "implicated_cells": 135
+    }
+  },
+  "reference_vs_half": {
+    "triangle_pairs": {
+      "reference": 27,
+      "refined": 28,
+      "both": 18,
+      "only_reference": 9,
+      "only_refined": 10
+    },
+    "implicated_cells": {
+      "reference": 9,
+      "refined": 8,
+      "both": 6,
+      "only_reference": 3,
+      "only_refined": 2
+    }
+  },
+  "half_vs_full": {
+    "triangle_pairs": {
+      "reference": 28,
+      "refined": 388,
+      "both": 18,
+      "only_reference": 10,
+      "only_refined": 370
+    },
+    "implicated_cells": {
+      "reference": 8,
+      "refined": 135,
+      "both": 6,
+      "only_reference": 2,
+      "only_refined": 129
+    }
+  },
+  "half": {
+    "quads": 20582450,
+    "triangles": 82329800,
+    "zero_area": 0,
+    "overlapping_boxes": 1211535951,
+    "incident_pairs": 984577220,
+    "tested_pairs": 144628931,
+    "nonincident_contacts": 28,
+    "incompatible_pairs": 82329800,
+    "beyond_incidence": 0,
+    "confirmed_pairs": 28,
+    "by_kind": {
+      "mixed_separate": 17,
+      "split0_separate": 9,
+      "split1_separate": 2
+    },
+    "affected_quads": 8,
+    "quad_indices": [
+      [
+        860,
+        10686
+      ],
+      [
+        860,
+        11333
+      ],
+      [
+        861,
+        10686
+      ],
+      [
+        861,
+        11333
+      ],
+      [
+        862,
+        10024
+      ],
+      [
+        901,
+        708
+      ],
+      [
+        901,
+        709
+      ],
+      [
+        901,
+        1554
+      ]
+    ],
+    "triangle_id_pairs": [
+      [
+        82262184,
+        82264772
+      ],
+      [
+        82262184,
+        82264773
+      ],
+      [
+        82262184,
+        82264775
+      ],
+      [
+        82262184,
+        82360376
+      ],
+      [
+        82262184,
+        82360378
+      ],
+      [
+        82262184,
+        82360379
+      ],
+      [
+        82262185,
+        82264773
+      ],
+      [
+        82262185,
+        82264775
+      ],
+      [
+        82262185,
+        82360376
+      ],
+      [
+        82262185,
+        82360378
+      ],
+      [
+        82357788,
+        82360378
+      ],
+      [
+        82357788,
+        82360379
+      ],
+      [
+        82357789,
+        82360378
+      ],
+      [
+        82357789,
+        82360379
+      ],
+      [
+        82357790,
+        82450744
+      ],
+      [
+        82357790,
+        82450746
+      ],
+      [
+        82357791,
+        82450744
+      ],
+      [
+        82357791,
+        82450746
+      ],
+      [
+        86142037,
+        86145420
+      ],
+      [
+        86142037,
+        86145421
+      ],
+      [
+        86142038,
+        86145420
+      ],
+      [
+        86142038,
+        86145421
+      ],
+      [
+        86142039,
+        86145420
+      ],
+      [
+        86142039,
+        86145421
+      ],
+      [
+        86142040,
+        86145420
+      ],
+      [
+        86142040,
+        86145421
+      ],
+      [
+        86142043,
+        86145420
+      ],
+      [
+        86142043,
+        86145421
+      ]
+    ]
+  }
+}

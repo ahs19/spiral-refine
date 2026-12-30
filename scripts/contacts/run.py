@@ -1,4 +1,4 @@
-"""Test non-incident contacts on the exact PHerc0332 v0.1.0 release meshes."""
+"""Test non-incident contacts on pinned PHerc0332 release meshes."""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ SHA = {
     "strip": "9b73565490bd37cc3a3a1af075aa20a75585b1883a4ff392a81091addc4d358f",
     "atlas": "50705e26b0153683811bf8d30029f31a73d6dd9379fb9ebf5d31d427a2e4c26b",
 }
+STRIP_011 = "63551ef3dd5f4c98a449a92d810c119a38c951f619ec5837d95a3fb0f2ed250d"
 SCALE = 4096
 ARMS = ("reference", "refined", "atlas")
 DEFAULT = Path(__file__).with_name("contacts.exe" if sys.platform == "win32" else "contacts")
@@ -31,6 +32,17 @@ def sha256(path):
         for block in iter(lambda: f.read(4 << 20), b""):
             h.update(block)
     return h.hexdigest()
+
+
+def verified_archive(path, kind):
+    """Check the actual ZIP, keeping the original atlas and two strip versions distinct."""
+    checksum = sha256(path)
+    if kind == "strip" and checksum == STRIP_011:
+        return checksum, RELEASE.replace("v0.1.0", "v0.1.1") + path.name
+    if checksum != SHA[kind]:
+        expected = "v0.1.0 or v0.1.1 strip" if kind == "strip" else "v0.1.0 unscreened atlas"
+        raise ValueError(f"Expected the unmodified {expected} ZIP")
+    return checksum, RELEASE + path.name
 
 
 def block(archive, path):
@@ -107,8 +119,7 @@ def face(id_, width, alt):
 def audit(exe, archive_dir, out, arm, span):
     kind = "atlas" if arm == "atlas" else "strip"
     f = archive_dir / f"PHerc0332-{kind}.zip"
-    if sha256(f) != SHA[kind]:
-        raise ValueError(f"Use the unmodified release file {RELEASE}{f.name}")
+    checksum, url = verified_archive(f, kind)
     with zipfile.ZipFile(f) as archive:
         xyz, expected, seams = mesh(archive, arm)
     ok = xyz[..., 0] >= 0
@@ -119,8 +130,8 @@ def audit(exe, archive_dir, out, arm, span):
     results = {
         "scan": "PHerc0332 20251211183505",
         "mesh": arm,
-        "asset": RELEASE + f.name,
-        "asset_sha256": SHA[kind],
+        "asset": url,
+        "asset_sha256": checksum,
         "rows": rows,
         "columns": columns,
         "valid_vertices": int(ok.sum()),

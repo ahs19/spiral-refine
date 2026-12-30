@@ -62,6 +62,34 @@ We selected these locations because the original corrected mesh failed. The two 
 
 Each witness in the JSON records an index into `cell_pairs` followed by two local triangle indices. At subdivision count `n`, each local index is `4 * (n * subrow + subcolumn) + 2 * split + half`. The [subdivision script](../scripts/contacts/subdivide.py) checks all compatible pairs using closed bounding boxes and a Python segment test on exact integers.
 
+### What about neighbouring cells?
+
+The other **119 triangle pairs** in the original atlas involved columns at most one apart. Of these, 62 overlapped beyond a shared corner or edge and 57 had no shared vertex. They involved 62 individual cells in 37 distinct pairs. FR20 had no such local contacts. These are genuine contacts of the coarse triangulation. They do not by themselves establish a fold in the underlying continuous transform.
+
+The [local test](../scripts/contacts/local_resolution.py) first checks all compatible triangle choices across the two archived cells using independent Python integer predicates. It then resamples the smallest rectangular grid spanning each pair by evaluating the models, including any intervening cells. For speed the test stacks rectangles with a missing row between them and translates their integer x coordinates into disjoint ranges. It still counts contacts beyond a shared boundary, allowing simple incidence. Overlapping rectangles are separate tests and may share a contact.
+
+| Nominal L2 step | Original cell pairs touching, full | Rectangles with any contact, full | Rectangles with any contact, half / FR20 |
+|---:|---:|---:|---:|
+| 8 | 37 | 37 | 0 / 0 |
+| 4 | 4 | 5 | 0 / 0 |
+| 2 | 0 | 0 | 0 / 0 |
+| 1 | 0 | 0 | 0 / 0 |
+| 0.5 | 0 | 0 | 0 / 0 |
+
+The [results](../results/contacts/local-resolution.json) reproduce 119 pairs at step eight and give 14 contacts between subdivisions of the selected cell pairs at step four. Only 111 of 296 repeated coarse corner occurrences were bit-identical to the archived export. Maximum component drift was 0.00208 L2. The absence of a detected contact at finer steps applies only to these selected rectangles. It cannot rule out a contact elsewhere.
+
+### What if the field is halved?
+
+Move each valid vertex of the **same** FR20 grid, leaving its mask fixed. On 20,582,450 cells the [paired comparison](../results/contacts/half-transfer.json) gives the following results before any contact mask. The support differs from the two independently exported atlases above.
+
+| Seed 1 | Local triangle pairs | Other triangle pairs | Total | Implicated cells |
+|---|---:|---:|---:|---:|
+| FR20 | 0 | 27 | 27 | 9 |
+| Half | 0 | 28 | 28 | 8 |
+| Full | 130 | 258 | 388 | 135 |
+
+The half-strength field retains 18 FR20 pairs, removes nine and introduces ten. Screen every new surface. See the [strength comparison](strength.md) for the trade-off between line scores and local errors.
+
 ### Check the actual scan
 
 [Open the dense example](../examples/crossing/) for four small L0 TIFXYZs and the fixed oblique section through the original crossing. The two step 1 windows were checked together in each fit. Both pairs passed the geometric screen. The section remains dark around the original crossing and neither surface establishes continuity.
@@ -94,7 +122,7 @@ The original atlas contributes 82,381,252 candidate triangles. Their closed axis
 
 ## Rebuild and verify
 
-Work from the v0.1.1 source root after [installing the package](reproduce.md). For a replay of the exact mask, save the [v0.1.0 atlas](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/PHerc0332-atlas.zip) in `original/`. The first command requires the original ZIP and the archived list of confirmed pairs. It verifies both digests, rechecks each pair and writes a new atlas. No new fit or CT input is needed. Use unused output paths.
+Work from the v0.1.2 source root after [installing the package](reproduce.md). For a replay of the exact mask, save the [v0.1.0 atlas](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/PHerc0332-atlas.zip) in `original/`. The first command requires the original ZIP and the archived list of confirmed pairs. It verifies both digests, rechecks each pair and writes a new atlas. No new fit or CT input is needed. Use unused output paths.
 
 ```sh
 python scripts/contacts/screen.py --original original/PHerc0332-atlas.zip --out runs/atlas
@@ -135,6 +163,20 @@ The last command reloads the delivered archive. It checks every member against t
 
 For a **new** export, [section 6 of the reproduction guide](reproduce.md) shows `--source` and `--report`. Never apply the recorded pair list to a new grid, even if the number of vertices is unchanged.
 
+### Verify the v0.1.1 strip alone
+
+The v0.1.1 strip ZIP has SHA-256 `63551ef3dd5f4c98a449a92d810c119a38c951f619ec5837d95a3fb0f2ed250d`. All 46 members other than the README, licence and checksum file are byte-identical to the original, including the six TIFF planes. The reader accepts both pinned strip archives, recording the digest and URL of the one used. The original atlas test still requires the original unscreened ZIP.
+
+Save the [v0.1.1 strip](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/PHerc0332-strip.zip) in `current/`. With the compiled checker above run
+
+```sh
+python scripts/contacts/run.py --assets current --out runs/strip011 --mesh reference refined
+python scripts/contacts/check_counts.py --assets current --results runs/strip011 --mesh reference refined
+python scripts/contacts/combined.py --assets current --out runs/strip011 --mesh reference refined
+```
+
+Both grids had 595,968 complete cells and no contacts on either fixed or mixed diagonal choices. The [separate results](../results/contacts/strip-011/) retain the new ZIP digest alongside the historical evidence.
+
 ### Inspect or screen one corrected mesh
 
 For a new PHerc0332 TIFXYZ, use the [single-mesh tool](../scripts/contacts/mesh.py) after compiling the checker. Replace `examples/region-04/expected` with the directory created by the [move command](villa.md). This check runs locally and requires no network access.
@@ -145,7 +187,7 @@ python scripts/contacts/mesh.py --source examples/region-04/expected --level 0 -
 
 Omit `--screened runs/checked` to inspect without exporting a mesh. The JSON gives the affected cells, the support that masking would remove and, for a new export, the results of an independent pass over the saved TIFFs. The program rejects an empty export. It leaves the source alone and keeps the coordinate level, grid orientation and isotropic scale of the new geometry. The new surface needs fresh textures. Only files stored outside the original mesh directory are allowed as outputs.
 
-Use `--level 0` for full-resolution XYZ and `--level 2` for fitting units. The checker expects matching float32 TIFF planes, complete (−1, −1, −1) sentinels or an optional `mask.tif`, and exact representation in units of 1/4096 L0. It stops on degenerate triangles or if the scaling would round a coordinate. Check a tiled atlas as a single merged grid. A single-tile test cannot detect contacts with another tile.
+Use `--level 0` for full-resolution XYZ and `--level 2` for fitting units. The checker expects matching float32 TIFF planes, complete (−1, −1, −1) sentinels or an optional `mask.tif`, and nonnegative valid points inside this scan. The single-grid reader starts with 4,096 integer units per L0 voxel and doubles the units separately along each axis until every coordinate is exact. For example, x = 1600.0001220703125 L0 requires 8,192 units. This invertible scaling preserves incidence and intersections. The report records all three factors and readback uses the same factors. The checker stops for degenerate triangles or when exact encoding would exceed its 30-bit coordinate bound. Never round a point to force a pass. The pinned ZIP reader retains its verified common factor of 4,096. Check a tiled atlas as a single merged grid. A single-tile test cannot detect contacts with another tile.
 
 ### Reproduce the local resolution check
 
@@ -153,6 +195,7 @@ With the native CPU extension, public [seed 1 checkpoint and axis](reproduce.md)
 
 ```sh
 python scripts/contacts/subdivide.py --original original/PHerc0332-atlas.zip --correction runs/seed1.npz --out runs/subdivision.json
+python scripts/contacts/local_resolution.py --original original/PHerc0332-atlas.zip --correction runs/seed1.npz --out runs/local-resolution.json
 ```
 
 ### Run the paired control
@@ -163,4 +206,5 @@ Use the native extension, [public export inputs and seed 1 field](reproduce.md).
 spiral-refine fetch --for export --seeds 1
 python scripts/contacts/control.py --grid runs/fr20.npy --original original/PHerc0332-atlas.zip --correction runs/seed1.npz --out runs/control.json
 python scripts/contacts/transfer.py --grid runs/fr20.npy --control runs/control.json --original original/PHerc0332-atlas.zip --correction runs/seed1.npz --out runs/transfer.json
+python scripts/contacts/half_transfer.py --grid runs/fr20.npy --reference runs/control.reference.json --transfer runs/transfer.json --correction runs/seed1.npz --out runs/half-transfer.json
 ```

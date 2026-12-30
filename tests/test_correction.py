@@ -1,3 +1,5 @@
+import zipfile
+
 import numpy as np
 import pytest
 
@@ -10,6 +12,14 @@ def test_identity_and_save(tmp_path):
     path = tmp_path / "flow.npz"
     c = Correction.from_velocity(velocity, (-10, 11, 20), 16, "a" * 64)
     c.save(path)
+    clone = tmp_path / "copy.npz"
+    c.save(clone)
+    assert path.read_bytes() == clone.read_bytes()
+    with zipfile.ZipFile(path) as saved:
+        assert saved.namelist() == ["metadata.npy", "coefficients.npy"]
+        assert all(
+            i.create_system == 3 and i.date_time == (1980, 1, 1, 0, 0, 0) for i in saved.infolist()
+        )
     b = Correction.load(path)
     assert b.source_sha256 == c.source_sha256
     xyz = np.array([[-10.0, 11.0, 20.0], [100.0, 120.0, 140.0]], np.float32)
