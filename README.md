@@ -2,7 +2,7 @@
 
 **A CPU correction for virtual unrolling of PHerc0332 in the [Vesuvius Challenge](https://scrollprize.org/2026_open_problems).** A small shift between adjacent layers can mix unrelated fibres in a flattened image. Spiral Refine uses existing tracks and local sheet orientation to move a fitted surface closer to the traced papyrus. It works in both directions, keeps the original [FR20 weights](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/fr20/README.md) unchanged and exports standard TIFXYZ meshes.
 
-[**Technical note, revision 2**](docs/Spiral-Refine-rev2.pdf) · [**Offline CT viewer**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/PHerc0332-compare.html) · [**Small working demo**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.2/spiral-refine-demo.zip) · [**v0.1.2 release**](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.2) · [**Fields and meshes**](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1)
+[**Technical note, revision 3**](docs/Spiral-Refine-rev3.pdf) · [**Offline CT viewer**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/PHerc0332-compare.html) · [**Small working demo**](https://github.com/ahs19/spiral-refine/releases/download/v0.1.3/spiral-refine-demo.zip) · [**v0.1.3 release**](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.3) · [**Fields and meshes**](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1)
 
 ## How well does the correction follow hand tracings?
 
@@ -45,7 +45,7 @@ python -m scripts.check_strength
 python -m spiral_refine.demo --out runs/example
 ```
 
-The [demo](examples/region-04/) tests both directions on all 20,453 vertices against an independently exported surface. The [standalone ZIP](https://github.com/ahs19/spiral-refine/releases/download/v0.1.2/spiral-refine-demo.zip) contains the example and comparison image. Its local field is cropped for that mesh.
+The [demo](examples/region-04/) tests both directions on all 20,453 vertices against an independently exported surface. The [standalone ZIP](https://github.com/ahs19/spiral-refine/releases/download/v0.1.3/spiral-refine-demo.zip) contains the example and comparison image. Its local field is cropped for that mesh.
 
 ## Use the result
 
@@ -97,9 +97,13 @@ The correction introduces some new jumps. Long runs of large errors can grow eve
 
 The [PHerc0332 catalogue](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/README.md) describes NTW as the later baseline. Its checkpoints were not published there. We compare the two available FR20 checkpoints directly. The [open problem](https://scrollprize.org/2026_open_problems) is to improve the global spiral fit under uncertain local evidence.
 
+## Report a problem
+
+If a surface leaves the papyrus, please [open an issue](https://github.com/ahs19/spiral-refine/issues) with the scan, seed, region or XYZ coordinates and what you see in the CT. A marked screenshot helps. For example, would you keep either contour across the gap in [Region 10](figures/region-10.webp), or leave the area untraced? For software problems, include the version, operating system and steps to reproduce the error.
+
 ## What changed since v0.1.1?
 
-[v0.1.2](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.2) includes the [tested Villa example](docs/villa.md), a corrected Region 04 recipe, [portable field verification](scripts/check_fields.py), more precise single-mesh contact checks, protection against stale score files and [new tests of local folds and correction strength](docs/strength.md). It leaves the fitting method, primary scores and existing fields unchanged. Use the [v0.1.1 downloads](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1) for those fields, the screened atlas, strip and viewer. Check each release against its own checksum list.
+[v0.1.3](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.3) updates the technical note, demo instructions and feedback guidance. It includes the [tested Villa example](docs/villa.md), a corrected Region 04 recipe, [portable field verification](scripts/check_fields.py), more precise single-mesh contact checks, protection against stale score files and [new tests of local folds and correction strength](docs/strength.md). It leaves the fitting method, primary scores and existing fields unchanged. Use the [v0.1.1 downloads](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1) for those fields, the screened atlas, strip and viewer. Check each release against its own checksum list.
 
 ## Prior work and software
 
@@ -107,4 +111,4 @@ This correction builds on Paul Henderson’s [Virtually Unrolling the Herculaneu
 
 ## Credit and licence
 
-Original software is [MIT](LICENSE). Adaptations retain the [Villa notice](LICENSE-VILLA). Data, models and figures derive from **Vesuvius Challenge, Scroll Prize, Inc. and contributors**, scan 20251211183505, under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). See [source attribution and modifications](DATA-LICENSE.md). OpenAI Codex assisted with research, implementation, experiments, tests, analysis and documentation. Antigravity Neon provided a second AI review of v0.1.1.
+Original software is [MIT](LICENSE). Adaptations retain the [Villa notice](LICENSE-VILLA). Data, models and figures derive from **Vesuvius Challenge, Scroll Prize, Inc. and contributors**, scan 20251211183505, under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). See [source attribution and modifications](DATA-LICENSE.md).

@@ -137,7 +137,7 @@ def report_mesh(info):
     print(
         "This export has not been checked for self-intersections. Coarse sampling can "
         "cause crossings. Check it with scripts/contacts/mesh.py before use. "
-        "https://github.com/ahs19/spiral-refine/blob/v0.1.2/docs/contacts.md",
+        "https://github.com/ahs19/spiral-refine/blob/v0.1.3/docs/contacts.md",
         file=sys.stderr,
     )
 

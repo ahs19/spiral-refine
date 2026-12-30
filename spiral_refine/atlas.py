@@ -202,7 +202,7 @@ def main():
     print(json.dumps({k: v for k, v in report.items() if k != "tiles"}, indent=2))
     print(
         "Local shape checks only. Before use, check contacts across the entire mesh. "
-        "See https://github.com/ahs19/spiral-refine/blob/v0.1.2/docs/contacts.md",
+        "See https://github.com/ahs19/spiral-refine/blob/v0.1.3/docs/contacts.md",
         file=sys.stderr,
     )
 

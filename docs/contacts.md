@@ -122,7 +122,7 @@ The original atlas contributes 82,381,252 candidate triangles. Their closed axis
 
 ## Rebuild and verify
 
-Work from the v0.1.2 source root after [installing the package](reproduce.md). For a replay of the exact mask, save the [v0.1.0 atlas](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/PHerc0332-atlas.zip) in `original/`. The first command requires the original ZIP and the archived list of confirmed pairs. It verifies both digests, rechecks each pair and writes a new atlas. No new fit or CT input is needed. Use unused output paths.
+Work from the v0.1.3 source root after [installing the package](reproduce.md). For a replay of the exact mask, save the [v0.1.0 atlas](https://github.com/ahs19/spiral-refine/releases/download/v0.1.0/PHerc0332-atlas.zip) in `original/`. The first command requires the original ZIP and the archived list of confirmed pairs. It verifies both digests, rechecks each pair and writes a new atlas. No new fit or CT input is needed. Use unused output paths.
 
 ```sh
 python scripts/contacts/screen.py --original original/PHerc0332-atlas.zip --out runs/atlas

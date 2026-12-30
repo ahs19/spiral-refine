@@ -1,6 +1,6 @@
 # Reproduce Spiral Refine
 
-Work from the [v0.1.2 source checkout](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.2) for the current note, demo, Villa hook and extra checks. Use the [v0.1.1 assets](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1) for the unchanged coefficient files, atlas, strip and viewer. An exact rebuild of a historical package requires its own tagged checkout. Use a new Python environment and fresh output paths. The examples below use a POSIX shell unless marked PowerShell.
+Work from the [v0.1.3 source checkout](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.3) for the current note, demo, Villa hook and extra checks. Use the [v0.1.1 assets](https://github.com/ahs19/spiral-refine/releases/tag/v0.1.1) for the unchanged coefficient files, atlas, strip and viewer. An exact rebuild of a historical package requires its own tagged checkout. Use a new Python environment and fresh output paths. The examples below use a POSIX shell unless marked PowerShell.
 
 | Goal | Requirements | What to check |
 |---|---|---|
@@ -23,7 +23,7 @@ python scripts/intervals.py
 python -m spiral_refine.demo --out runs/example
 ```
 
-The first script uses only the standard library. It recalculates the effects from the per-unit counts in [results](../results/). The second script uses NumPy and the saved patch heights to reproduce 16 intervals and 12 leave-one-group-out ranges per experiment. The archived results include a separate Windows CPU repeat. For new runs the interval script also checks this repeat when the results root contains a directory named `windows`. Neither script loads the FR20 model or executes the original decision code. The [small demo](https://github.com/ahs19/spiral-refine/releases/download/v0.1.2/spiral-refine-demo.zip) runs separately with the same four dependencies. See [the example](../examples/region-04/README.md) for coordinate tolerances.
+The first script uses only the standard library. It recalculates the effects from the per-unit counts in [results](../results/). The second script uses NumPy and the saved patch heights to reproduce 16 intervals and 12 leave-one-group-out ranges per experiment. The archived results include a separate Windows CPU repeat. For new runs the interval script also checks this repeat when the results root contains a directory named `windows`. Neither script loads the FR20 model or executes the original decision code. The [small demo](https://github.com/ahs19/spiral-refine/releases/download/v0.1.3/spiral-refine-demo.zip) runs separately with the same four dependencies. See [the example](../examples/region-04/README.md) for coordinate tolerances.
 
 ### Supplemental height and patch checks
 
@@ -167,7 +167,7 @@ The [report](../scripts/report.py) can be rendered directly from the checked-in 
 ```sh
 python scripts/contacts/plot.py --out runs/contacts.png
 python scripts/plot_strength.py --out runs/strength.png
-python scripts/report.py --out runs/Spiral-Refine-rev2.pdf
+python scripts/report.py --out runs/Spiral-Refine-rev3.pdf
 python scripts/build_viewer.py --out runs/ten-windows.html
 python scripts/pack_demo.py --out runs/spiral-refine-demo.zip
 ```
@@ -229,4 +229,4 @@ On Windows set `$env:PYTHONPATH = (Resolve-Path runs/villa-src).Path` in PowerSh
 
 ## Source and reuse
 
-Keep the [v0.1.2 checksums](https://github.com/ahs19/spiral-refine/releases/download/v0.1.2/SHA256SUMS) with the update, and the [v0.1.1 checksums](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/SHA256SUMS) in a separate directory with the retained assets. Use `sha256sum -c SHA256SUMS` for the full set, or compare an individual file with `Get-FileHash -Algorithm SHA256` in PowerShell. The example and mesh archives also contain internal manifests. Read the [licences and credits](../DATA-LICENSE.md) before reusing the data products.
+Keep the [v0.1.3 checksums](https://github.com/ahs19/spiral-refine/releases/download/v0.1.3/SHA256SUMS) with the update, and the [v0.1.1 checksums](https://github.com/ahs19/spiral-refine/releases/download/v0.1.1/SHA256SUMS) in a separate directory with the retained assets. Use `sha256sum -c SHA256SUMS` for the full set, or compare an individual file with `Get-FileHash -Algorithm SHA256` in PowerShell. The example and mesh archives also contain internal manifests. Read the [licences and credits](../DATA-LICENSE.md) before reusing the data products.

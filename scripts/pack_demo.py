@@ -50,7 +50,7 @@ def package(target, image):
             add(rel, Path(rel).read_bytes())
         header = """# Spiral refinement for PHerc0332
 
-This self-contained example moves a real papyrus surface from a published Vesuvius Challenge fit and verifies all 20,453 vertices. It does not train a model or read text. The included CT comparison uses a denser sampling of the same region. The authors used OpenAI Codex to develop and test the method.
+This self-contained example moves a real papyrus surface from a published Vesuvius Challenge fit and verifies all 20,453 vertices. It does not train a model or read text. The included CT comparison uses a denser sampling of the same region.
 
 Use a fresh Python 3.10 or newer environment. From this folder run
 

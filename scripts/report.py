@@ -23,7 +23,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 REPO = "https://github.com/ahs19/spiral-refine"
-TAG = REPO + "/releases/tag/v0.1.2"
+TAG = REPO + "/releases/tag/v0.1.3"
 ROOT = "https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/"
 PRIOR = "https://scrollprize.org/2026_open_problems"
 VILLA = "https://github.com/ScrollPrize/villa/tree/0bddf2757ea1e97572e86d06d448d8e4a7e207b3/spiral-fitting"
@@ -110,7 +110,7 @@ class Note:
         self.line(
             L,
             810,
-            "Technical note   /   v0.1.2, revision 2   /   29 December 2026",
+            "Technical note   /   v0.1.3, revision 3   /   30 December 2026",
             8,
             "Body",
             SUB,
@@ -270,7 +270,7 @@ def report(path):
         [
             ("Source and results", REPO),
             ("Download the release", TAG),
-            ("Inspection guide", REPO + "/blob/v0.1.2/docs/inspect.md"),
+            ("Inspection guide", REPO + "/blob/v0.1.3/docs/inspect.md"),
         ]
     )
     n.finish()
@@ -309,9 +309,9 @@ def report(path):
     )
     n.links(
         [
-            ("Equations and weights", REPO + "/blob/v0.1.2/docs/method.md"),
-            ("Solver", REPO + "/blob/v0.1.2/spiral_refine/fit.py"),
-            ("Warp", REPO + "/blob/v0.1.2/native/warp.h"),
+            ("Equations and weights", REPO + "/blob/v0.1.3/docs/method.md"),
+            ("Solver", REPO + "/blob/v0.1.3/spiral_refine/fit.py"),
+            ("Warp", REPO + "/blob/v0.1.3/native/warp.h"),
         ]
     )
     n.finish()
@@ -341,10 +341,10 @@ def report(path):
     )
     n.links(
         [
-            ("Frozen evaluation plan", REPO + "/blob/v0.1.2/docs/protocol.md"),
-            ("Paired counts", REPO + "/tree/v0.1.2/results/scores"),
-            ("Offline replay", REPO + "/blob/v0.1.2/scripts/replay.py"),
-            ("Height checks", REPO + "/blob/v0.1.2/docs/results.md"),
+            ("Frozen evaluation plan", REPO + "/blob/v0.1.3/docs/protocol.md"),
+            ("Paired counts", REPO + "/tree/v0.1.3/results/scores"),
+            ("Offline replay", REPO + "/blob/v0.1.3/scripts/replay.py"),
+            ("Height checks", REPO + "/blob/v0.1.3/docs/results.md"),
         ]
     )
     n.finish()
@@ -357,7 +357,7 @@ def report(path):
     )
     n.links(
         [
-            ("Inspect the 12 local sections", REPO + "/blob/v0.1.2/docs/inspect.md"),
+            ("Inspect the 12 local sections", REPO + "/blob/v0.1.3/docs/inspect.md"),
             (
                 "Download the interactive viewer",
                 REPO + "/releases/download/v0.1.1/PHerc0332-compare.html",
@@ -467,7 +467,7 @@ def report(path):
     n.links(
         [
             ("FR20 release notes", ROOT + "fr20/README.md"),
-            ("All diagnostics", REPO + "/tree/v0.1.2/results/diagnostics"),
+            ("All diagnostics", REPO + "/tree/v0.1.3/results/diagnostics"),
         ]
     )
     n.finish()
@@ -513,9 +513,9 @@ def report(path):
     )
     n.links(
         [
-            ("Definitions and failure cases", REPO + "/blob/v0.1.2/docs/strength.md"),
-            ("Per-line data", REPO + "/tree/v0.1.2/results/strength"),
-            ("Paired replay", REPO + "/blob/v0.1.2/scripts/check_strength.py"),
+            ("Definitions and failure cases", REPO + "/blob/v0.1.3/docs/strength.md"),
+            ("Per-line data", REPO + "/tree/v0.1.3/results/strength"),
+            ("Paired replay", REPO + "/blob/v0.1.3/scripts/check_strength.py"),
         ]
     )
     n.finish()
@@ -557,9 +557,9 @@ def report(path):
     )
     n.links(
         [
-            ("Local CT example", REPO + "/tree/v0.1.2/examples/crossing"),
-            ("Method and control", REPO + "/blob/v0.1.2/docs/contacts.md"),
-            ("Archived pair lists", REPO + "/tree/v0.1.2/results/contacts"),
+            ("Local CT example", REPO + "/tree/v0.1.3/examples/crossing"),
+            ("Method and control", REPO + "/blob/v0.1.3/docs/contacts.md"),
+            ("Archived pair lists", REPO + "/tree/v0.1.3/results/contacts"),
             ("Screened atlas", REPO + "/releases/download/v0.1.1/PHerc0332-atlas.zip"),
         ]
     )
@@ -572,7 +572,7 @@ def report(path):
     )
     n.head("Verify the numerical evidence")
     n.para(
-        "From v0.1.2, use a fresh Python 3.10+ environment. Only installation needs the network for this example."
+        "From v0.1.3, use a fresh Python 3.10+ environment. Only installation needs the network for this example."
     )
     n.commands("""
        python scripts/replay.py
@@ -608,7 +608,7 @@ def report(path):
         space=8,
     )
     n.para(
-        "The CT, annotations and derivatives credit Vesuvius Challenge, Scroll Prize, Inc. and contributors (CC BY-NC 4.0). We corrected, sampled and annotated surfaces. Software is MIT with Villa attribution. OpenAI Codex assisted development, analysis and writing. Antigravity Neon reviewed v0.1.1.",
+        "The CT, annotations and derivatives credit Vesuvius Challenge, Scroll Prize, Inc. and contributors (CC BY-NC 4.0). We corrected, sampled and annotated surfaces. Software is MIT with Villa attribution.",
         size=9.2,
         leading=12.5,
         space=8,
@@ -624,7 +624,7 @@ def report(path):
             ("Spiral fitting", "https://arxiv.org/abs/2512.04927"),
             ("PyAMG", "https://doi.org/10.21105/joss.05495"),
             ("SciPy", "https://doi.org/10.1038/s41592-019-0686-2"),
-            ("Mesh checks", REPO + "/blob/v0.1.2/docs/contacts.md"),
+            ("Mesh checks", REPO + "/blob/v0.1.3/docs/contacts.md"),
         ]
     )
     n.links(
@@ -637,8 +637,8 @@ def report(path):
     )
     n.links(
         [
-            ("Full reproduction guide", REPO + "/blob/v0.1.2/docs/reproduce.md"),
-            ("Attribution", REPO + "/blob/v0.1.2/DATA-LICENSE.md"),
+            ("Full reproduction guide", REPO + "/blob/v0.1.3/docs/reproduce.md"),
+            ("Attribution", REPO + "/blob/v0.1.3/DATA-LICENSE.md"),
             ("Dataset citation", "https://scrollprize.org/data#how-to-cite"),
             ("Versioned release", TAG),
         ]
